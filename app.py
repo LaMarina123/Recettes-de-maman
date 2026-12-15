@@ -32,7 +32,7 @@ def donnees_par_defaut():
             "categorie": "Petites gourmandises",
             "titre": "🧇 Galette de Maman",
             "sous_titre": "Recette traditionnelle issue de votre document PDF",
-            "temps": "Repos 1 nuit + 1m30 / fournée",
+          
             "label_ratio": "Multiplicateur de la recette (1.0 = recette originale pour 1 kg de farine)",
             "minuteur_secondes": 90,
             "image": None,
