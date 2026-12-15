@@ -12,11 +12,10 @@ st.divider()
 st.subheader("⚖️ Ajuster les quantités")
 ratio = st.slider(
     "Multiplicateur de la recette (1.0 = recette originale pour 1 kg de farine)",
-    "Utiliser ceci pour gérer vos quantités",
-    min_value=0.25,
-    max_value=2.0,
-    value=1.0,
-    step=0.25,
+    min_value=0.25,  # Doit être un float (ex: 0.25 ou 0.5)
+    max_value=5.0,   # Mettre 5.0 et non 5
+    value=1.0,       # Mettre 1.0 et non 1
+    step=0.25,       # Float
 )
 def format_qty(val, unit=""):
     if val.is_integer():
