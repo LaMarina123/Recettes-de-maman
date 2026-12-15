@@ -6,10 +6,8 @@ st.set_page_config(
     page_icon="🧇",
     layout="centered",
 )
-
 st.title("🧇 Galettes de Maman")
 st.divider()
-
 # --- Calculateur de proportions ---
 st.subheader("⚖️ Ajuster les quantités")
 ratio = st.slider(
@@ -19,12 +17,10 @@ ratio = st.slider(
     value=1.0,
     step=0.25,
 )
-
 def format_qty(val, unit=""):
     if val.is_integer():
         return f"{int(val)} {unit}".strip()
     return f"{val:.2f} {unit}".strip()
-
 # --- Ingrédients ---
 st.subheader("🛒 Ingrédients")
 
@@ -37,7 +33,6 @@ ingredients = [
     f"**{format_qty(1 * ratio, 'pincée')}** de sel",
     f"**{format_qty(2 * ratio, 'cuillères')}** d'huile",
 ]
-
 for item in ingredients:
     st.checkbox(item, key=item)
 
