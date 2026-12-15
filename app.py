@@ -7,9 +7,7 @@ st.set_page_config(
     layout="centered",
 )
 
-st.title("🧇 Galette de Maman")
-st.caption("Recette traditionnelle issue de votre document PDF")
-
+st.title("🧇 Galettes de Maman")
 st.divider()
 
 # --- Calculateur de proportions ---
