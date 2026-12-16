@@ -3,6 +3,14 @@ import json
 import os
 import time
 import base64
+import re
+from io import BytesIO
+
+try:
+    from fpdf import FPDF
+    FPDF_DISPO = True
+except ImportError:
+    FPDF_DISPO = False
 
 st.set_page_config(page_title="Mon Carnet de Recettes", page_icon="🍳", layout="centered")
 
@@ -136,6 +144,49 @@ st.markdown(f"""
         box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
         object-fit: cover;
     }}
+    .regle-graduations {{
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-top: 0.6rem;
+        margin-bottom: -0.4rem;
+        padding: 0 4px;
+        border-bottom: 1px solid {t["border"]};
+    }}
+    .grad-item {{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        min-width: 44px;
+    }}
+    .grad-label {{
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: {t["subtext"]};
+        line-height: 1.15;
+    }}
+    .grad-sub {{
+        font-size: 0.68rem;
+        color: {t["subtext"]};
+        opacity: 0.85;
+    }}
+    .grad-item.active .grad-label,
+    .grad-item.active .grad-sub {{
+        color: {t["primary"]} !important;
+        font-weight: 800;
+    }}
+    .grad-tick {{
+        width: 2px;
+        height: 7px;
+        background-color: {t["border"]};
+        margin-top: 3px;
+    }}
+    .grad-item.active .grad-tick {{
+        background-color: {t["primary"]};
+        height: 10px;
+        width: 3px;
+    }}
 </style>
 """, unsafe_allow_html=True)
 
@@ -163,6 +214,133 @@ def image_vers_base64(uploaded_file):
     b64 = base64.b64encode(bytes_data).decode()
     mime = uploaded_file.type or "image/jpeg"
     return f"data:{mime};base64,{b64}"
+
+def extraire_minutes(temps_str):
+    if not temps_str:
+        return None
+    s = temps_str.lower()
+    if "nuit" in s or "jour" in s or "repos" in s:
+        return 999
+    heures = 0
+    minutes = 0
+    match_h = re.search(r"(\d+)\s*h", s)
+    if match_h:
+        heures = int(match_h.group(1))
+    match_m = re.search(r"(\d+)\s*(?:min|m\b)", s)
+    if match_m:
+        minutes = int(match_m.group(1))
+    total = heures * 60 + minutes
+    return total if total > 0 else None
+
+def nettoyer_texte_pdf(texte):
+    # Supprime les balises markdown ** et * et encode en latin-1 compatible FPDF
+    propre = texte.replace("**", "").replace("*", "")
+    propre = propre.replace("œ", "oe").replace("Œ", "OE").replace("’", "'")
+    return propre.encode("latin-1", "ignore").decode("latin-1").strip()
+
+def generer_pdf_recette(recette, ratio, label_portion):
+    pdf = FPDF()
+    pdf.add_page()
+    pdf.set_auto_page_break(auto=True, margin=15)
+
+    # Titre
+    pdf.set_font("Helvetica", "B", 18)
+    pdf.set_text_color(217, 93, 57)
+    pdf.cell(0, 12, nettoyer_texte_pdf(recette["titre"]), ln=True)
+
+    # Sous-titre et infos
+    pdf.set_font("Helvetica", "I", 10)
+    pdf.set_text_color(100, 100, 100)
+    if recette.get("sous_titre"):
+        pdf.cell(0, 6, nettoyer_texte_pdf(recette["sous_titre"]), ln=True)
+    infos = f"Categorie : {recette['categorie']}  |  Temps : {recette['temps']}  |  Portion : {label_portion}"
+    pdf.cell(0, 7, nettoyer_texte_pdf(infos), ln=True)
+    pdf.ln(4)
+
+    # Image vignette si disponible
+    if recette.get("image") and "," in recette["image"]:
+        try:
+            header, b64data = recette["image"].split(",", 1)
+            img_bytes = base64.b64decode(b64data)
+            ext = "png" if "png" in header else "jpg"
+            img_stream = BytesIO(img_bytes)
+            pdf.image(img_stream, x=150, y=15, w=45, type=ext.upper())
+        except Exception:
+            pass
+
+    # Ligne de séparation
+    pdf.set_draw_color(220, 220, 220)
+    pdf.line(10, pdf.get_y(), 200, pdf.get_y())
+    pdf.ln(6)
+
+    # Ingrédients
+    pdf.set_font("Helvetica", "B", 13)
+    pdf.set_text_color(43, 33, 24)
+    pdf.cell(0, 8, "Ingredients :", ln=True)
+    pdf.set_font("Helvetica", "", 11)
+    for ing in recette["ingredients"]:
+        if ing["qte"] > 0:
+            qte_f = format_qty(ing["qte"] * ratio, ing["unite"])
+            ligne = f"- {qte_f} {ing['nom']}".strip()
+        else:
+            ligne = f"- {ing['unite']} {ing['nom']}".strip()
+        pdf.cell(0, 6, nettoyer_texte_pdf(ligne), ln=True)
+
+    pdf.ln(6)
+
+    # Préparation
+    pdf.set_font("Helvetica", "B", 13)
+    pdf.cell(0, 8, "Preparation :", ln=True)
+    pdf.set_font("Helvetica", "", 11)
+    for i, etape in enumerate(recette["etapes"], 1):
+        pdf.multi_cell(0, 6, nettoyer_texte_pdf(f"{i}. {etape}"))
+        pdf.ln(2)
+
+    return bytes(pdf.output())
+
+def generer_html_imprimable(recette, ratio, label_portion):
+    ings_html = ""
+    for ing in recette["ingredients"]:
+        if ing["qte"] > 0:
+            qte_f = format_qty(ing["qte"] * ratio, ing["unite"])
+            ings_html += f"<li><strong>{qte_f}</strong> {ing['nom']}</li>"
+        else:
+            ings_html += f"<li>{ing['unite']} {ing['nom']}</li>"
+
+    etapes_html = "".join(f"<li>{e.replace('**', '')}</li>" for e in recette["etapes"])
+    img_html = f'<img src="{recette["image"]}" style="max-width:160px;border-radius:10px;float:right;margin-left:15px;">' if recette.get("image") else ""
+
+    return f"""
+    <!DOCTYPE html>
+    <html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <title>{recette['titre']}</title>
+        <style>
+            body {{ font-family: Arial, sans-serif; color: #2B2118; max-width: 750px; margin: 30px auto; line-height: 1.5; }}
+            h1 {{ color: #D95D39; border-bottom: 2px solid #E6D8C7; padding-bottom: 8px; }}
+            .meta {{ color: #6E5D4F; font-size: 0.95em; margin-bottom: 20px; }}
+            h2 {{ color: #2B2118; margin-top: 25px; }}
+            ul, ol {{ padding-left: 20px; }}
+            li {{ margin-bottom: 6px; }}
+            @media print {{ body {{ margin: 10px; }} }}
+        </style>
+    </head>
+    <body onload="window.print()">
+        {img_html}
+        <h1>{recette['titre']}</h1>
+        <div class="meta">
+            <strong>Catégorie :</strong> {recette['categorie']} |
+            <strong>Temps :</strong> {recette['temps']} |
+            <strong>Quantité :</strong> {label_portion}
+        </div>
+        <h2>Ingrédients</h2>
+        <ul>{ings_html}</ul>
+        <h2>Préparation</h2>
+        <ol>{etapes_html}</ol>
+    </body>
+    </html>
+    """
 
 def donnees_par_defaut():
     return [
@@ -257,15 +435,32 @@ def formater_ingredients_pour_edition(ingredients):
         lignes.append(f"{qte} | {ing['unite']} | {ing['nom']}")
     return "\n".join(lignes)
 
-def filtrer_recettes(recettes, terme):
+def filtrer_recettes(recettes, terme="", filtre_temps="Tous"):
     terme = terme.lower().strip()
     resultats = []
     for r in recettes:
-        dans_titre = terme in r["titre"].lower()
-        dans_sous_titre = terme in r.get("sous_titre", "").lower()
-        dans_ingredients = any(terme in ing["nom"].lower() for ing in r["ingredients"])
-        if dans_titre or dans_sous_titre or dans_ingredients:
-            resultats.append(r)
+        # Filtre texte
+        if terme:
+            dans_titre = terme in r["titre"].lower()
+            dans_sous_titre = terme in r.get("sous_titre", "").lower()
+            dans_ingredients = any(terme in ing["nom"].lower() for ing in r["ingredients"])
+            if not (dans_titre or dans_sous_titre or dans_ingredients):
+                continue
+
+        # Filtre temps
+        if filtre_temps != "Tous":
+            mins = extraire_minutes(r.get("temps", ""))
+            if filtre_temps == "⚡ Rapide (≤ 30 min)":
+                if mins is None or mins > 30:
+                    continue
+            elif filtre_temps == "⏱️ Moyen (30 - 60 min)":
+                if mins is None or mins <= 30 or mins > 60:
+                    continue
+            elif filtre_temps == "🍲 Long / Repos (> 1h)":
+                if mins is None or mins <= 60:
+                    continue
+
+        resultats.append(r)
     return resultats
 
 if "recettes" not in st.session_state:
@@ -356,7 +551,7 @@ with st.sidebar:
             except Exception as e:
                 st.error(f"Fichier invalide : {e}")
 
-# --- VUE 1 : PAGE D'ACCUEIL + BANNIÈRE + BARRE DE RECHERCHE ---
+# --- VUE 1 : PAGE D'ACCUEIL + BANNIÈRE + RECHERCHE + FILTRE TEMPS ---
 if st.session_state.vue == "accueil":
     st.markdown("""
     <div class="banniere-carnet">
@@ -365,11 +560,17 @@ if st.session_state.vue == "accueil":
     </div>
     """, unsafe_allow_html=True)
 
-    col_search, col_btn = st.columns([3.5, 1])
+    col_search, col_temps, col_btn = st.columns([2.4, 1.5, 1])
     with col_search:
         recherche = st.text_input(
             "Rechercher",
-            placeholder="🔍 Rechercher un plat ou un ingrédient (ex: chocolat, beurre...)",
+            placeholder="🔍 Plat ou ingrédient...",
+            label_visibility="collapsed"
+        )
+    with col_temps:
+        filtre_temps = st.selectbox(
+            "Temps",
+            ["Tous", "⚡ Rapide (≤ 30 min)", "⏱️ Moyen (30 - 60 min)", "🍲 Long / Repos (> 1h)"],
             label_visibility="collapsed"
         )
     with col_btn:
@@ -377,11 +578,11 @@ if st.session_state.vue == "accueil":
 
     st.write("")
 
-    if recherche.strip():
-        resultats = filtrer_recettes(RECETTES, recherche)
+    if recherche.strip() or filtre_temps != "Tous":
+        resultats = filtrer_recettes(RECETTES, recherche, filtre_temps)
         st.subheader(f"Résultats ({len(resultats)})")
         if not resultats:
-            st.info("Aucune recette ne correspond à votre recherche.")
+            st.info("Aucune recette ne correspond à vos critères.")
         else:
             for r in resultats:
                 icone_cat = CATEGORIES_CONFIG.get(r["categorie"], "🍽️")
@@ -557,7 +758,7 @@ elif st.session_state.vue == "categorie":
                     st.write("")
                     st.button("Voir", key=f"rec_{r['id']}", on_click=changer_vue, args=("recette", None, r["id"]), use_container_width=True, type="primary")
 
-# --- VUE 5 : DÉTAIL D'UNE RECETTE ---
+# --- VUE 5 : DÉTAIL D'UNE RECETTE + EXPORT PDF / IMPRESSION ---
 elif st.session_state.vue == "recette":
     recette = get_recette_par_id(st.session_state.recette_id_choisie)
     if not recette:
@@ -613,23 +814,45 @@ elif st.session_state.vue == "recette":
     
     facteurs = [0.25, 0.5, 1, 2, 3, 4, 5]
     options_multi = []
+    grad_data = []
     for f in facteurs:
         qte_calc = max(1, round(f * base_qte))
         label_f = "÷4" if f == 0.25 else ("÷2" if f == 0.5 else f"x{f}")
-        options_multi.append(f"{label_f} ({qte_calc}{base_unite})")
+        opt_str = f"{label_f} ({qte_calc}{base_unite})"
+        options_multi.append(opt_str)
+        grad_data.append({"opt": opt_str, "f": label_f, "q": f"{qte_calc}{base_unite}"})
+
+    slider_key = f"slider_multi_{recette['id']}"
+    valeur_actuelle = st.session_state.get(slider_key, options_multi[2])
+    if valeur_actuelle not in options_multi:
+        valeur_actuelle = options_multi[2]
+
+    html_grads = '<div class="regle-graduations">'
+    for item in grad_data:
+        active_cls = " active" if item["opt"] == valeur_actuelle else ""
+        html_grads += (
+            f'<div class="grad-item{active_cls}">'
+            f'<span class="grad-label">{item["f"]}</span>'
+            f'<span class="grad-sub">{item["q"]}</span>'
+            f'<div class="grad-tick"></div>'
+            f'</div>'
+        )
+    html_grads += '</div>'
+    st.markdown(html_grads, unsafe_allow_html=True)
 
     choix_multi = st.select_slider(
         f"Quantité souhaitée (recette de base : {base_qte}{base_unite})",
         options=options_multi,
-        value=options_multi[2],
+        value=valeur_actuelle,
+        key=slider_key,
+        label_visibility="collapsed"
     )
     ratio = facteurs[options_multi.index(choix_multi)]
 
-    col_ing_titre, col_ing_btn = st.columns([2.2, 1.5])
-    with col_ing_titre:
-        st.subheader("🛒 Ingrédients")
-    with col_ing_btn:
-        if st.button("➕ Liste de courses", use_container_width=True, type="primary"):
+    # Barre d'actions : Liste de courses & Export PDF / Fiche imprimable
+    col_act1, col_act2 = st.columns(2)
+    with col_act1:
+        if st.button("➕ Ajouter à la liste de courses", use_container_width=True, type="primary"):
             st.session_state.liste_courses.append({
                 "recette": recette["titre"],
                 "portion": choix_multi,
@@ -644,6 +867,29 @@ elif st.session_state.vue == "recette":
             })
             st.toast(f"Ingrédients de '{recette['titre']}' ajoutés à la liste de courses !", icon="🛒")
 
+    with col_act2:
+        nom_fichier_propre = re.sub(r"[^a-zA-Z0-9_-]", "_", nettoyer_texte_pdf(recette["titre"])).strip("_") or "recette"
+        if FPDF_DISPO:
+            pdf_bytes = generer_pdf_recette(recette, ratio, choix_multi)
+            st.download_button(
+                "📄 Exporter la fiche en PDF",
+                data=pdf_bytes,
+                file_name=f"{nom_fichier_propre}.pdf",
+                mime="application/pdf",
+                use_container_width=True
+            )
+        else:
+            html_fiche = generer_html_imprimable(recette, ratio, choix_multi)
+            st.download_button(
+                "🖨️ Fiche imprimable (PDF)",
+                data=html_fiche,
+                file_name=f"{nom_fichier_propre}.html",
+                mime="text/html",
+                use_container_width=True,
+                help="Ouvrez le fichier téléchargé pour l'imprimer ou l'enregistrer en PDF."
+            )
+
+    st.subheader("🛒 Ingrédients")
     for idx, ing in enumerate(recette["ingredients"]):
         if ing["qte"] > 0:
             qte_formatee = format_qty(ing["qte"] * ratio, ing["unite"])
@@ -688,7 +934,7 @@ elif st.session_state.vue == "courses":
     st.title("🛒 Ma Liste de Courses")
 
     if not st.session_state.liste_courses:
-        st.info("Votre liste de courses est vide. Ouvrez une recette et cliquez sur **➕ Liste de courses** pour y ajouter ses ingrédients.")
+        st.info("Votre liste de courses est vide. Ouvrez une recette et cliquez sur **➕ Ajouter à la liste de courses** pour y ajouter ses ingrédients.")
     else:
         st.caption(f"Recettes sélectionnées ({len(st.session_state.liste_courses)}) :")
         for idx_r, item in enumerate(st.session_state.liste_courses):
@@ -701,7 +947,6 @@ elif st.session_state.vue == "courses":
         st.divider()
         st.subheader("📋 Ingrédients regroupés")
 
-        # Regroupement automatique par (nom, unité)
         totaux = {}
         sans_qte = []
         for item in st.session_state.liste_courses:
