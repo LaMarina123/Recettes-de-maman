@@ -197,6 +197,7 @@ CATEGORIES_LOGOS = {
     "Desserts": ["dessert.png", "Desserts.png", "Dessert.png"],
     "Petites gourmandises": ["Petites_gourmandises.png", "petites_gourmandises.png", "gourmandises.png"]
 }
+
 # Photos locales automatiques par recette (détection dans le dossier de app.py)
 RECETTES_IMAGES_LOCALES = {
     1: ["galettes.png", "galette_de_maman.png", "galette.png", "galettes_maman.png", "galettes.jpg", "galette.jpg"],
@@ -205,7 +206,8 @@ RECETTES_IMAGES_LOCALES = {
     4: ["brioche.png", "brioche_aux_pepites_de_chocolat.png", "brioche-aux-pepites-de-chocolat.png", "brioche.jpg"],
     5: ["pain_d_epices.png", "pain-d-epices.png", "pain_d_epices.jpg", "pain-d-epices.jpg", "pain-epice.png", "pain-epice_2.png"],
     6: ["sable_breton.png", "sable-breton.png", "sablé-breton.png", "sablé-breton.png", "sable_breton.jpg", "sable-breton.jpg"],
-    7: ["gateau_yaourt.png", "gateau_au_yaourt.png", "gateau-yaourt.png", "gateau-au-yaourt.png", "gateau_yaourt.jpg", "gateau_au_yaourt.jpg"]
+    7: ["gateau_yaourt.png", "gateau_au_yaourt.png", "gateau-yaourt.png", "gateau-au-yaourt.png", "gateau_yaourt.jpg", "gateau_au_yaourt.jpg"],
+    8: ["pirochkis.png", "pirochkis_de_babushka.png", "pirochkis-de-babushka.png", "pirochkis.jpg", "piroshkis.png", "piroshkis.jpg"]
 }
 
 def trouver_logo_categorie(cat):
@@ -258,6 +260,8 @@ def obtenir_image_recette(recette):
         candidats.extend(RECETTES_IMAGES_LOCALES[5])
     elif "gâteau au yaourt" in titre_lower or "gateau au yaourt" in titre_lower or "yaourt" in titre_lower:
         candidats.extend(RECETTES_IMAGES_LOCALES[7])
+    elif "pirochkis" in titre_lower or "piroshkis" in titre_lower:
+        candidats.extend(RECETTES_IMAGES_LOCALES[8])
 
     titre_norm = re.sub(r"[^a-z0-9]+", "_", titre_lower).strip("_")
     titre_tiret = re.sub(r"[^a-z0-9]+", "-", titre_lower).strip("-")
