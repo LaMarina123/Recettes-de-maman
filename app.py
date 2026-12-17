@@ -181,6 +181,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 FICHIER_JSON = os.path.join(BASE_DIR, "recettes.json")
 
 CATEGORIES_CONFIG = {
+    "Apéro": "🥂",
     "Entrées": "🥗",
     "Plats consistants": "🍲",
     "Desserts": "🍰",
@@ -190,12 +191,12 @@ CATEGORIES = list(CATEGORIES_CONFIG.keys())
 
 # Logos personnalisés (détection automatique dans le dossier de app.py)
 CATEGORIES_LOGOS = {
+    "Apéro": ["apero.png", "Apero.png", "Apéro.png", "apéro.png", "apero.jpg", "Apero.jpg"],
     "Entrées": ["Entrees.png", "Entrées.png", "entree.png", "entrees.png"],
     "Plats consistants": ["Plats_consistants.png", "plats_consistants.png"],
     "Desserts": ["dessert.png", "Desserts.png", "Dessert.png"],
     "Petites gourmandises": ["Petites_gourmandises.png", "petites_gourmandises.png", "gourmandises.png"]
 }
-
 # Photos locales automatiques par recette (détection dans le dossier de app.py)
 RECETTES_IMAGES_LOCALES = {
     1: ["galettes.png", "galette_de_maman.png", "galette.png", "galettes_maman.png", "galettes.jpg", "galette.jpg"],
