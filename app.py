@@ -844,7 +844,7 @@ if st.session_state.vue == "accueil":
             with cols[index % 2]:
                 nb = len([r for r in RECETTES if r["categorie"] == cat])
                 logo_path = trouver_logo_categorie(cat)
-                with st.container(border=True):
+               with st.container(border=True):
                     if logo_path:
                         c_g, c_c, c_d = st.columns([1, 1.4, 1])
                         with c_c:
@@ -854,7 +854,7 @@ if st.session_state.vue == "accueil":
                             f"<div style='text-align:center; font-size:3.2rem; padding:0.4rem 0;'>{icone}</div>",
                             unsafe_allow_html=True
                         )
-                                        st.button(
+                    st.button(
                         f"**{cat}** ({nb})",
                         key=cat,
                         on_click=changer_vue,
