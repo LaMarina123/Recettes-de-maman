@@ -203,7 +203,8 @@ RECETTES_IMAGES_LOCALES = {
     3: ["tarte-pommes.png", "tarte_pommes.png", "tarte_aux_pommes.png", "tarte-aux-pommes.png", "tarte-pommes.jpg"],
     4: ["brioche.png", "brioche_aux_pepites_de_chocolat.png", "brioche-aux-pepites-de-chocolat.png", "brioche.jpg"],
     5: ["pain_d_epices.png", "pain-d-epices.png", "pain_d_epices.jpg", "pain-d-epices.jpg", "pain-epice.png", "pain-epice_2.png"],
-    6: ["sable_breton.png", "sable-breton.png", "sablé-breton.png", "sablé-breton.png", "sable_breton.jpg", "sable-breton.jpg"]
+    6: ["sable_breton.png", "sable-breton.png", "sablé-breton.png", "sablé-breton.png", "sable_breton.jpg", "sable-breton.jpg"],
+    7: ["gateau_yaourt.png", "gateau_au_yaourt.png", "gateau-yaourt.png", "gateau-au-yaourt.png", "gateau_yaourt.jpg", "gateau_au_yaourt.jpg"]
 }
 
 def trouver_logo_categorie(cat):
@@ -254,6 +255,8 @@ def obtenir_image_recette(recette):
         candidats.extend(RECETTES_IMAGES_LOCALES[6])
     elif "pain d'épices" in titre_lower or "pain d'epices" in titre_lower:
         candidats.extend(RECETTES_IMAGES_LOCALES[5])
+    elif "gâteau au yaourt" in titre_lower or "gateau au yaourt" in titre_lower or "yaourt" in titre_lower:
+        candidats.extend(RECETTES_IMAGES_LOCALES[7])
 
     titre_norm = re.sub(r"[^a-z0-9]+", "_", titre_lower).strip("_")
     titre_tiret = re.sub(r"[^a-z0-9]+", "-", titre_lower).strip("-")
@@ -584,6 +587,33 @@ def donnees_par_defaut():
                 "**Cuisson :** Enfournez à **170 °C** pendant **15 à 17 minutes** jusqu'à ce qu'ils soient bien dorés.",
                 "**Refroidissement :** Laissez refroidir avant de les manipuler ou de les retirer des cercles, car ils sont très friables à la sortie du four."
             ]
+        },
+        {
+            "id": 7,
+            "categorie": "Petites gourmandises",
+            "titre": "Gâteau au yaourt",
+            "sous_titre": "Moule à manqué (Ø 20 cm)",
+            "temps": "30 min cuisson",
+            "base_qte": 6,
+            "base_unite": "p",
+            "minuteur_secondes": 1800,
+            "image": None,
+            "ingredients": [
+                {"qte": 2, "unite": "œufs", "nom": ""},
+                {"qte": 160, "unite": "g", "nom": "de sucre roux"},
+                {"qte": 80, "unite": "g", "nom": "d'huile de tournesol"},
+                {"qte": 1, "unite": "yaourt", "nom": "nature"},
+                {"qte": 160, "unite": "g", "nom": "de farine blanche"},
+                {"qte": 1, "unite": "sachet", "nom": "de baking"}
+            ],
+            "etapes": [
+                "**Préchauffage :** Préchauffer le four à **180 °C**.",
+                "**Blanchir :** Mélanger les 2 œufs et les 160 g de sucre roux.",
+                "**Incorporer les liquides :** Ajouter les 80 g d'huile de tournesol et le yaourt nature, puis mélanger.",
+                "**Incorporer les secs :** Ajouter les 160 g de farine blanche et le sachet de baking, puis mélanger.",
+                "**Préparer le moule :** Mettre une feuille de papier sulfurisé dans un moule à manqué (**Ø 20 cm**).",
+                "**Cuisson :** Transvaser le contenu dans le moule à manqué et enfourner pendant **30 min à 180 °C**."
+            ]
         }
     ]
 
@@ -612,6 +642,12 @@ def charger_recettes():
                         sable_copie = dict(sable_defaut)
                         sable_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(sable_copie)
+                if not any("gâteau au yaourt" in r.get("titre", "").lower() or "gateau au yaourt" in r.get("titre", "").lower() for r in donnees):
+                    yaourt_defaut = next((item for item in donnees_par_defaut() if "gâteau au yaourt" in item.get("titre", "").lower()), None)
+                    if yaourt_defaut:
+                        yaourt_copie = dict(yaourt_defaut)
+                        yaourt_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(yaourt_copie)
                 return donnees
         except Exception:
             pass
