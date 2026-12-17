@@ -128,14 +128,17 @@ st.markdown(f"""
         border-radius: 14px !important;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     }}
-    div.stButton > button,
+     div.stButton > button,
     div.stDownloadButton > button,
-    div[data-testid="stFormSubmitButton"] > button {{
+    div[data-testid="stFormSubmitButton"] > button {
         border-radius: 12px;
         font-weight: 600;
         padding: 0.6rem 1rem;
         border: 1px solid {t["border"]};
         transition: all 0.2s ease;
+    }
+    div.stButton > button p {
+        font-size: 1.05rem !important;
     }}
     div.stButton > button:hover,
     div.stDownloadButton > button:hover,
