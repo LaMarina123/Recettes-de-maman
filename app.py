@@ -137,7 +137,7 @@ st.markdown(f"""
         border: 1px solid {t["border"]};
         transition: all 0.2s ease;
     }
-    div.stButton > button p {
+       div.stButton > button p {{
         font-size: 1.05rem !important;
     }}
     div.stButton > button:hover,
