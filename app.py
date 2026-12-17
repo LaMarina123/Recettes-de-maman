@@ -851,8 +851,8 @@ if st.session_state.vue == "accueil":
                             f"<div style='text-align:center; font-size:3.2rem; padding:0.4rem 0;'>{icone}</div>",
                             unsafe_allow_html=True
                         )
-                    st.button(
-                        f"{cat}  ({nb})",
+                                        st.button(
+                        f"**{cat}** ({nb})",
                         key=cat,
                         on_click=changer_vue,
                         args=("categorie", cat),
