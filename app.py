@@ -837,7 +837,7 @@ if st.session_state.vue == "accueil":
                         with col_btn:
                             st.write("")
                             st.button("Voir", key=f"search_{r['id']}", on_click=changer_vue, args=("recette", None, r["id"]), use_container_width=True, type="primary")
-        else:
+            else:
         st.markdown("### 🍽️ Explorer par catégorie")
         cols = st.columns(2)
         for index, (cat, icone) in enumerate(CATEGORIES_CONFIG.items()):
@@ -861,7 +861,6 @@ if st.session_state.vue == "accueil":
                         args=("categorie", cat),
                         use_container_width=True
                     )
-
 
 # --- VUE 2 : FORMULAIRE D'AJOUT (RÉSERVÉ ADMIN) ---
 elif st.session_state.vue == "ajouter":
