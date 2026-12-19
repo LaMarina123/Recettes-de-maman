@@ -371,12 +371,25 @@ try:
 except Exception:
     pass
 
+def _cle_nom_fichier(nom):
+    """Nom normalisé (minuscules, sans accents) pour comparer des noms de fichiers."""
+    n = unicodedata.normalize("NFKD", nom.replace("œ", "oe").replace("Œ", "oe"))
+    return "".join(c for c in n if not unicodedata.combining(c)).lower()
+
 def chercher_image_locale(nom_fichier):
-    """Cherche une image d'abord dans le dossier images/, puis à côté de app.py."""
+    """Cherche une image dans le dossier images/, puis à côté de app.py.
+    La comparaison ignore majuscules et accents (utile avec les noms créés sur Mac)."""
+    cle = _cle_nom_fichier(nom_fichier)
     for dossier in (IMAGES_DIR, BASE_DIR):
-        chemin = os.path.join(dossier, nom_fichier)
-        if os.path.isfile(chemin) and image_est_valide(chemin):
-            return chemin
+        try:
+            fichiers = os.listdir(dossier)
+        except Exception:
+            continue
+        for f in fichiers:
+            if _cle_nom_fichier(f) == cle:
+                chemin = os.path.join(dossier, f)
+                if os.path.isfile(chemin) and image_est_valide(chemin):
+                    return chemin
     return None
 
 CATEGORIES_CONFIG = {
@@ -408,6 +421,18 @@ RECETTES_IMAGES_LOCALES = {
     7: ["gateau_yaourt.png", "gateau_au_yaourt.png", "gateau-yaourt.png", "gateau-au-yaourt.png", "gateau_yaourt.jpg", "gateau_au_yaourt.jpg"],
     8: ["pirochkis.png", "pirochkis_de_babushka.png", "pirochkis-de-babushka.png", "pirochkis.jpg", "piroshkis.png", "piroshkis.jpg"]
 }
+
+# Mot présent dans le titre -> noms de photos possibles (dans images/ ou à côté de app.py)
+MOTS_CLES_IMAGES = [
+    ("parmentier", ["Hachis-Parmentier.png", "hachis_parmentier.png", "hachis-parmentier.jpg"]),
+    ("blanquette", ["blanquette.png", "blanquette.jpg", "blanquette-de-veau.png"]),
+    ("mimosa", ["oeuf-mimosa.png", "oeufs-mimosa.png", "oeuf-mimosa.jpg", "oeufs-mimosa.jpg"]),
+    ("saumon", ["roule-saumon.png", "roules-saumon.png", "roule-saumon.jpg"]),
+    ("oignon", ["soupe-oignon.png", "soupe-a-l-oignon.png", "soupe-oignon.jpg"]),
+    ("pizza", ["Pizza-sticks.png", "pizza-sticks.jpg"]),
+    ("cocotte", ["oeuf-cocotte.png", "oeuf-cocotte.jpg", "oeufs-cocotte.png"]),
+    ("bourguignon", ["boeuf_bourguignon.png", "boeuf-bourguignon.png", "boeuf_bourguignon.jpg"]),
+]
 
 def trouver_logo_categorie(cat):
     fichiers = CATEGORIES_LOGOS.get(cat, [])
@@ -464,6 +489,10 @@ def obtenir_image_recette(recette):
         candidats.extend(RECETTES_IMAGES_LOCALES[7])
     elif "pirochkis" in titre_lower or "piroshkis" in titre_lower:
         candidats.extend(RECETTES_IMAGES_LOCALES[8])
+
+    for mot_cle, noms in MOTS_CLES_IMAGES:
+        if mot_cle in titre_lower:
+            candidats.extend(noms)
 
     titre_ascii = unicodedata.normalize("NFKD", titre_lower.replace("œ", "oe"))
     titre_ascii = "".join(c for c in titre_ascii if not unicodedata.combining(c))
@@ -978,6 +1007,34 @@ def donnees_par_defaut():
                 "**Gratiner :** Verser la soupe dans des bols allant au four, poser les croûtons dessus, couvrir de gruyère et passer 5 à 8 minutes sous le grill jusqu'à ce que le fromage soit doré et bien fondu.",
                 "**Astuce de grand-mère :** Plus les oignons dorent lentement, plus la soupe est sucrée et parfumée : ne les brusquez pas."
             ]
+        },
+        {
+            "id": 13,
+            "categorie": "Desserts",
+            "titre": "Riz au lait",
+            "sous_titre": "Le dessert crémeux qui mijote doucement",
+            "temps": "1 h",
+            "base_qte": 6,
+            "base_unite": "p",
+            "minuteur_secondes": 2400,
+            "image": None,
+            "ingredients": [
+                {"qte": 200, "unite": "g", "nom": "de riz rond"},
+                {"qte": 100, "unite": "cl", "nom": "de lait entier"},
+                {"qte": 80, "unite": "g", "nom": "de sucre en poudre"},
+                {"qte": 1, "unite": "", "nom": "gousse de vanille (ou 1 sachet de sucre vanillé)"},
+                {"qte": 1, "unite": "", "nom": "pincée de sel"},
+                {"qte": 20, "unite": "g", "nom": "de beurre"},
+                {"qte": 0, "unite": "", "nom": "Cannelle ou caramel pour servir (facultatif)"}
+            ],
+            "etapes": [
+                "**Blanchir le riz :** Plonger le riz 2 minutes dans une casserole d'eau bouillante, puis l'égoutter. Cela évite qu'il ne colle et rend le riz au lait plus crémeux.",
+                "**Chauffer le lait :** Dans une grande casserole, porter le lait à frémissement avec la gousse de vanille fendue, grattée, et la pincée de sel.",
+                "**Cuire :** Ajouter le riz et laisser cuire **40 minutes** à feu très doux, en remuant régulièrement pour que le riz n'accroche pas au fond.",
+                "**Sucrer :** Hors du feu, retirer la gousse de vanille, puis incorporer le sucre et le beurre. Bien mélanger.",
+                "**Servir :** Verser dans des coupelles et laisser refroidir, ou déguster tiède avec un peu de cannelle ou de caramel.",
+                "**Astuce de grand-mère :** Le riz au lait épaissit en refroidissant : si besoin, ajoutez un petit filet de lait avant de servir."
+            ]
         }
     ]
 
@@ -1036,6 +1093,12 @@ def charger_recettes():
                         soupe_copie = dict(soupe_defaut)
                         soupe_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(soupe_copie)
+                if not any("riz au lait" in r.get("titre", "").lower() for r in donnees):
+                    riz_defaut = next((item for item in donnees_par_defaut() if "riz au lait" in item.get("titre", "").lower()), None)
+                    if riz_defaut:
+                        riz_copie = dict(riz_defaut)
+                        riz_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(riz_copie)
                 return donnees
         except Exception:
             pass
