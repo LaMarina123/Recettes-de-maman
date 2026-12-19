@@ -878,6 +878,37 @@ def donnees_par_defaut():
                 "**Champignons :** 20 min avant la fin, poêler les champignons coupés en quartiers et les ajouter à la cocotte.",
                 "**Astuce de grand-mère :** Le bourguignon est encore meilleur réchauffé le lendemain, quand la sauce a bien pris la saveur de la viande."
             ]
+        },
+        {
+            "id": 11,
+            "categorie": "Entrées",
+            "titre": "Œufs mimosa",
+            "sous_titre": "L'entrée fraîche des repas de famille",
+            "temps": "30 min",
+            "base_qte": 6,
+            "base_unite": "p",
+            "minuteur_secondes": 600,
+            "image": None,
+            "ingredients": [
+                {"qte": 6, "unite": "", "nom": "œufs"},
+                {"qte": 4, "unite": "c. à soupe", "nom": "de mayonnaise"},
+                {"qte": 1, "unite": "c. à café", "nom": "de moutarde"},
+                {"qte": 1, "unite": "c. à soupe", "nom": "de persil haché"},
+                {"qte": 1, "unite": "c. à café", "nom": "de vinaigre"},
+                {"qte": 6, "unite": "", "nom": "feuilles de salade verte"},
+                {"qte": 1, "unite": "", "nom": "tomate (facultatif)"},
+                {"qte": 0, "unite": "", "nom": "Sel, poivre et paprika"}
+            ],
+            "etapes": [
+                "**Cuire les œufs :** Plonger les œufs dans l'eau bouillante et les laisser cuire **10 minutes**, puis les passer sous l'eau froide.",
+                "**Écaler :** Écaler les œufs refroidis et les couper en deux dans la longueur.",
+                "**Préparer la farce :** Retirer les jaunes, en garder un tiers pour la déco et écraser le reste à la fourchette.",
+                "**Assaisonner :** Mélanger les jaunes écrasés avec la mayonnaise, la moutarde, le vinaigre, le sel et le poivre jusqu'à obtenir une crème lisse.",
+                "**Garnir :** Remplir les moitiés de blancs avec la préparation, bien en dôme.",
+                "**Finition mimosa :** Émietter le jaune réservé sur le dessus, ajouter le persil et une pointe de paprika.",
+                "**Dresser :** Poser les œufs sur un lit de salade avec quelques quartiers de tomate et servir bien frais.",
+                "**Astuce de grand-mère :** Piquez la coquille avant de cuire pour éviter qu'elle ne se fendille, et une mayonnaise maison la rend encore meilleure."
+            ]
         }
     ]
 
@@ -924,6 +955,12 @@ def charger_recettes():
                         bourguignon_copie = dict(bourguignon_defaut)
                         bourguignon_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(bourguignon_copie)
+                if not any("mimosa" in r.get("titre", "").lower() for r in donnees):
+                    mimosa_defaut = next((item for item in donnees_par_defaut() if "mimosa" in item.get("titre", "").lower()), None)
+                    if mimosa_defaut:
+                        mimosa_copie = dict(mimosa_defaut)
+                        mimosa_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(mimosa_copie)
                 return donnees
         except Exception:
             pass
