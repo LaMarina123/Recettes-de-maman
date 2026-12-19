@@ -225,9 +225,19 @@ st.markdown(f"""
         border-radius: 18px !important;
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
     }}
+    .cat-icone {{
+        height: 96px;
+        margin: 0.3rem 0 0.5rem 0;
+        display: flex; align-items: center; justify-content: center;
+    }}
+    .cat-icone img {{
+        max-height: 96px;
+        max-width: 70%;
+        object-fit: contain;
+    }}
     .cat-emoji {{
         width: 84px; height: 84px;
-        margin: 0.4rem auto 0.6rem auto;
+        margin: 0;
         border-radius: 50%;
         background: {t["sec_bg"]};
         border: 1px solid {t["border"]};
@@ -235,7 +245,10 @@ st.markdown(f"""
         font-size: 2.5rem;
     }}
     .cat-nom {{
+        display: flex; align-items: center; justify-content: center;
+        min-height: 2.8rem;
         text-align: center;
+        line-height: 1.15;
         font-family: 'Fraunces', Georgia, serif;
         font-size: 1.2rem;
         font-weight: 700;
@@ -915,6 +928,39 @@ def get_recette_par_id(rid):
     return None
 
 
+def logo_vers_data_uri(chemin):
+    try:
+        with open(chemin, "rb") as f:
+            b64 = base64.b64encode(f.read()).decode()
+        ext = "png" if chemin.lower().endswith(".png") else "jpeg"
+        return f"data:image/{ext};base64,{b64}"
+    except Exception:
+        return None
+
+def afficher_carte_categorie(cat, icone):
+    """Carte de catégorie : zone d'icône de hauteur fixe pour un alignement parfait."""
+    nb = len([r for r in RECETTES if r["categorie"] == cat])
+    logo_path = trouver_logo_categorie(cat)
+    logo_uri = logo_vers_data_uri(logo_path) if logo_path else None
+    if logo_uri:
+        icone_html = f"<div class='cat-icone'><img src='{logo_uri}' alt=''></div>"
+    else:
+        icone_html = f"<div class='cat-icone'><div class='cat-emoji'>{icone}</div></div>"
+    with st.container(border=True):
+        st.markdown(
+            icone_html
+            + f"<div class='cat-nom'>{html.escape(cat)}</div>"
+            + f"<div class='cat-nb'>{nb} recette{'s' if nb > 1 else ''}</div>",
+            unsafe_allow_html=True
+        )
+        st.button(
+            "Ouvrir →",
+            key=cat,
+            on_click=changer_vue,
+            args=("categorie", cat),
+            use_container_width=True
+        )
+
 def etape_vers_html(texte):
     """Convertit le **gras** et *italique* d'une étape en HTML (texte échappé)."""
     s = html.escape(texte)
@@ -1042,30 +1088,17 @@ if st.session_state.vue == "accueil":
     else:
         st.markdown("<div class='section-titre'>🍽️ Explorer par catégorie</div>", unsafe_allow_html=True)
         st.write("")
-        cols = st.columns(2)
-        for index, (cat, icone) in enumerate(CATEGORIES_CONFIG.items()):
-            with cols[index % 2]:
-                nb = len([r for r in RECETTES if r["categorie"] == cat])
-                logo_path = trouver_logo_categorie(cat)
-                with st.container(border=True):
-                    if logo_path:
-                        c_g, c_c, c_d = st.columns([1, 1.4, 1])
-                        with c_c:
-                            st.image(logo_path, use_container_width=True)
-                    else:
-                        st.markdown(f"<div class='cat-emoji'>{icone}</div>", unsafe_allow_html=True)
-                    st.markdown(
-                        f"<div class='cat-nom'>{cat}</div>"
-                        f"<div class='cat-nb'>{nb} recette{'s' if nb > 1 else ''}</div>",
-                        unsafe_allow_html=True
-                    )
-                    st.button(
-                        "Ouvrir →",
-                        key=cat,
-                        on_click=changer_vue,
-                        args=("categorie", cat),
-                        use_container_width=True
-                    )
+        items = list(CATEGORIES_CONFIG.items())
+        for debut in range(0, len(items), 2):
+            ligne = items[debut:debut + 2]
+            if len(ligne) == 2:
+                cols = st.columns(2)
+            else:
+                # carte seule : centrée, même largeur qu'une carte de la grille
+                cols = st.columns([1, 2, 1])[1:2]
+            for col, (cat, icone) in zip(cols, ligne):
+                with col:
+                    afficher_carte_categorie(cat, icone)
 
         recentes = sorted(RECETTES, key=lambda r: r.get("id", 0), reverse=True)[:3]
         if recentes:
