@@ -5,6 +5,7 @@ import time
 import base64
 import re
 import html
+import unicodedata
 from io import BytesIO
 
 try:
@@ -446,8 +447,10 @@ def obtenir_image_recette(recette):
     elif "pirochkis" in titre_lower or "piroshkis" in titre_lower:
         candidats.extend(RECETTES_IMAGES_LOCALES[8])
 
-    titre_norm = re.sub(r"[^a-z0-9]+", "_", titre_lower).strip("_")
-    titre_tiret = re.sub(r"[^a-z0-9]+", "-", titre_lower).strip("-")
+    titre_ascii = unicodedata.normalize("NFKD", titre_lower.replace("œ", "oe"))
+    titre_ascii = "".join(c for c in titre_ascii if not unicodedata.combining(c))
+    titre_norm = re.sub(r"[^a-z0-9]+", "_", titre_ascii).strip("_")
+    titre_tiret = re.sub(r"[^a-z0-9]+", "-", titre_ascii).strip("-")
     for base_nom in {titre_norm, titre_tiret}:
         if base_nom:
             candidats.extend([f"{base_nom}.png", f"{base_nom}.jpg", f"{base_nom}.jpeg"])
@@ -839,6 +842,42 @@ def donnees_par_defaut():
                 "**Assembler :** Remettre la viande, les carottes et les champignons dans la sauce, réchauffer doucement sans bouillir et servir avec du riz.",
                 "**Astuce de grand-mère :** Ne laissez jamais bouillir la sauce après avoir ajouté les jaunes d'œufs, sinon elle tourne."
             ]
+        },
+        {
+            "id": 10,
+            "categorie": "Plats consistants",
+            "titre": "Bœuf bourguignon",
+            "sous_titre": "Mijoté lentement, comme chez Mamie",
+            "temps": "3 h",
+            "base_qte": 6,
+            "base_unite": "p",
+            "minuteur_secondes": 9000,
+            "image": None,
+            "ingredients": [
+                {"qte": 1200, "unite": "g", "nom": "de bœuf à braiser (paleron ou jumeau)"},
+                {"qte": 150, "unite": "g", "nom": "de lardons fumés"},
+                {"qte": 3, "unite": "", "nom": "carottes"},
+                {"qte": 2, "unite": "", "nom": "oignons"},
+                {"qte": 2, "unite": "gousses", "nom": "d'ail"},
+                {"qte": 75, "unite": "cl", "nom": "de vin rouge corsé"},
+                {"qte": 25, "unite": "cl", "nom": "de bouillon de bœuf"},
+                {"qte": 2, "unite": "c. à soupe", "nom": "de farine"},
+                {"qte": 1, "unite": "", "nom": "bouquet garni"},
+                {"qte": 250, "unite": "g", "nom": "de champignons de Paris"},
+                {"qte": 2, "unite": "c. à soupe", "nom": "d'huile"},
+                {"qte": 0, "unite": "", "nom": "Sel et poivre"},
+                {"qte": 0, "unite": "", "nom": "Pommes de terre vapeur pour accompagner"}
+            ],
+            "etapes": [
+                "**Préparer la viande :** Couper le bœuf en gros cubes et les éponger avec du papier absorbant pour qu'ils dorent bien.",
+                "**Saisir :** Dans une cocotte, faire dorer les cubes de bœuf à l'huile par petites quantités, puis les réserver. Faire revenir les lardons dans la même cocotte.",
+                "**Légumes :** Ajouter les oignons émincés, les carottes en rondelles et l'ail écrasé. Laisser colorer 5 min.",
+                "**Fariner :** Remettre la viande, saupoudrer de farine et mélanger 2 min jusqu'à ce que tout soit bien enrobé.",
+                "**Mouiller :** Verser le vin rouge et le bouillon, ajouter le bouquet garni, saler légèrement et poivrer. Porter à frémissement.",
+                "**Mijoter :** Préchauffer le four à **160 °C**, couvrir la cocotte et enfourner **2 h 30**, jusqu'à ce que la viande se détache à la fourchette.",
+                "**Champignons :** 20 min avant la fin, poêler les champignons coupés en quartiers et les ajouter à la cocotte.",
+                "**Astuce de grand-mère :** Le bourguignon est encore meilleur réchauffé le lendemain, quand la sauce a bien pris la saveur de la viande."
+            ]
         }
     ]
 
@@ -879,6 +918,12 @@ def charger_recettes():
                         blanquette_copie = dict(blanquette_defaut)
                         blanquette_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(blanquette_copie)
+                if not any("bourguignon" in r.get("titre", "").lower() for r in donnees):
+                    bourguignon_defaut = next((item for item in donnees_par_defaut() if "bourguignon" in item.get("titre", "").lower()), None)
+                    if bourguignon_defaut:
+                        bourguignon_copie = dict(bourguignon_defaut)
+                        bourguignon_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(bourguignon_copie)
                 return donnees
         except Exception:
             pass
