@@ -1,15 +1,4 @@
 import streamlit as st
-from pathlib import Path
-
-# 1. Définir le dossier où se trouve app.py
-BASE_DIR = Path(__file__).resolve().parent
-
-# 2. Définir le chemin du sous-dossier à créer
-DOSSIER_IMAGES = BASE_DIR / "images"
-
-# 3. Créer le répertoire s'il n'existe pas encore
-DOSSIER_IMAGES.mkdir(parents=True, exist_ok=True)
-import streamlit as st
 import json
 import os
 import time
@@ -375,6 +364,21 @@ st.markdown(f"""
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 FICHIER_JSON = os.path.join(BASE_DIR, "recettes.json")
 
+# Dossier des photos (au même niveau que app.py)
+IMAGES_DIR = os.path.join(BASE_DIR, "images")
+try:
+    os.makedirs(IMAGES_DIR, exist_ok=True)
+except Exception:
+    pass
+
+def chercher_image_locale(nom_fichier):
+    """Cherche une image d'abord dans le dossier images/, puis à côté de app.py."""
+    for dossier in (IMAGES_DIR, BASE_DIR):
+        chemin = os.path.join(dossier, nom_fichier)
+        if os.path.isfile(chemin) and image_est_valide(chemin):
+            return chemin
+    return None
+
 CATEGORIES_CONFIG = {
     "Apéro": "🥂",
     "Entrées": "🥗",
@@ -408,8 +412,8 @@ RECETTES_IMAGES_LOCALES = {
 def trouver_logo_categorie(cat):
     fichiers = CATEGORIES_LOGOS.get(cat, [])
     for nom_fichier in fichiers:
-        chemin = os.path.join(BASE_DIR, nom_fichier)
-        if os.path.exists(chemin) and image_est_valide(chemin):
+        chemin = chercher_image_locale(nom_fichier)
+        if chemin:
             return chemin
     return None
 
@@ -434,6 +438,9 @@ def obtenir_image_recette(recette):
             chemin_direct = os.path.join(BASE_DIR, img_val)
             if os.path.exists(chemin_direct) and image_est_valide(chemin_direct):
                 return chemin_direct
+            chemin_dossier = chercher_image_locale(os.path.basename(img_val))
+            if chemin_dossier:
+                return chemin_dossier
         else:
             return img_val
 
@@ -467,8 +474,8 @@ def obtenir_image_recette(recette):
             candidats.extend([f"{base_nom}.png", f"{base_nom}.jpg", f"{base_nom}.jpeg"])
 
     for nom_fichier in candidats:
-        chemin = os.path.join(BASE_DIR, nom_fichier)
-        if os.path.exists(chemin) and image_est_valide(chemin):
+        chemin = chercher_image_locale(nom_fichier)
+        if chemin:
             return chemin
     return None
 
@@ -479,11 +486,31 @@ def format_qty(val, unit=""):
     return f"{arrondi} {unit}".strip()
 
 def image_vers_base64(uploaded_file):
+    """Convertit une photo envoyée en texte base64, en la réduisant (900 px max, JPEG)
+    pour garder recettes.json léger."""
     if uploaded_file is None:
         return None
     bytes_data = uploaded_file.getvalue()
-    b64 = base64.b64encode(bytes_data).decode()
     mime = uploaded_file.type or "image/jpeg"
+    if PIL_DISPO:
+        try:
+            from PIL import ImageOps
+            im = ImageOps.exif_transpose(Image.open(BytesIO(bytes_data)))
+            if im.mode in ("RGBA", "LA", "P"):
+                im = im.convert("RGBA")
+                fond = Image.new("RGB", im.size, (255, 255, 255))
+                fond.paste(im, mask=im.split()[-1])
+                im = fond
+            else:
+                im = im.convert("RGB")
+            im.thumbnail((900, 900))
+            tampon = BytesIO()
+            im.save(tampon, "JPEG", quality=75, optimize=True)
+            bytes_data = tampon.getvalue()
+            mime = "image/jpeg"
+        except Exception:
+            pass
+    b64 = base64.b64encode(bytes_data).decode()
     return f"data:{mime};base64,{b64}"
 
 def extraire_minutes(temps_str):
