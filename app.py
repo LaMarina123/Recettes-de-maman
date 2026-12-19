@@ -802,6 +802,43 @@ def donnees_par_defaut():
                 "**Préparer le moule :** Mettre une feuille de papier sulfurisé dans un moule à manqué (**Ø 20 cm**).",
                 "**Cuisson :** Transvaser le contenu dans le moule à manqué et enfourner pendant **30 min à 180 °C**."
             ]
+        },
+        {
+            "id": 9,
+            "categorie": "Plats consistants",
+            "titre": "Blanquette de veau",
+            "sous_titre": "Le plat du dimanche de grand-mère",
+            "temps": "2 h",
+            "base_qte": 6,
+            "base_unite": "p",
+            "minuteur_secondes": 5400,
+            "image": None,
+            "ingredients": [
+                {"qte": 1200, "unite": "g", "nom": "de veau à blanquette (épaule ou poitrine)"},
+                {"qte": 2, "unite": "", "nom": "carottes"},
+                {"qte": 2, "unite": "", "nom": "oignons"},
+                {"qte": 1, "unite": "", "nom": "bouquet garni"},
+                {"qte": 1, "unite": "", "nom": "clou de girofle"},
+                {"qte": 1, "unite": "l", "nom": "d'eau"},
+                {"qte": 250, "unite": "g", "nom": "de champignons de Paris"},
+                {"qte": 40, "unite": "g", "nom": "de beurre"},
+                {"qte": 40, "unite": "g", "nom": "de farine"},
+                {"qte": 2, "unite": "", "nom": "jaunes d'œufs"},
+                {"qte": 10, "unite": "cl", "nom": "de crème fraîche épaisse"},
+                {"qte": 1, "unite": "", "nom": "citron (le jus)"},
+                {"qte": 0, "unite": "", "nom": "Sel, poivre et noix de muscade"},
+                {"qte": 0, "unite": "", "nom": "Riz blanc pour accompagner"}
+            ],
+            "etapes": [
+                "**Préparer la viande :** Couper le veau en morceaux et les mettre dans une grande cocotte avec l'eau froide. Porter doucement à ébullition et écumer.",
+                "**Parfumer :** Ajouter les carottes en rondelles, un oignon piqué du clou de girofle, le bouquet garni, du sel et du poivre.",
+                "**Mijoter :** Couvrir et laisser cuire à feu doux **1 h 30**, jusqu'à ce que la viande soit très tendre.",
+                "**Champignons :** Pendant ce temps, faire revenir les champignons émincés dans un peu de beurre avec quelques gouttes de citron.",
+                "**Sauce :** Filtrer le bouillon et en garder 1 litre. Dans une casserole, faire fondre le beurre, ajouter la farine, puis verser le bouillon petit à petit en fouettant. Laisser épaissir 10 min.",
+                "**Liaison :** Hors du feu, mélanger les jaunes d'œufs et la crème, puis les verser dans la sauce en fouettant. Ajouter le jus de citron et une pointe de muscade.",
+                "**Assembler :** Remettre la viande, les carottes et les champignons dans la sauce, réchauffer doucement sans bouillir et servir avec du riz.",
+                "**Astuce de grand-mère :** Ne laissez jamais bouillir la sauce après avoir ajouté les jaunes d'œufs, sinon elle tourne."
+            ]
         }
     ]
 
@@ -836,6 +873,12 @@ def charger_recettes():
                         yaourt_copie = dict(yaourt_defaut)
                         yaourt_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(yaourt_copie)
+                if not any("blanquette" in r.get("titre", "").lower() for r in donnees):
+                    blanquette_defaut = next((item for item in donnees_par_defaut() if "blanquette" in item.get("titre", "").lower()), None)
+                    if blanquette_defaut:
+                        blanquette_copie = dict(blanquette_defaut)
+                        blanquette_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(blanquette_copie)
                 return donnees
         except Exception:
             pass
