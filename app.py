@@ -909,6 +909,37 @@ def donnees_par_defaut():
                 "**Dresser :** Poser les œufs sur un lit de salade avec quelques quartiers de tomate et servir bien frais.",
                 "**Astuce de grand-mère :** Piquez la coquille avant de cuire pour éviter qu'elle ne se fendille, et une mayonnaise maison la rend encore meilleure."
             ]
+        },
+        {
+            "id": 12,
+            "categorie": "Entrées",
+            "titre": "Soupe à l'oignon gratinée",
+            "sous_titre": "La soupe qui réchauffe les soirs d'hiver",
+            "temps": "1 h",
+            "base_qte": 6,
+            "base_unite": "p",
+            "minuteur_secondes": 1500,
+            "image": None,
+            "ingredients": [
+                {"qte": 1000, "unite": "g", "nom": "d'oignons jaunes"},
+                {"qte": 50, "unite": "g", "nom": "de beurre"},
+                {"qte": 1, "unite": "c. à soupe", "nom": "de farine"},
+                {"qte": 15, "unite": "cl", "nom": "de vin blanc sec"},
+                {"qte": 150, "unite": "cl", "nom": "de bouillon de bœuf ou de volaille"},
+                {"qte": 1, "unite": "", "nom": "brin de thym"},
+                {"qte": 12, "unite": "tranches", "nom": "de baguette"},
+                {"qte": 150, "unite": "g", "nom": "de gruyère râpé"},
+                {"qte": 0, "unite": "", "nom": "Sel et poivre"}
+            ],
+            "etapes": [
+                "**Émincer :** Éplucher les oignons et les couper en fines lamelles.",
+                "**Faire dorer :** Faire fondre le beurre dans une grande casserole et y faire revenir les oignons à feu moyen **20 minutes**, en remuant souvent, jusqu'à ce qu'ils soient bien dorés et fondants.",
+                "**Fariner :** Saupoudrer de farine, mélanger 1 minute, puis verser le vin blanc et laisser réduire de moitié.",
+                "**Mouiller :** Ajouter le bouillon chaud, le thym, du sel et du poivre, puis laisser mijoter **25 minutes** à feu doux.",
+                "**Préparer les croûtons :** Préchauffer le four à **200 °C** (grill) et faire griller les tranches de baguette 3 minutes de chaque côté.",
+                "**Gratiner :** Verser la soupe dans des bols allant au four, poser les croûtons dessus, couvrir de gruyère et passer 5 à 8 minutes sous le grill jusqu'à ce que le fromage soit doré et bien fondu.",
+                "**Astuce de grand-mère :** Plus les oignons dorent lentement, plus la soupe est sucrée et parfumée : ne les brusquez pas."
+            ]
         }
     ]
 
@@ -961,6 +992,12 @@ def charger_recettes():
                         mimosa_copie = dict(mimosa_defaut)
                         mimosa_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(mimosa_copie)
+                if not any("soupe à l'oignon" in r.get("titre", "").lower() or "soupe a l'oignon" in r.get("titre", "").lower() for r in donnees):
+                    soupe_defaut = next((item for item in donnees_par_defaut() if "soupe à l'oignon" in item.get("titre", "").lower()), None)
+                    if soupe_defaut:
+                        soupe_copie = dict(soupe_defaut)
+                        soupe_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(soupe_copie)
                 return donnees
         except Exception:
             pass
