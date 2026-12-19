@@ -1,4 +1,15 @@
 import streamlit as st
+from pathlib import Path
+
+# 1. Définir le dossier où se trouve app.py
+BASE_DIR = Path(__file__).resolve().parent
+
+# 2. Définir le chemin du sous-dossier à créer
+DOSSIER_IMAGES = BASE_DIR / "images"
+
+# 3. Créer le répertoire s'il n'existe pas encore
+DOSSIER_IMAGES.mkdir(parents=True, exist_ok=True)
+import streamlit as st
 import json
 import os
 import time
