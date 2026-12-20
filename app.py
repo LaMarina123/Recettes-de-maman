@@ -470,6 +470,7 @@ MOTS_CLES_IMAGES = [
     ("bourguignon", ["boeuf_bourguignon.png", "boeuf-bourguignon.png", "boeuf_bourguignon.jpg"]),
     ("truffe", ["truffes.png", "truffes_au_chocolat.png", "truffes-au-chocolat.png", "truffes.jpg", "truffes_au_chocolat.jpg"]),
     ("ice tea", ["ice-tea.png", "ice_tea.png", "ice-tea.jpg", "ice_tea.jpg", "the-glace.png", "the_glace.png"]),
+    ("champignon", ["potage-champignon.png", "potage-champignons.png", "potage_champignons.png", "potage-aux-champignons.png", "potage-champignon.jpg"]),
     ("béchamel", ["bechamel.png", "bechamel-claire.png", "bechamel_claire.png", "bechamel.jpg"]),
     ("cresson", ["potage-cresson.png", "potage_cresson.png", "potage-veloute-de-cresson.png", "potage-cresson.jpg"]),
 ]
@@ -1370,6 +1371,36 @@ def donnees_par_defaut():
                 "**Assaisonner :** Saler, poivrer et ajouter une pointe de muscade.",
                 "**Astuce :** Si des grumeaux se forment, passez la sauce au chinois ou donnez un coup de mixeur plongeant."
             ]
+        },
+        {
+            "id": 24,
+            "categorie": "Entrées",
+            "sous_categorie": "Potages",
+            "titre": "Potage aux champignons",
+            "sous_titre": "Potages divers",
+            "temps": "20 min + 35 min cuisson",
+            "base_qte": 4,
+            "base_unite": "p",
+            "minuteur_secondes": 2100,
+            "image": None,
+            "ingredients": [
+                {"qte": 1250, "unite": "ml", "nom": "d'eau"},
+                {"qte": 150, "unite": "g", "nom": "de champignons de Paris"},
+                {"qte": 75, "unite": "g", "nom": "de crème de riz"},
+                {"qte": 50, "unite": "g", "nom": "de beurre"},
+                {"qte": 1, "unite": "", "nom": "oignon haché"},
+                {"qte": 4, "unite": "c. à soupe", "nom": "de crème fraîche"},
+                {"qte": 0, "unite": "", "nom": "Sel et poivre"}
+            ],
+            "etapes": [
+                "**Préparer les champignons :** Laver les champignons sans les éplucher. En prendre **90 g** et les couper en fines lamelles (garder le reste pour la garniture).",
+                "**Cuire :** Mettre les lamelles dans une casserole, recouvrir d'eau bouillante, ajouter l'oignon haché, saler et poivrer. Laisser cuire à feu doux **30 minutes**.",
+                "**Mixer :** Passer au tamis ou broyer au mixeur, puis faire reprendre l'ébullition.",
+                "**Épaissir :** Délayer la crème de riz avec 3 cuillerées d'eau froide et la verser dans le potage. Continuer l'ébullition pendant **2 minutes**.",
+                "**Préparer la garniture :** Pendant ce temps, faire chauffer la moitié du beurre dans une petite sauteuse et y faire revenir le reste des champignons hachés, salés et poivrés.",
+                "**Servir :** Hors du feu, incorporer les champignons au potage et verser dans une soupière chaude. Répartir le reste du beurre en noisettes à la surface.",
+                "**Astuce :** La crème fraîche figure dans la liste des ingrédients du livre mais pas dans la préparation : on peut l'ajouter au moment de servir."
+            ]
         }
     ]
 
@@ -1494,6 +1525,12 @@ def charger_recettes():
                         bechamel_copie = dict(bechamel_defaut)
                         bechamel_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(bechamel_copie)
+                if not any("potage aux champignons" in r.get("titre", "").lower() for r in donnees):
+                    champi_defaut = next((item for item in donnees_par_defaut() if "potage aux champignons" in item.get("titre", "").lower()), None)
+                    if champi_defaut:
+                        champi_copie = dict(champi_defaut)
+                        champi_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(champi_copie)
                 appliquer_sous_categories_auto(donnees)
                 return donnees
         except Exception:
