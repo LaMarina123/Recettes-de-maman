@@ -397,7 +397,8 @@ CATEGORIES_CONFIG = {
     "Entrées": "🥗",
     "Plats consistants": "🍲",
     "Desserts": "🍰",
-    "Petites gourmandises": "🍪"
+    "Petites gourmandises": "🍪",
+    "Cocktail - Boissons": "🍹"
 }
 CATEGORIES = list(CATEGORIES_CONFIG.keys())
 
@@ -407,7 +408,8 @@ CATEGORIES_LOGOS = {
     "Entrées": ["Entrees.png", "Entrées.png", "entree.png", "entrees.png"],
     "Plats consistants": ["Plats_consistants.png", "plats_consistants.png"],
     "Desserts": ["dessert.png", "Desserts.png", "Dessert.png"],
-    "Petites gourmandises": ["Petites_gourmandises.png", "petites_gourmandises.png", "gourmandises.png"]
+    "Petites gourmandises": ["Petites_gourmandises.png", "petites_gourmandises.png", "gourmandises.png"],
+    "Cocktail - Boissons": ["Cocktail_Boissons.png", "cocktail_boissons.png", "cocktail-boissons.png", "Cocktails.png", "cocktails.png", "cocktail.png", "Boissons.png", "boissons.png"]
 }
 
 # Photos locales automatiques par recette (détection dans le dossier de app.py)
