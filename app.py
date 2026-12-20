@@ -470,6 +470,7 @@ MOTS_CLES_IMAGES = [
     ("bourguignon", ["boeuf_bourguignon.png", "boeuf-bourguignon.png", "boeuf_bourguignon.jpg"]),
     ("truffe", ["truffes.png", "truffes_au_chocolat.png", "truffes-au-chocolat.png", "truffes.jpg", "truffes_au_chocolat.jpg"]),
     ("ice tea", ["ice-tea.png", "ice_tea.png", "ice-tea.jpg", "ice_tea.jpg", "the-glace.png", "the_glace.png"]),
+    ("fondue", ["fondue-fromage.png", "fondue_fromage.png", "fondue-au-fromage.png", "fondue.png", "fondue-fromage.jpg"]),
     ("champignon", ["potage-champignon.png", "potage-champignons.png", "potage_champignons.png", "potage-aux-champignons.png", "potage-champignon.jpg"]),
     ("béchamel", ["bechamel.png", "bechamel-claire.png", "bechamel_claire.png", "bechamel.jpg"]),
     ("cresson", ["potage-cresson.png", "potage_cresson.png", "potage-veloute-de-cresson.png", "potage-cresson.jpg"]),
@@ -1401,6 +1402,33 @@ def donnees_par_defaut():
                 "**Servir :** Hors du feu, incorporer les champignons au potage et verser dans une soupière chaude. Répartir le reste du beurre en noisettes à la surface.",
                 "**Astuce :** La crème fraîche figure dans la liste des ingrédients du livre mais pas dans la préparation : on peut l'ajouter au moment de servir."
             ]
+        },
+        {
+            "id": 25,
+            "categorie": "Plats consistants",
+            "titre": "Fondue au fromage",
+            "sous_titre": "Pour 5 ou 6 personnes, avec un vin blanc d'Arbois",
+            "temps": "10 min + 20 min cuisson",
+            "base_qte": 6,
+            "base_unite": "p",
+            "minuteur_secondes": 1200,
+            "image": None,
+            "ingredients": [
+                {"qte": 450, "unite": "g", "nom": "de gruyère"},
+                {"qte": 4, "unite": "verres", "nom": "de vin blanc sec"},
+                {"qte": 2, "unite": "c. à soupe", "nom": "de kirsch"},
+                {"qte": 1, "unite": "gousse", "nom": "d'ail"},
+                {"qte": 1, "unite": "petite corbeille", "nom": "de pain coupé en petits cubes"},
+                {"qte": 0, "unite": "", "nom": "Poivre"}
+            ],
+            "etapes": [
+                "**Préparer le poêlon :** Frotter d'ail l'intérieur d'un poêlon en terre.",
+                "**Garnir :** Mettre le fromage coupé en petites lamelles dans le poêlon et le recouvrir de vin blanc.",
+                "**Faire fondre :** Placer le poêlon sur feu doux. Mélanger et tourner avec une cuillère en bois jusqu'à ce que le fromage soit transformé en une pâte lisse.",
+                "**Assaisonner :** Arroser de kirsch, poivrer et laisser **1 minute** sur le feu.",
+                "**Servir :** Placer le poêlon sur un réchaud au centre de la table. Chacun trempe dans la préparation un petit dé de pain piqué au bout d'une longue fourchette et l'enrobe complètement de fromage fondu.",
+                "**Astuce :** Servir avec un vin blanc d'Arbois."
+            ]
         }
     ]
 
@@ -1531,6 +1559,12 @@ def charger_recettes():
                         champi_copie = dict(champi_defaut)
                         champi_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(champi_copie)
+                if not any("fondue" in r.get("titre", "").lower() for r in donnees):
+                    fondue_defaut = next((item for item in donnees_par_defaut() if "fondue" in item.get("titre", "").lower()), None)
+                    if fondue_defaut:
+                        fondue_copie = dict(fondue_defaut)
+                        fondue_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(fondue_copie)
                 appliquer_sous_categories_auto(donnees)
                 return donnees
         except Exception:
