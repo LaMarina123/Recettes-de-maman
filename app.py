@@ -404,6 +404,7 @@ CATEGORIES = list(CATEGORIES_CONFIG.keys())
 
 # Sous-catégories : {catégorie: {nom de la sous-catégorie: icône}}
 SOUS_CATEGORIES = {
+    "Entrées": {"Potages": "🍲"},
     "Plats consistants": {"Viandes": "🥩", "Poissons": "🐟", "Sauces": "🥣"}
 }
 
@@ -415,6 +416,8 @@ SOUS_CATEGORIES_AUTO = [
     ("pain de viande", "Viandes"),
     ("tomates farcies", "Viandes"),
     ("cabillaud", "Poissons"),
+    ("potage", "Potages"),
+    ("soupe", "Potages"),
 ]
 
 def appliquer_sous_categories_auto(donnees):
