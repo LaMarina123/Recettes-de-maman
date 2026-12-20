@@ -1065,6 +1065,32 @@ def donnees_par_defaut():
                 "**Finition :** Compléter avec l'eau gazeuse, remuer délicatement et décorer d'un brin de menthe.",
                 "**Astuce :** Pour une version sans alcool, supprimez le rhum et complétez avec plus d'eau gazeuse : c'est un virgin mojito. L'alcool est à consommer avec modération."
             ]
+        },
+        {
+            "id": 15,
+            "categorie": "Cocktail - Boissons",
+            "titre": "Virgin mojito",
+            "sous_titre": "Mojito sans alcool, pour toute la famille",
+            "temps": "5 min",
+            "base_qte": 4,
+            "base_unite": "p",
+            "minuteur_secondes": 0,
+            "image": None,
+            "ingredients": [
+                {"qte": 4, "unite": "", "nom": "citrons verts"},
+                {"qte": 8, "unite": "c. à café", "nom": "de sucre de canne en poudre"},
+                {"qte": 40, "unite": "", "nom": "feuilles de menthe fraîche"},
+                {"qte": 60, "unite": "cl", "nom": "d'eau gazeuse bien froide"},
+                {"qte": 0, "unite": "", "nom": "Glaçons pilés"}
+            ],
+            "etapes": [
+                "**Préparer les citrons :** Laver les citrons verts et les couper en petits morceaux (en 8 par citron). Répartir dans les verres.",
+                "**Sucrer :** Ajouter le sucre dans chaque verre.",
+                "**Écraser :** Ajouter la menthe et écraser doucement avec un pilon ou une cuillère pour libérer le jus du citron et les arômes, sans réduire la menthe en bouillie.",
+                "**Glacer :** Remplir les verres de glaçons pilés.",
+                "**Finition :** Compléter avec l'eau gazeuse, remuer délicatement pour dissoudre le sucre et décorer d'un brin de menthe.",
+                "**Astuce :** Goûtez avant de servir : ajoutez un peu de sucre si c'est trop acide, ou le jus d'un demi-citron vert si c'est trop doux."
+            ]
         }
     ]
 
@@ -1129,12 +1155,18 @@ def charger_recettes():
                         icetea_copie = dict(icetea_defaut)
                         icetea_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(icetea_copie)
-                if not any("mojito" in r.get("titre", "").lower() for r in donnees):
+                if not any(r.get("titre", "").strip().lower() == "mojito" for r in donnees):
                     mojito_defaut = next((item for item in donnees_par_defaut() if item.get("titre", "").lower() == "mojito"), None)
                     if mojito_defaut:
                         mojito_copie = dict(mojito_defaut)
                         mojito_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(mojito_copie)
+                if not any("virgin" in r.get("titre", "").lower() for r in donnees):
+                    virgin_defaut = next((item for item in donnees_par_defaut() if item.get("titre", "").lower() == "virgin mojito"), None)
+                    if virgin_defaut:
+                        virgin_copie = dict(virgin_defaut)
+                        virgin_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(virgin_copie)
                 return donnees
         except Exception:
             pass
