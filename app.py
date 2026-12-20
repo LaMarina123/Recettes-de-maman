@@ -1187,6 +1187,39 @@ def donnees_par_defaut():
                 "**Gratiner :** Enfourner **25 minutes**, jusqu'à ce que le dessus soit bien doré et que la sauce bouillonne.",
                 "**Astuce :** Bien égoutter les chicons est essentiel : s'ils retiennent l'eau, la sauce devient liquide. Pour une version sans jambon, posez-les directement dans le plat."
             ]
+        },
+        {
+            "id": 19,
+            "categorie": "Plats consistants",
+            "titre": "Tomates farcies",
+            "sous_titre": "Le grand classique des repas d'été, à servir avec du riz",
+            "temps": "25 min + 45 min cuisson",
+            "base_qte": 6,
+            "base_unite": "p",
+            "minuteur_secondes": 2700,
+            "image": None,
+            "ingredients": [
+                {"qte": 6, "unite": "", "nom": "grosses tomates rondes et fermes"},
+                {"qte": 500, "unite": "g", "nom": "de viande hachée (bœuf, porc ou chair à saucisse)"},
+                {"qte": 1, "unite": "", "nom": "oignon"},
+                {"qte": 2, "unite": "gousses", "nom": "d'ail"},
+                {"qte": 1, "unite": "", "nom": "œuf"},
+                {"qte": 3, "unite": "c. à soupe", "nom": "de chapelure"},
+                {"qte": 2, "unite": "c. à soupe", "nom": "de persil haché"},
+                {"qte": 3, "unite": "c. à soupe", "nom": "d'huile d'olive"},
+                {"qte": 0, "unite": "", "nom": "Sel et poivre"},
+                {"qte": 0, "unite": "", "nom": "Riz blanc pour accompagner"}
+            ],
+            "etapes": [
+                "**Préchauffer :** Préchauffer le four à **180 °C**.",
+                "**Préparer les tomates :** Couper un chapeau au sommet de chaque tomate et le réserver. Évider les tomates avec une petite cuillère, garder la pulpe dans un bol, saler légèrement l'intérieur et les retourner quelques minutes sur du papier absorbant.",
+                "**Préparer la farce :** Hacher finement l'oignon et l'ail. Dans un saladier, mélanger la viande, l'oignon, l'ail, l'œuf, la chapelure, le persil, du sel et du poivre, puis ajouter 2 cuillères de la pulpe de tomate écrasée.",
+                "**Farcir :** Remplir les tomates de farce sans trop tasser et remettre les chapeaux.",
+                "**Dresser le plat :** Poser les tomates dans un plat allant au four, côte à côte. Verser un peu de pulpe de tomate au fond du plat et arroser les tomates d'huile d'olive.",
+                "**Cuisson :** Enfourner **45 minutes**, en arrosant avec le jus du plat à mi-cuisson. La viande doit être bien cuite à cœur.",
+                "**Servir :** Servir bien chaud avec du riz, en arrosant du jus de cuisson.",
+                "**Astuce :** Choisissez des tomates de taille régulière pour qu'elles cuisent en même temps, et pas trop mûres, pour qu'elles tiennent à la cuisson."
+            ]
         }
     ]
 
@@ -1281,6 +1314,12 @@ def charger_recettes():
                         chicon_copie = dict(chicon_defaut)
                         chicon_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(chicon_copie)
+                if not any("tomate" in r.get("titre", "").lower() and "farci" in r.get("titre", "").lower() for r in donnees):
+                    tomates_defaut = next((item for item in donnees_par_defaut() if "tomates farcies" in item.get("titre", "").lower()), None)
+                    if tomates_defaut:
+                        tomates_copie = dict(tomates_defaut)
+                        tomates_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(tomates_copie)
                 return donnees
         except Exception:
             pass
