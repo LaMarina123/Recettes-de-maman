@@ -1597,8 +1597,7 @@ elif st.session_state.vue == "recette":
     nb_courses_rec = len(st.session_state.liste_courses)
     col_act1, col_act2, col_act3 = st.columns(3)
     with col_act1:
-        if st.button("➕ Ajouter la sélection", use_container_width=True, type="primary",
-                     help="N'ajoute que les ingrédients cochés dans la liste ci-dessous."):
+        if st.button("➕ Ajouter la sélection", use_container_width=True, type="primary"):
             # Uniquement les ingrédients cochés
             ings_selectionnes = [
                 ing for idx, ing in enumerate(recette["ingredients"])
