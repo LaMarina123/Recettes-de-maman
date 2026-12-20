@@ -434,6 +434,7 @@ MOTS_CLES_IMAGES = [
     ("pizza", ["Pizza-sticks.png", "pizza-sticks.jpg"]),
     ("cocotte", ["oeuf-cocotte.png", "oeuf-cocotte.jpg", "oeufs-cocotte.png"]),
     ("bourguignon", ["boeuf_bourguignon.png", "boeuf-bourguignon.png", "boeuf_bourguignon.jpg"]),
+    ("ice tea", ["ice-tea.png", "ice_tea.png", "ice-tea.jpg", "ice_tea.jpg", "the-glace.png", "the_glace.png"]),
 ]
 
 def trouver_logo_categorie(cat):
@@ -1009,6 +1010,33 @@ def donnees_par_defaut():
                 "**Gratiner :** Verser la soupe dans des bols allant au four, poser les croûtons dessus, couvrir de gruyère et passer 5 à 8 minutes sous le grill jusqu'à ce que le fromage soit doré et bien fondu.",
                 "**Astuce de grand-mère :** Plus les oignons dorent lentement, plus la soupe est sucrée et parfumée : ne les brusquez pas."
             ]
+        },
+        {
+            "id": 13,
+            "categorie": "Cocktail - Boissons",
+            "titre": "Sirop de thé glacé – Ice tea citron menthe",
+            "sous_titre": "Sirop concentré à diluer, inspiré de la recette Cookomix (environ 75 cl)",
+            "temps": "10 min + 17 min cuisson",
+            "base_qte": 750,
+            "base_unite": " ml",
+            "minuteur_secondes": 720,
+            "image": None,
+            "ingredients": [
+                {"qte": 600, "unite": "g", "nom": "de sucre en poudre"},
+                {"qte": 500, "unite": "g", "nom": "de jus de citron (environ 1,5 kg de citrons)"},
+                {"qte": 6, "unite": "sachets", "nom": "de thé noir"},
+                {"qte": 20, "unite": "g", "nom": "de feuilles de menthe fraîche (feuilles seulement)"},
+                {"qte": 0, "unite": "", "nom": "Eau très froide et glaçons pour servir"}
+            ],
+            "etapes": [
+                "**Presser les citrons :** Presser les citrons pour obtenir 500 g de jus.",
+                "**Cuire le sirop :** Dans une casserole, mélanger le sucre et le jus de citron. Chauffer à feu doux à moyen en remuant jusqu'à dissolution du sucre, puis laisser frémir **12 minutes** sans faire bouillir fort.",
+                "**Infuser :** Ajouter les sachets de thé et les feuilles de menthe, puis laisser chauffer encore **5 minutes** à frémissement.",
+                "**Filtrer :** Passer le sirop au tamis et le verser à l'aide d'un entonnoir dans une bouteille propre.",
+                "**Refroidir :** Laisser refroidir à température ambiante, puis fermer et conserver au réfrigérateur (il se garde plusieurs mois).",
+                "**Servir :** Diluer le sirop avec de l'eau très froide et ajouter des glaçons. À doser selon votre goût : le sirop est concentré, comptez par exemple 1 volume de sirop pour 6 volumes d'eau. Il se marie aussi avec de l'eau pétillante.",
+                "**Astuce :** Pressez les citrons à l'avance : il en faut une grande quantité, environ 12 à 15 selon leur taille."
+            ]
         }
     ]
 
@@ -1067,6 +1095,12 @@ def charger_recettes():
                         soupe_copie = dict(soupe_defaut)
                         soupe_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(soupe_copie)
+                if not any("ice tea" in r.get("titre", "").lower() or "thé glacé" in r.get("titre", "").lower() for r in donnees):
+                    icetea_defaut = next((item for item in donnees_par_defaut() if "ice tea" in item.get("titre", "").lower()), None)
+                    if icetea_defaut:
+                        icetea_copie = dict(icetea_defaut)
+                        icetea_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(icetea_copie)
                 return donnees
         except Exception:
             pass
