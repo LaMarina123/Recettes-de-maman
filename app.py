@@ -434,6 +434,7 @@ MOTS_CLES_IMAGES = [
     ("pizza", ["Pizza-sticks.png", "pizza-sticks.jpg"]),
     ("cocotte", ["oeuf-cocotte.png", "oeuf-cocotte.jpg", "oeufs-cocotte.png"]),
     ("bourguignon", ["boeuf_bourguignon.png", "boeuf-bourguignon.png", "boeuf_bourguignon.jpg"]),
+    ("truffe", ["truffes.png", "truffes_au_chocolat.png", "truffes-au-chocolat.png", "truffes.jpg", "truffes_au_chocolat.jpg"]),
     ("ice tea", ["ice-tea.png", "ice_tea.png", "ice-tea.jpg", "ice_tea.jpg", "the-glace.png", "the_glace.png"]),
 ]
 
@@ -1252,6 +1253,32 @@ def donnees_par_defaut():
                 "**Dresser :** Poser les îles sur la crème anglaise bien froide et napper de caramel au dernier moment.",
                 "**Astuce :** Si la crème commence à tourner, retirez-la aussitôt du feu et fouettez énergiquement, ou passez-la au mixeur plongeant."
             ]
+        },
+        {
+            "id": 21,
+            "categorie": "Petites gourmandises",
+            "titre": "Truffes au chocolat",
+            "sous_titre": "Ganache fondante roulée dans le cacao (environ 25 truffes)",
+            "temps": "20 min + 2 h repos",
+            "base_qte": 25,
+            "base_unite": " truffes",
+            "minuteur_secondes": 7200,
+            "image": None,
+            "ingredients": [
+                {"qte": 200, "unite": "g", "nom": "de chocolat noir de qualité (60 à 70 % de cacao)"},
+                {"qte": 20, "unite": "cl", "nom": "de crème liquide entière"},
+                {"qte": 20, "unite": "g", "nom": "de beurre doux, en petits morceaux"},
+                {"qte": 40, "unite": "g", "nom": "de cacao amer en poudre"}
+            ],
+            "etapes": [
+                "**Hacher le chocolat :** Hacher finement le chocolat noir et le mettre dans un saladier.",
+                "**Chauffer la crème :** Porter la crème à frémissement dans une casserole, sans la laisser bouillir.",
+                "**Faire la ganache :** Verser la crème chaude sur le chocolat en 3 fois. Laisser reposer **1 minute**, puis mélanger doucement du centre vers l'extérieur jusqu'à obtenir une texture lisse et brillante. Ajouter le beurre et mélanger jusqu'à ce qu'il soit fondu.",
+                "**Raffermir :** Filmer au contact et placer au réfrigérateur environ **2 heures**, jusqu'à ce que la ganache soit ferme.",
+                "**Former les boules :** Prélever des portions d'environ 1 cuillère à café et les rouler rapidement entre les paumes (mains froides, sinon le chocolat fond).",
+                "**Rouler dans le cacao :** Rouler chaque truffe dans le cacao étalé dans une assiette. Garder au frais jusqu'au moment de servir.",
+                "**Astuce :** Elles se conservent **1 semaine** au réfrigérateur dans une boîte hermétique : les sortir 15 minutes avant de les déguster. Variantes : 1 c. à soupe de rhum, de Grand Marnier ou de café fort dans la ganache, ou enrobage de noisettes concassées, de noix de coco râpée ou de sucre glace."
+            ]
         }
     ]
 
@@ -1358,6 +1385,12 @@ def charger_recettes():
                         ile_copie = dict(ile_defaut)
                         ile_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(ile_copie)
+                if not any("truffe" in r.get("titre", "").lower() for r in donnees):
+                    truffes_defaut = next((item for item in donnees_par_defaut() if "truffes au chocolat" in item.get("titre", "").lower()), None)
+                    if truffes_defaut:
+                        truffes_copie = dict(truffes_defaut)
+                        truffes_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(truffes_copie)
                 return donnees
         except Exception:
             pass
