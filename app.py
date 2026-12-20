@@ -1220,6 +1220,38 @@ def donnees_par_defaut():
                 "**Servir :** Servir bien chaud avec du riz, en arrosant du jus de cuisson.",
                 "**Astuce :** Choisissez des tomates de taille régulière pour qu'elles cuisent en même temps, et pas trop mûres, pour qu'elles tiennent à la cuisson."
             ]
+        },
+        {
+            "id": 20,
+            "categorie": "Desserts",
+            "titre": "Île flottante",
+            "sous_titre": "Blancs en neige pochés sur crème anglaise et caramel",
+            "temps": "40 min + refroidissement",
+            "base_qte": 6,
+            "base_unite": "p",
+            "minuteur_secondes": 0,
+            "image": None,
+            "ingredients": [
+                {"qte": 6, "unite": "", "nom": "œufs (blancs et jaunes séparés)"},
+                {"qte": 1, "unite": "l", "nom": "de lait entier"},
+                {"qte": 1, "unite": "", "nom": "gousse de vanille"},
+                {"qte": 80, "unite": "g", "nom": "de sucre (pour la crème anglaise)"},
+                {"qte": 60, "unite": "g", "nom": "de sucre (pour les blancs)"},
+                {"qte": 100, "unite": "g", "nom": "de sucre (pour le caramel)"},
+                {"qte": 4, "unite": "c. à soupe", "nom": "d'eau (pour le caramel)"},
+                {"qte": 1, "unite": "pincée", "nom": "de sel"}
+            ],
+            "etapes": [
+                "**Séparer les œufs :** Séparer les blancs des jaunes avec soin : il ne doit pas rester de jaune dans les blancs.",
+                "**Chauffer le lait :** Fendre la gousse de vanille en deux, gratter les graines et les mettre avec la gousse dans le lait. Porter doucement à frémissement, sans bouillir.",
+                "**Monter les blancs :** Battre les blancs avec la pincée de sel jusqu'à ce qu'ils soient mousseux, puis ajouter les 60 g de sucre petit à petit en continuant de fouetter jusqu'à obtenir une neige ferme et brillante.",
+                "**Pocher les îles :** À l'aide de deux grosses cuillères, former des quenelles de blancs et les déposer dans le lait frémissant, par fournées de 3 ou 4. Les laisser pocher environ **2 minutes de chaque côté**, puis les égoutter sur un torchon propre.",
+                "**Préparer la crème anglaise :** Retirer la gousse de vanille et garder le lait chaud. Fouetter les jaunes avec les 80 g de sucre jusqu'à ce que le mélange blanchisse, puis verser le lait chaud petit à petit en fouettant.",
+                "**Cuire la crème :** Remettre dans la casserole à feu doux et remuer sans cesse avec une spatule, **8 à 10 minutes**, jusqu'à ce que la crème nappe la cuillère. Ne surtout pas la laisser bouillir. La verser dans un plat creux et laisser refroidir, puis réfrigérer.",
+                "**Faire le caramel :** Mettre le sucre et l'eau dans une petite casserole et chauffer à feu moyen, sans remuer, jusqu'à obtenir un caramel ambré. Le laisser tiédir quelques instants.",
+                "**Dresser :** Poser les îles sur la crème anglaise bien froide et napper de caramel au dernier moment.",
+                "**Astuce :** Si la crème commence à tourner, retirez-la aussitôt du feu et fouettez énergiquement, ou passez-la au mixeur plongeant."
+            ]
         }
     ]
 
@@ -1320,6 +1352,12 @@ def charger_recettes():
                         tomates_copie = dict(tomates_defaut)
                         tomates_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(tomates_copie)
+                if not any("île flottante" in r.get("titre", "").lower() or "ile flottante" in r.get("titre", "").lower() for r in donnees):
+                    ile_defaut = next((item for item in donnees_par_defaut() if "île flottante" in item.get("titre", "").lower()), None)
+                    if ile_defaut:
+                        ile_copie = dict(ile_defaut)
+                        ile_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(ile_copie)
                 return donnees
         except Exception:
             pass
