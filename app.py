@@ -2018,13 +2018,41 @@ elif st.session_state.vue == "categorie":
         ]
         groupes = [g for g in groupes if g[2]]
 
-        if principales and groupes:
-            st.markdown(f"<div class='section-titre'>{icone_cat} Plats ({len(principales)})</div>", unsafe_allow_html=True)
+        # Raccourcis : un bouton par sous-catégorie pour aller directement à la bonne section
+        cle_filtre = f"filtre_sc_{cat_actuelle}"
+        options_filtre = [("Tout", f"Tout ({len(recettes_filtrees)})")]
+        if groupes:
+            if principales:
+                options_filtre.append(("Plats", f"{icone_cat} Plats ({len(principales)})"))
+            for nom_sc, icone_sc, liste_sc in groupes:
+                options_filtre.append((nom_sc, f"{icone_sc} {nom_sc} ({len(liste_sc)})"))
+        if st.session_state.get(cle_filtre) not in [o[0] for o in options_filtre]:
+            st.session_state[cle_filtre] = "Tout"
+        actif = st.session_state[cle_filtre]
+
+        if groupes:
+            cols_filtre = st.columns(len(options_filtre))
+            for col_f, (val, lbl) in zip(cols_filtre, options_filtre):
+                if col_f.button(
+                    lbl,
+                    key=f"btn_{cle_filtre}_{val}",
+                    use_container_width=True,
+                    type="primary" if val == actif else "secondary"
+                ):
+                    st.session_state[cle_filtre] = val
+                    st.rerun()
             st.write("")
-        for r in principales:
-            afficher_carte_recette(r, "rec", avec_categorie=False)
+
+        if actif in ("Tout", "Plats"):
+            if principales and groupes:
+                st.markdown(f"<div class='section-titre'>{icone_cat} Plats ({len(principales)})</div>", unsafe_allow_html=True)
+                st.write("")
+            for r in principales:
+                afficher_carte_recette(r, "rec", avec_categorie=False)
 
         for nom_sc, icone_sc, liste_sc in groupes:
+            if actif not in ("Tout", nom_sc):
+                continue
             st.markdown(f"<div class='section-titre'>{icone_sc} {html.escape(nom_sc)} ({len(liste_sc)})</div>", unsafe_allow_html=True)
             st.write("")
             for r in liste_sc:
