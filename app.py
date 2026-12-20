@@ -1155,6 +1155,38 @@ def donnees_par_defaut():
                 "**Repos :** Laisser reposer 10 minutes avant de démouler et de trancher.",
                 "**Astuce de grand-mère :** Ne tassez pas trop la farce, pour garder un pain de viande moelleux. Il est aussi très bon froid, en tranches avec de la moutarde et des cornichons."
             ]
+        },
+        {
+            "id": 18,
+            "categorie": "Plats consistants",
+            "titre": "Chicons au gratin",
+            "sous_titre": "Chicons roulés dans le jambon, béchamel et fromage fondu",
+            "temps": "20 min + 25 min cuisson",
+            "base_qte": 4,
+            "base_unite": "p",
+            "minuteur_secondes": 1500,
+            "image": None,
+            "ingredients": [
+                {"qte": 8, "unite": "", "nom": "chicons (endives) moyens"},
+                {"qte": 8, "unite": "tranches", "nom": "de jambon blanc"},
+                {"qte": 50, "unite": "g", "nom": "de beurre"},
+                {"qte": 50, "unite": "g", "nom": "de farine"},
+                {"qte": 60, "unite": "cl", "nom": "de lait"},
+                {"qte": 120, "unite": "g", "nom": "de fromage râpé (gruyère ou emmental)"},
+                {"qte": 1, "unite": "c. à café", "nom": "de jus de citron"},
+                {"qte": 0, "unite": "", "nom": "Sel, poivre et noix de muscade"},
+                {"qte": 0, "unite": "", "nom": "Purée ou pommes de terre vapeur pour accompagner"}
+            ],
+            "etapes": [
+                "**Préparer les chicons :** Retirer les feuilles abîmées, couper la base et creuser un petit cône au pied de chaque chicon avec la pointe d'un couteau pour enlever l'amertume. Les rincer rapidement.",
+                "**Cuire les chicons :** Les cuire **20 minutes** à la vapeur ou dans une casserole d'eau salée avec le jus de citron, jusqu'à ce qu'ils soient tendres. Les égoutter soigneusement et les presser doucement pour retirer l'eau.",
+                "**Préchauffer :** Préchauffer le four à **200 °C** et beurrer un plat à gratin.",
+                "**Préparer la béchamel :** Faire fondre le beurre dans une casserole, ajouter la farine et mélanger 1 minute. Verser le lait petit à petit en fouettant, puis laisser épaissir 5 à 8 minutes à feu doux. Saler, poivrer et ajouter une pointe de muscade. Incorporer la moitié du fromage râpé.",
+                "**Rouler :** Enrouler chaque chicon dans une tranche de jambon et les poser côte à côte dans le plat.",
+                "**Napper :** Recouvrir de béchamel et parsemer du reste du fromage râpé.",
+                "**Gratiner :** Enfourner **25 minutes**, jusqu'à ce que le dessus soit bien doré et que la sauce bouillonne.",
+                "**Astuce :** Bien égoutter les chicons est essentiel : s'ils retiennent l'eau, la sauce devient liquide. Pour une version sans jambon, posez-les directement dans le plat."
+            ]
         }
     ]
 
@@ -1243,6 +1275,12 @@ def charger_recettes():
                         pdv_copie = dict(pdv_defaut)
                         pdv_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(pdv_copie)
+                if not any("chicon" in r.get("titre", "").lower() or "endive" in r.get("titre", "").lower() for r in donnees):
+                    chicon_defaut = next((item for item in donnees_par_defaut() if "chicon" in item.get("titre", "").lower()), None)
+                    if chicon_defaut:
+                        chicon_copie = dict(chicon_defaut)
+                        chicon_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(chicon_copie)
                 return donnees
         except Exception:
             pass
