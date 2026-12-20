@@ -402,6 +402,37 @@ CATEGORIES_CONFIG = {
 }
 CATEGORIES = list(CATEGORIES_CONFIG.keys())
 
+# Sous-catégories : {catégorie: {nom de la sous-catégorie: icône}}
+SOUS_CATEGORIES = {
+    "Plats consistants": {"Viandes": "🥩", "Poissons": "🐟", "Sauces": "🥣"}
+}
+
+# Rangement automatique des recettes existantes (uniquement si aucune sous-catégorie n'a encore été choisie)
+SOUS_CATEGORIES_AUTO = [
+    ("béchamel", "Sauces"),
+    ("blanquette", "Viandes"),
+    ("bourguignon", "Viandes"),
+    ("pain de viande", "Viandes"),
+    ("tomates farcies", "Viandes"),
+    ("cabillaud", "Poissons"),
+]
+
+def appliquer_sous_categories_auto(donnees):
+    for r in donnees:
+        if "sous_categorie" in r:
+            continue
+        titre = r.get("titre", "").lower()
+        for mot, sc in SOUS_CATEGORIES_AUTO:
+            if mot in titre:
+                r["sous_categorie"] = sc
+                break
+    return donnees
+OPTIONS_SOUS_CAT = ["Aucune"] + [sc for liste in SOUS_CATEGORIES.values() for sc in liste]
+
+def valider_sous_categorie(cat, sous_cat):
+    """Renvoie la sous-catégorie seulement si elle appartient bien à la catégorie."""
+    return sous_cat if sous_cat in SOUS_CATEGORIES.get(cat, {}) else ""
+
 # Logos personnalisés (détection automatique dans le dossier de app.py)
 CATEGORIES_LOGOS = {
     "Apéro": ["apero.png", "Apero.png", "Apéro.png", "apéro.png", "apero.jpg", "Apero.jpg"],
@@ -436,6 +467,8 @@ MOTS_CLES_IMAGES = [
     ("bourguignon", ["boeuf_bourguignon.png", "boeuf-bourguignon.png", "boeuf_bourguignon.jpg"]),
     ("truffe", ["truffes.png", "truffes_au_chocolat.png", "truffes-au-chocolat.png", "truffes.jpg", "truffes_au_chocolat.jpg"]),
     ("ice tea", ["ice-tea.png", "ice_tea.png", "ice-tea.jpg", "ice_tea.jpg", "the-glace.png", "the_glace.png"]),
+    ("béchamel", ["bechamel.png", "bechamel-claire.png", "bechamel_claire.png", "bechamel.jpg"]),
+    ("cresson", ["potage-cresson.png", "potage_cresson.png", "potage-veloute-de-cresson.png", "potage-cresson.jpg"]),
 ]
 
 def trouver_logo_categorie(cat):
@@ -1279,6 +1312,61 @@ def donnees_par_defaut():
                 "**Rouler dans le cacao :** Rouler chaque truffe dans le cacao étalé dans une assiette. Garder au frais jusqu'au moment de servir.",
                 "**Astuce :** Elles se conservent **1 semaine** au réfrigérateur dans une boîte hermétique : les sortir 15 minutes avant de les déguster. Variantes : 1 c. à soupe de rhum, de Grand Marnier ou de café fort dans la ganache, ou enrobage de noisettes concassées, de noix de coco râpée ou de sucre glace."
             ]
+        },
+        {
+            "id": 22,
+            "categorie": "Entrées",
+            "titre": "Potage velouté de cresson",
+            "sous_titre": "Pour commencer le repas",
+            "temps": "20 min + 30 min cuisson",
+            "base_qte": 4,
+            "base_unite": "p",
+            "minuteur_secondes": 1800,
+            "image": None,
+            "ingredients": [
+                {"qte": 300, "unite": "g", "nom": "de cresson blanchi à l'eau bouillante (6 min)"},
+                {"qte": 1, "unite": "l", "nom": "de béchamel claire (voir la recette Béchamel claire)"},
+                {"qte": 2, "unite": "", "nom": "jaunes d'œufs"},
+                {"qte": 6, "unite": "c. à soupe", "nom": "de crème fraîche"},
+                {"qte": 45, "unite": "g", "nom": "de beurre"},
+                {"qte": 24, "unite": "", "nom": "petits croûtons frits"},
+                {"qte": 0, "unite": "", "nom": "Sel, poivre et 1 pincée de sucre"}
+            ],
+            "etapes": [
+                "**Préparer le cresson :** Égoutter le cresson, le rafraîchir sous l'eau courante, l'essorer entre les mains et le hacher grossièrement.",
+                "**Faire étuver :** Le faire étuver avec **25 g de beurre** à feu modéré et ajouter une pincée de sucre.",
+                "**Incorporer à la béchamel :** Après **10 minutes** de cuisson, incorporer le cresson à la béchamel. Brasser et faire cuire **10 minutes**.",
+                "**Passer :** Passer la préparation au tamis fin ou la broyer au mixeur, puis remettre à feu doux pour chauffer sans bouillir.",
+                "**Préparer la liaison :** Dans une terrine, délayer les jaunes d'œufs avec la crème.",
+                "**Lier :** Au moment de servir, verser cette liaison dans le potage bien chaud en brassant avec une cuillère en bois.",
+                "**Servir :** Retirer la casserole du feu, parsemer de noisettes de beurre (le reste des 45 g) et verser dans la soupière sur les croûtons grillés."
+            ]
+        },
+        {
+            "id": 23,
+            "categorie": "Plats consistants",
+            "sous_categorie": "Sauces",
+            "titre": "Béchamel claire",
+            "sous_titre": "La base légère des veloutés et des potages (environ 1 litre)",
+            "temps": "5 min + 10 min cuisson",
+            "base_qte": 1000,
+            "base_unite": " ml",
+            "minuteur_secondes": 600,
+            "image": None,
+            "ingredients": [
+                {"qte": 40, "unite": "g", "nom": "de beurre"},
+                {"qte": 40, "unite": "g", "nom": "de farine"},
+                {"qte": 1000, "unite": "ml", "nom": "de lait"},
+                {"qte": 0, "unite": "", "nom": "Sel, poivre et noix de muscade"}
+            ],
+            "etapes": [
+                "**Chauffer le lait :** Faire tiédir le lait dans une casserole (il ne doit pas bouillir).",
+                "**Faire le roux :** Dans une autre casserole, faire fondre le beurre à feu doux, ajouter la farine d'un coup et mélanger **1 minute** sans laisser colorer.",
+                "**Ajouter le lait :** Verser le lait petit à petit en fouettant sans arrêt pour éviter les grumeaux.",
+                "**Épaissir :** Laisser cuire à feu doux **10 minutes** en remuant, jusqu'à ce que la sauce nappe légèrement la cuillère : elle doit rester fluide.",
+                "**Assaisonner :** Saler, poivrer et ajouter une pointe de muscade.",
+                "**Astuce :** Si des grumeaux se forment, passez la sauce au chinois ou donnez un coup de mixeur plongeant."
+            ]
         }
     ]
 
@@ -1391,10 +1479,23 @@ def charger_recettes():
                         truffes_copie = dict(truffes_defaut)
                         truffes_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(truffes_copie)
+                if not any("cresson" in r.get("titre", "").lower() for r in donnees):
+                    cresson_defaut = next((item for item in donnees_par_defaut() if "cresson" in item.get("titre", "").lower()), None)
+                    if cresson_defaut:
+                        cresson_copie = dict(cresson_defaut)
+                        cresson_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(cresson_copie)
+                if not any("béchamel" in r.get("titre", "").lower() or "bechamel" in r.get("titre", "").lower() for r in donnees):
+                    bechamel_defaut = next((item for item in donnees_par_defaut() if "béchamel" in item.get("titre", "").lower()), None)
+                    if bechamel_defaut:
+                        bechamel_copie = dict(bechamel_defaut)
+                        bechamel_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(bechamel_copie)
+                appliquer_sous_categories_auto(donnees)
                 return donnees
         except Exception:
             pass
-    donnees = donnees_par_defaut()
+    donnees = appliquer_sous_categories_auto(donnees_par_defaut())
     sauvegarder_recettes(donnees)
     return donnees
 
@@ -1689,6 +1790,12 @@ elif st.session_state.vue == "ajouter":
             base_qte = col_b1.number_input("Base de la recette (ex: 4 ou 500)", min_value=1, step=1, value=4)
             base_unite = col_b2.text_input("Unité de base (ex: p, gr, kg, pièces)", value="p")
 
+            sous_cat = st.selectbox(
+                "Sous-catégorie (optionnel)",
+                OPTIONS_SOUS_CAT,
+                help="S'applique seulement si la catégorie choisie contient cette sous-catégorie (ex : Sauces dans Plats consistants)."
+            )
+
             photo = st.file_uploader("Photo du plat (optionnel)", type=["jpg", "jpeg", "png"])
 
             st.caption("Format ingrédients : `Quantité | Unité | Nom` (ex: `250 | g | de farine` ou `0 | | Sel et poivre`)")
@@ -1711,6 +1818,7 @@ elif st.session_state.vue == "ajouter":
                         "base_qte": int(base_qte),
                         "base_unite": base_unite.strip() if base_unite.strip() else "p",
                         "minuteur_secondes": int(minuteur),
+                        "sous_categorie": valider_sous_categorie(categorie, sous_cat),
                         "image": image_vers_base64(photo),
                         "ingredients": parser_ingredients(ingredients_txt),
                         "etapes": [ligne.strip() for ligne in etapes_txt.splitlines() if ligne.strip()]
@@ -1754,6 +1862,14 @@ elif st.session_state.vue == "modifier":
             base_qte = col_b1.number_input("Base de la recette (ex: 4 ou 500)", min_value=1, step=1, value=int(recette.get("base_qte", 1)))
             base_unite = col_b2.text_input("Unité de base (ex: p, gr, kg, pièces)", value=recette.get("base_unite", "p"))
 
+            sc_actuelle = recette.get("sous_categorie", "")
+            sous_cat = st.selectbox(
+                "Sous-catégorie (optionnel)",
+                OPTIONS_SOUS_CAT,
+                index=OPTIONS_SOUS_CAT.index(sc_actuelle) if sc_actuelle in OPTIONS_SOUS_CAT else 0,
+                help="S'applique seulement si la catégorie choisie contient cette sous-catégorie (ex : Sauces dans Plats consistants)."
+            )
+
             photo = st.file_uploader("Remplacer la photo (laisser vide pour conserver l'actuelle)", type=["jpg", "jpeg", "png"])
             supprimer_photo = st.checkbox("Supprimer la photo actuelle") if img_actuelle else False
 
@@ -1788,6 +1904,7 @@ elif st.session_state.vue == "modifier":
                     recette["base_qte"] = int(base_qte)
                     recette["base_unite"] = base_unite.strip() if base_unite.strip() else "p"
                     recette["minuteur_secondes"] = int(minuteur)
+                    recette["sous_categorie"] = valider_sous_categorie(categorie, sous_cat)
                     recette["image"] = nouvelle_image
                     recette["ingredients"] = parser_ingredients(ingredients_txt)
                     recette["etapes"] = [ligne.strip() for ligne in etapes_txt.splitlines() if ligne.strip()]
@@ -1819,8 +1936,25 @@ elif st.session_state.vue == "categorie":
     if not recettes_filtrees:
         st.info("Aucune recette dans cette catégorie.")
     else:
-        for r in recettes_filtrees:
+        sous_cats = SOUS_CATEGORIES.get(cat_actuelle, {})
+        principales = [r for r in recettes_filtrees if r.get("sous_categorie") not in sous_cats]
+        groupes = [
+            (nom_sc, icone_sc, [r for r in recettes_filtrees if r.get("sous_categorie") == nom_sc])
+            for nom_sc, icone_sc in sous_cats.items()
+        ]
+        groupes = [g for g in groupes if g[2]]
+
+        if principales and groupes:
+            st.markdown(f"<div class='section-titre'>{icone_cat} Plats ({len(principales)})</div>", unsafe_allow_html=True)
+            st.write("")
+        for r in principales:
             afficher_carte_recette(r, "rec", avec_categorie=False)
+
+        for nom_sc, icone_sc, liste_sc in groupes:
+            st.markdown(f"<div class='section-titre'>{icone_sc} {html.escape(nom_sc)} ({len(liste_sc)})</div>", unsafe_allow_html=True)
+            st.write("")
+            for r in liste_sc:
+                afficher_carte_recette(r, "rec", avec_categorie=False)
 
 # --- VUE 5 : DÉTAIL D'UNE RECETTE + GRADUATIONS CLIQUABLES + EXPORT PDF ---
 elif st.session_state.vue == "recette":
