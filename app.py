@@ -432,7 +432,6 @@ MOTS_CLES_IMAGES = [
     ("pizza", ["Pizza-sticks.png", "pizza-sticks.jpg"]),
     ("cocotte", ["oeuf-cocotte.png", "oeuf-cocotte.jpg", "oeufs-cocotte.png"]),
     ("bourguignon", ["boeuf_bourguignon.png", "boeuf-bourguignon.png", "boeuf_bourguignon.jpg"]),
-    ("confiture", ["confiture-poires.png", "confiture_poires.png", "confiture-de-poires.png", "confiture_de_poires.png", "confiture.png", "confiture.jpg"]),
 ]
 
 def trouver_logo_categorie(cat):
@@ -1008,33 +1007,6 @@ def donnees_par_defaut():
                 "**Gratiner :** Verser la soupe dans des bols allant au four, poser les croûtons dessus, couvrir de gruyère et passer 5 à 8 minutes sous le grill jusqu'à ce que le fromage soit doré et bien fondu.",
                 "**Astuce de grand-mère :** Plus les oignons dorent lentement, plus la soupe est sucrée et parfumée : ne les brusquez pas."
             ]
-        },
-        {
-            "id": 13,
-            "categorie": "Petites gourmandises",
-            "titre": "Confiture de poires, vanille et gingembre",
-            "sous_titre": "Pour 4 pots d'environ 250 ml",
-            "temps": "2 h de macération + 25 min cuisson",
-            "base_qte": 4,
-            "base_unite": " pots",
-            "minuteur_secondes": 1500,
-            "image": None,
-            "ingredients": [
-                {"qte": 800, "unite": "g", "nom": "de poires mûres (Conférence ou Williams), pelées et épépinées"},
-                {"qte": 200, "unite": "g", "nom": "de pomme acidulée (Boskoop), pelée et épépinée"},
-                {"qte": 600, "unite": "g", "nom": "de sucre cristallisé"},
-                {"qte": 60, "unite": "ml", "nom": "de jus de citron pressé"},
-                {"qte": 1, "unite": "", "nom": "gousse de vanille"},
-                {"qte": 20, "unite": "g", "nom": "de gingembre frais râpé"}
-            ],
-            "etapes": [
-                "**Macérer :** Couper les poires et la pomme en petits dés. Les mettre dans une grande bassine avec le sucre, le jus de citron et le gingembre. Fendre la vanille, gratter les graines et les ajouter avec la gousse. Mélanger, couvrir et laisser macérer au frais **2 heures** (facultatif mais conseillé).",
-                "**Stériliser les pots :** Laver les pots et leurs couvercles à l'eau chaude savonneuse, les plonger **10 minutes** dans l'eau bouillante, puis les poser à l'envers sur un torchon propre.",
-                "**Cuire :** Porter à ébullition en remuant, puis laisser cuire à gros bouillons **environ 25 minutes** en écumant et en remuant souvent, jusqu'à ce que les fruits soient translucides et que la confiture épaississe.",
-                "**Tester la prise :** Déposer une cuillerée de confiture sur une assiette passée 15 minutes au congélateur. Après 1 minute, pencher l'assiette : si la confiture ne coule plus, elle est prête. Sinon, prolonger la cuisson de **5 minutes** et refaire le test.",
-                "**Mettre en pots :** Retirer la gousse de vanille. Remplir les pots bouillants à ras bord, fermer aussitôt et les retourner **10 minutes**. Les remettre à l'endroit et laisser refroidir complètement.",
-                "**Conservation :** Jusqu'à 12 mois au frais et à l'abri de la lumière. Une fois ouvert, garder le pot au frigo et le consommer sous 3 semaines."
-            ]
         }
     ]
 
@@ -1093,12 +1065,6 @@ def charger_recettes():
                         soupe_copie = dict(soupe_defaut)
                         soupe_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(soupe_copie)
-                if not any("confiture de poires" in r.get("titre", "").lower() for r in donnees):
-                    confiture_defaut = next((item for item in donnees_par_defaut() if "confiture de poires" in item.get("titre", "").lower()), None)
-                    if confiture_defaut:
-                        confiture_copie = dict(confiture_defaut)
-                        confiture_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
-                        donnees.append(confiture_copie)
                 return donnees
         except Exception:
             pass
@@ -1631,21 +1597,33 @@ elif st.session_state.vue == "recette":
     nb_courses_rec = len(st.session_state.liste_courses)
     col_act1, col_act2, col_act3 = st.columns(3)
     with col_act1:
-        if st.button("➕ Ajouter à la liste", use_container_width=True, type="primary"):
-            st.session_state.liste_courses.append({
-                "recette": recette["titre"],
-                "portion": choix_multi,
-                "ingredients": [
-                    {
-                        "qte": max(1, round(ing["qte"] * ratio)) if ing["qte"] > 0 else 0,
-                        "unite": ing["unite"],
-                        "nom": ing["nom"]
-                    }
-                    for ing in recette["ingredients"]
-                ]
-            })
-            st.toast(f"Ingrédients de '{recette['titre']}' ajoutés à la liste de courses !", icon="🛒")
-            st.rerun()
+        if st.button("➕ Ajouter la sélection", use_container_width=True, type="primary",
+                     help="N'ajoute que les ingrédients cochés dans la liste ci-dessous."):
+            # Uniquement les ingrédients cochés
+            ings_selectionnes = [
+                ing for idx, ing in enumerate(recette["ingredients"])
+                if st.session_state.get(f"chk_{recette['id']}_{idx}", False)
+            ]
+            if not ings_selectionnes:
+                st.toast("Cochez d'abord les ingrédients à ajouter à la liste.", icon="☑️")
+            else:
+                st.session_state.liste_courses.append({
+                    "recette": recette["titre"],
+                    "portion": choix_multi,
+                    "ingredients": [
+                        {
+                            "qte": max(1, round(ing["qte"] * ratio)) if ing["qte"] > 0 else 0,
+                            "unite": ing["unite"],
+                            "nom": ing["nom"]
+                        }
+                        for ing in ings_selectionnes
+                    ]
+                })
+                st.toast(
+                    f"{len(ings_selectionnes)} ingrédient(s) de '{recette['titre']}' ajouté(s) à la liste de courses !",
+                    icon="🛒"
+                )
+                st.rerun()
 
     with col_act2:
         st.button(
@@ -1735,7 +1713,7 @@ elif st.session_state.vue == "courses":
     st.title("🛒 Ma Liste de Courses")
 
     if not st.session_state.liste_courses:
-        st.info("Votre liste de courses est vide. Ouvrez une recette et cliquez sur **➕ Ajouter à la liste de courses** pour y ajouter ses ingrédients.")
+        st.info("Votre liste de courses est vide. Ouvrez une recette et cochez les ingrédients voulus puis cliquez sur **➕ Ajouter la sélection**.")
     else:
         st.caption(f"Recettes sélectionnées ({len(st.session_state.liste_courses)}) :")
         for idx_r, item in enumerate(st.session_state.liste_courses):
