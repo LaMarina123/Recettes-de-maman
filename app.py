@@ -393,12 +393,12 @@ def chercher_image_locale(nom_fichier):
     return None
 
 CATEGORIES_CONFIG = {
+    "Cocktail - Boissons": "🍹",
     "Apéro": "🥂",
     "Entrées": "🥗",
     "Plats consistants": "🍲",
     "Desserts": "🍰",
-    "Petites gourmandises": "🍪",
-    "Cocktail - Boissons": "🍹"
+    "Petites gourmandises": "🍪"
 }
 CATEGORIES = list(CATEGORIES_CONFIG.keys())
 
