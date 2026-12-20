@@ -1062,8 +1062,7 @@ def donnees_par_defaut():
                 "**Écraser :** Ajouter la menthe et écraser doucement avec un pilon ou une cuillère pour libérer le jus du citron et les arômes, sans réduire la menthe en bouillie.",
                 "**Glacer :** Remplir les verres de glaçons pilés.",
                 "**Rhum :** Verser le rhum blanc sur la glace et remuer pour dissoudre le sucre.",
-                "**Finition :** Compléter avec l'eau gazeuse, remuer délicatement et décorer d'un brin de menthe.",
-                "**Astuce :** Pour une version sans alcool, supprimez le rhum et complétez avec plus d'eau gazeuse : c'est un virgin mojito. L'alcool est à consommer avec modération."
+                "**Finition :** Compléter avec l'eau gazeuse, remuer délicatement et décorer d'un brin de menthe."
             ]
         },
         {
