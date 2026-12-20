@@ -772,7 +772,8 @@
             "**Liaison :** Hors du feu, mélanger les jaunes d'œufs et la crème, puis les verser dans la sauce en fouettant. Ajouter le jus de citron et une pointe de muscade.",
             "**Assembler :** Remettre la viande, les carottes et les champignons dans la sauce, réchauffer doucement sans bouillir et servir avec du riz.",
             "**Astuce de grand-mère :** Ne laissez jamais bouillir la sauce après avoir ajouté les jaunes d'œufs, sinon elle tourne."
-        ]
+        ],
+        "sous_categorie": "Viandes"
     },
     {
         "id": 14,
@@ -860,7 +861,8 @@
             "**Mijoter :** Préchauffer le four à **160 °C**, couvrir la cocotte et enfourner **2 h 30**, jusqu'à ce que la viande se détache à la fourchette.",
             "**Champignons :** 20 min avant la fin, poêler les champignons coupés en quartiers et les ajouter à la cocotte.",
             "**Astuce de grand-mère :** Le bourguignon est encore meilleur réchauffé le lendemain, quand la sauce a bien pris la saveur de la viande."
-        ]
+        ],
+        "sous_categorie": "Viandes"
     },
     {
         "id": 15,
@@ -1041,6 +1043,640 @@
             "**Tester la prise :** Déposer une cuillerée de confiture sur une assiette passée 15 minutes au congélateur. Après 1 minute, pencher l'assiette : si la confiture ne coule plus, elle est prête. Sinon, prolonger la cuisson de **5 minutes** et refaire le test.",
             "**Mettre en pots :** Retirer la gousse de vanille. Remplir les pots bouillants à ras bord, fermer aussitôt et les retourner **10 minutes**. Les remettre à l'endroit et laisser refroidir complètement.",
             "**Conservation :** Jusqu'à 12 mois au frais et à l'abri de la lumière. Une fois ouvert, garder le pot au frigo et le consommer sous 3 semaines."
+        ]
+    },
+    {
+        "id": 18,
+        "categorie": "Cocktail - Boissons",
+        "titre": "Sirop de thé glacé – Ice tea citron menthe",
+        "sous_titre": "Sirop concentré à diluer, inspiré de la recette Cookomix (environ 75 cl)",
+        "temps": "10 min + 17 min cuisson",
+        "base_qte": 750,
+        "base_unite": " ml",
+        "minuteur_secondes": 720,
+        "image": null,
+        "ingredients": [
+            {
+                "qte": 600,
+                "unite": "g",
+                "nom": "de sucre en poudre"
+            },
+            {
+                "qte": 500,
+                "unite": "g",
+                "nom": "de jus de citron (environ 1,5 kg de citrons)"
+            },
+            {
+                "qte": 6,
+                "unite": "sachets",
+                "nom": "de thé noir"
+            },
+            {
+                "qte": 20,
+                "unite": "g",
+                "nom": "de feuilles de menthe fraîche (feuilles seulement)"
+            },
+            {
+                "qte": 0,
+                "unite": "",
+                "nom": "Eau très froide et glaçons pour servir"
+            }
+        ],
+        "etapes": [
+            "**Presser les citrons :** Presser les citrons pour obtenir 500 g de jus.",
+            "**Cuire le sirop :** Dans une casserole, mélanger le sucre et le jus de citron. Chauffer à feu doux à moyen en remuant jusqu'à dissolution du sucre, puis laisser frémir **12 minutes** sans faire bouillir fort.",
+            "**Infuser :** Ajouter les sachets de thé et les feuilles de menthe, puis laisser chauffer encore **5 minutes** à frémissement.",
+            "**Filtrer :** Passer le sirop au tamis et le verser à l'aide d'un entonnoir dans une bouteille propre.",
+            "**Refroidir :** Laisser refroidir à température ambiante, puis fermer et conserver au réfrigérateur (il se garde plusieurs mois).",
+            "**Servir :** Diluer le sirop avec de l'eau très froide et ajouter des glaçons. À doser selon votre goût : le sirop est concentré, comptez par exemple 1 volume de sirop pour 6 volumes d'eau. Il se marie aussi avec de l'eau pétillante.",
+            "**Astuce :** Pressez les citrons à l'avance : il en faut une grande quantité, environ 12 à 15 selon leur taille."
+        ]
+    },
+    {
+        "id": 19,
+        "categorie": "Cocktail - Boissons",
+        "titre": "Mojito",
+        "sous_titre": "Le classique cubain, frais et citronné",
+        "temps": "5 min",
+        "base_qte": 4,
+        "base_unite": "p",
+        "minuteur_secondes": 0,
+        "image": null,
+        "ingredients": [
+            {
+                "qte": 24,
+                "unite": "cl",
+                "nom": "de rhum blanc"
+            },
+            {
+                "qte": 4,
+                "unite": "",
+                "nom": "citrons verts"
+            },
+            {
+                "qte": 8,
+                "unite": "c. à café",
+                "nom": "de sucre de canne en poudre"
+            },
+            {
+                "qte": 40,
+                "unite": "",
+                "nom": "feuilles de menthe fraîche"
+            },
+            {
+                "qte": 40,
+                "unite": "cl",
+                "nom": "d'eau gazeuse"
+            },
+            {
+                "qte": 0,
+                "unite": "",
+                "nom": "Glaçons pilés"
+            }
+        ],
+        "etapes": [
+            "**Préparer les citrons :** Laver les citrons verts et les couper en petits morceaux (en 8 par citron). Répartir dans les verres.",
+            "**Sucrer :** Ajouter le sucre dans chaque verre.",
+            "**Écraser :** Ajouter la menthe et écraser doucement avec un pilon ou une cuillère pour libérer le jus du citron et les arômes, sans réduire la menthe en bouillie.",
+            "**Glacer :** Remplir les verres de glaçons pilés.",
+            "**Rhum :** Verser le rhum blanc sur la glace et remuer pour dissoudre le sucre.",
+            "**Finition :** Compléter avec l'eau gazeuse, remuer délicatement et décorer d'un brin de menthe."
+        ]
+    },
+    {
+        "id": 20,
+        "categorie": "Cocktail - Boissons",
+        "titre": "Virgin mojito",
+        "sous_titre": "Mojito sans alcool, pour toute la famille",
+        "temps": "5 min",
+        "base_qte": 4,
+        "base_unite": "p",
+        "minuteur_secondes": 0,
+        "image": null,
+        "ingredients": [
+            {
+                "qte": 4,
+                "unite": "",
+                "nom": "citrons verts"
+            },
+            {
+                "qte": 8,
+                "unite": "c. à café",
+                "nom": "de sucre de canne en poudre"
+            },
+            {
+                "qte": 40,
+                "unite": "",
+                "nom": "feuilles de menthe fraîche"
+            },
+            {
+                "qte": 60,
+                "unite": "cl",
+                "nom": "d'eau gazeuse bien froide"
+            },
+            {
+                "qte": 0,
+                "unite": "",
+                "nom": "Glaçons pilés"
+            }
+        ],
+        "etapes": [
+            "**Préparer les citrons :** Laver les citrons verts et les couper en petits morceaux (en 8 par citron). Répartir dans les verres.",
+            "**Sucrer :** Ajouter le sucre dans chaque verre.",
+            "**Écraser :** Ajouter la menthe et écraser doucement avec un pilon ou une cuillère pour libérer le jus du citron et les arômes, sans réduire la menthe en bouillie.",
+            "**Glacer :** Remplir les verres de glaçons pilés.",
+            "**Finition :** Compléter avec l'eau gazeuse, remuer délicatement pour dissoudre le sucre et décorer d'un brin de menthe.",
+            "**Astuce :** Goûtez avant de servir : ajoutez un peu de sucre si c'est trop acide, ou le jus d'un demi-citron vert si c'est trop doux."
+        ]
+    },
+    {
+        "id": 21,
+        "categorie": "Plats consistants",
+        "titre": "Cabillaud en papillote",
+        "sous_titre": "Poisson fondant, légumes croquants et citron",
+        "temps": "15 min + 20 min cuisson",
+        "base_qte": 4,
+        "base_unite": "p",
+        "minuteur_secondes": 1200,
+        "image": null,
+        "ingredients": [
+            {
+                "qte": 4,
+                "unite": "",
+                "nom": "filets de cabillaud (environ 150 g chacun)"
+            },
+            {
+                "qte": 2,
+                "unite": "",
+                "nom": "courgettes"
+            },
+            {
+                "qte": 2,
+                "unite": "",
+                "nom": "carottes"
+            },
+            {
+                "qte": 2,
+                "unite": "",
+                "nom": "citrons"
+            },
+            {
+                "qte": 4,
+                "unite": "c. à soupe",
+                "nom": "d'huile d'olive"
+            },
+            {
+                "qte": 1,
+                "unite": "c. à soupe",
+                "nom": "d'aneth ou de persil haché"
+            },
+            {
+                "qte": 0,
+                "unite": "",
+                "nom": "Sel et poivre"
+            },
+            {
+                "qte": 0,
+                "unite": "",
+                "nom": "Riz ou pommes de terre vapeur pour accompagner"
+            }
+        ],
+        "etapes": [
+            "**Préchauffer :** Préchauffer le four à **180 °C**.",
+            "**Préparer les légumes :** Éplucher les carottes et les couper en fines rondelles. Couper les courgettes en rondelles ou en petits bâtonnets. Couper un citron en fines tranches et presser l'autre.",
+            "**Préparer les papillotes :** Découper 4 grandes feuilles de papier cuisson (ou d'aluminium). Répartir les légumes au centre de chaque feuille.",
+            "**Poser le poisson :** Déposer un filet de cabillaud sur les légumes. Saler, poivrer, arroser d'un filet d'huile d'olive et de jus de citron, puis parsemer d'aneth. Poser 2 ou 3 tranches de citron dessus.",
+            "**Fermer :** Replier le papier en refermant bien les bords pour que la papillote soit hermétique.",
+            "**Cuisson :** Poser les papillotes sur une plaque et enfourner **20 minutes** : le poisson doit s'émietter facilement à la fourchette.",
+            "**Servir :** Ouvrir les papillotes à table avec précaution (la vapeur est brûlante) et servir avec du riz ou des pommes de terre vapeur.",
+            "**Astuce :** Pour des filets plus épais ou surgelés non décongelés, comptez 5 à 10 minutes de cuisson en plus."
+        ],
+        "sous_categorie": "Poissons"
+    },
+    {
+        "id": 22,
+        "categorie": "Plats consistants",
+        "titre": "Pain de viande",
+        "sous_titre": "À la façon de grand-mère, moelleux et parfumé",
+        "temps": "20 min + 1 h cuisson",
+        "base_qte": 6,
+        "base_unite": "p",
+        "minuteur_secondes": 3600,
+        "image": null,
+        "ingredients": [
+            {
+                "qte": 800,
+                "unite": "g",
+                "nom": "de viande hachée (moitié bœuf, moitié porc)"
+            },
+            {
+                "qte": 2,
+                "unite": "",
+                "nom": "oignons"
+            },
+            {
+                "qte": 2,
+                "unite": "gousses",
+                "nom": "d'ail"
+            },
+            {
+                "qte": 3,
+                "unite": "tranches",
+                "nom": "de pain de mie"
+            },
+            {
+                "qte": 10,
+                "unite": "cl",
+                "nom": "de lait"
+            },
+            {
+                "qte": 2,
+                "unite": "",
+                "nom": "œufs"
+            },
+            {
+                "qte": 1,
+                "unite": "c. à soupe",
+                "nom": "de persil haché"
+            },
+            {
+                "qte": 1,
+                "unite": "c. à café",
+                "nom": "de moutarde"
+            },
+            {
+                "qte": 20,
+                "unite": "g",
+                "nom": "de beurre (pour le moule)"
+            },
+            {
+                "qte": 0,
+                "unite": "",
+                "nom": "Sel, poivre et noix de muscade"
+            },
+            {
+                "qte": 0,
+                "unite": "",
+                "nom": "Purée ou pommes de terre sautées pour accompagner"
+            }
+        ],
+        "etapes": [
+            "**Préchauffer :** Préchauffer le four à **180 °C** et beurrer un moule à cake.",
+            "**Tremper le pain :** Émietter le pain de mie dans un bol, le couvrir de lait et laisser gonfler quelques minutes.",
+            "**Préparer l'appareil :** Éplucher et hacher finement les oignons et l'ail. Les faire revenir 5 minutes dans un peu de beurre, puis laisser tiédir.",
+            "**Mélanger :** Dans un grand saladier, mélanger la viande, le pain essoré, les oignons et l'ail, les œufs, le persil et la moutarde. Saler, poivrer et ajouter une pointe de muscade. Pétrir à la main jusqu'à obtenir une farce bien homogène.",
+            "**Façonner :** Tasser la farce dans le moule en lissant le dessus.",
+            "**Cuisson :** Enfourner **1 heure**. Couvrir d'une feuille d'aluminium pendant les 30 premières minutes pour garder le moelleux, puis la retirer pour dorer le dessus.",
+            "**Repos :** Laisser reposer 10 minutes avant de démouler et de trancher.",
+            "**Astuce de grand-mère :** Ne tassez pas trop la farce, pour garder un pain de viande moelleux. Il est aussi très bon froid, en tranches avec de la moutarde et des cornichons."
+        ],
+        "sous_categorie": "Viandes"
+    },
+    {
+        "id": 23,
+        "categorie": "Plats consistants",
+        "titre": "Chicons au gratin",
+        "sous_titre": "Chicons roulés dans le jambon, béchamel et fromage fondu",
+        "temps": "20 min + 25 min cuisson",
+        "base_qte": 4,
+        "base_unite": "p",
+        "minuteur_secondes": 1500,
+        "image": null,
+        "ingredients": [
+            {
+                "qte": 8,
+                "unite": "",
+                "nom": "chicons (endives) moyens"
+            },
+            {
+                "qte": 8,
+                "unite": "tranches",
+                "nom": "de jambon blanc"
+            },
+            {
+                "qte": 50,
+                "unite": "g",
+                "nom": "de beurre"
+            },
+            {
+                "qte": 50,
+                "unite": "g",
+                "nom": "de farine"
+            },
+            {
+                "qte": 60,
+                "unite": "cl",
+                "nom": "de lait"
+            },
+            {
+                "qte": 120,
+                "unite": "g",
+                "nom": "de fromage râpé (gruyère ou emmental)"
+            },
+            {
+                "qte": 1,
+                "unite": "c. à café",
+                "nom": "de jus de citron"
+            },
+            {
+                "qte": 0,
+                "unite": "",
+                "nom": "Sel, poivre et noix de muscade"
+            },
+            {
+                "qte": 0,
+                "unite": "",
+                "nom": "Purée ou pommes de terre vapeur pour accompagner"
+            }
+        ],
+        "etapes": [
+            "**Préparer les chicons :** Retirer les feuilles abîmées, couper la base et creuser un petit cône au pied de chaque chicon avec la pointe d'un couteau pour enlever l'amertume. Les rincer rapidement.",
+            "**Cuire les chicons :** Les cuire **20 minutes** à la vapeur ou dans une casserole d'eau salée avec le jus de citron, jusqu'à ce qu'ils soient tendres. Les égoutter soigneusement et les presser doucement pour retirer l'eau.",
+            "**Préchauffer :** Préchauffer le four à **200 °C** et beurrer un plat à gratin.",
+            "**Préparer la béchamel :** Faire fondre le beurre dans une casserole, ajouter la farine et mélanger 1 minute. Verser le lait petit à petit en fouettant, puis laisser épaissir 5 à 8 minutes à feu doux. Saler, poivrer et ajouter une pointe de muscade. Incorporer la moitié du fromage râpé.",
+            "**Rouler :** Enrouler chaque chicon dans une tranche de jambon et les poser côte à côte dans le plat.",
+            "**Napper :** Recouvrir de béchamel et parsemer du reste du fromage râpé.",
+            "**Gratiner :** Enfourner **25 minutes**, jusqu'à ce que le dessus soit bien doré et que la sauce bouillonne.",
+            "**Astuce :** Bien égoutter les chicons est essentiel : s'ils retiennent l'eau, la sauce devient liquide. Pour une version sans jambon, posez-les directement dans le plat."
+        ]
+    },
+    {
+        "id": 24,
+        "categorie": "Plats consistants",
+        "titre": "Tomates farcies",
+        "sous_titre": "Le grand classique des repas d'été, à servir avec du riz",
+        "temps": "25 min + 45 min cuisson",
+        "base_qte": 6,
+        "base_unite": "p",
+        "minuteur_secondes": 2700,
+        "image": null,
+        "ingredients": [
+            {
+                "qte": 6,
+                "unite": "",
+                "nom": "grosses tomates rondes et fermes"
+            },
+            {
+                "qte": 500,
+                "unite": "g",
+                "nom": "de viande hachée (bœuf, porc ou chair à saucisse)"
+            },
+            {
+                "qte": 1,
+                "unite": "",
+                "nom": "oignon"
+            },
+            {
+                "qte": 2,
+                "unite": "gousses",
+                "nom": "d'ail"
+            },
+            {
+                "qte": 1,
+                "unite": "",
+                "nom": "œuf"
+            },
+            {
+                "qte": 3,
+                "unite": "c. à soupe",
+                "nom": "de chapelure"
+            },
+            {
+                "qte": 2,
+                "unite": "c. à soupe",
+                "nom": "de persil haché"
+            },
+            {
+                "qte": 3,
+                "unite": "c. à soupe",
+                "nom": "d'huile d'olive"
+            },
+            {
+                "qte": 0,
+                "unite": "",
+                "nom": "Sel et poivre"
+            },
+            {
+                "qte": 0,
+                "unite": "",
+                "nom": "Riz blanc pour accompagner"
+            }
+        ],
+        "etapes": [
+            "**Préchauffer :** Préchauffer le four à **180 °C**.",
+            "**Préparer les tomates :** Couper un chapeau au sommet de chaque tomate et le réserver. Évider les tomates avec une petite cuillère, garder la pulpe dans un bol, saler légèrement l'intérieur et les retourner quelques minutes sur du papier absorbant.",
+            "**Préparer la farce :** Hacher finement l'oignon et l'ail. Dans un saladier, mélanger la viande, l'oignon, l'ail, l'œuf, la chapelure, le persil, du sel et du poivre, puis ajouter 2 cuillères de la pulpe de tomate écrasée.",
+            "**Farcir :** Remplir les tomates de farce sans trop tasser et remettre les chapeaux.",
+            "**Dresser le plat :** Poser les tomates dans un plat allant au four, côte à côte. Verser un peu de pulpe de tomate au fond du plat et arroser les tomates d'huile d'olive.",
+            "**Cuisson :** Enfourner **45 minutes**, en arrosant avec le jus du plat à mi-cuisson. La viande doit être bien cuite à cœur.",
+            "**Servir :** Servir bien chaud avec du riz, en arrosant du jus de cuisson.",
+            "**Astuce :** Choisissez des tomates de taille régulière pour qu'elles cuisent en même temps, et pas trop mûres, pour qu'elles tiennent à la cuisson."
+        ],
+        "sous_categorie": "Viandes"
+    },
+    {
+        "id": 25,
+        "categorie": "Desserts",
+        "titre": "Île flottante",
+        "sous_titre": "Blancs en neige pochés sur crème anglaise et caramel",
+        "temps": "40 min + refroidissement",
+        "base_qte": 6,
+        "base_unite": "p",
+        "minuteur_secondes": 0,
+        "image": null,
+        "ingredients": [
+            {
+                "qte": 6,
+                "unite": "",
+                "nom": "œufs (blancs et jaunes séparés)"
+            },
+            {
+                "qte": 1,
+                "unite": "l",
+                "nom": "de lait entier"
+            },
+            {
+                "qte": 1,
+                "unite": "",
+                "nom": "gousse de vanille"
+            },
+            {
+                "qte": 80,
+                "unite": "g",
+                "nom": "de sucre (pour la crème anglaise)"
+            },
+            {
+                "qte": 60,
+                "unite": "g",
+                "nom": "de sucre (pour les blancs)"
+            },
+            {
+                "qte": 100,
+                "unite": "g",
+                "nom": "de sucre (pour le caramel)"
+            },
+            {
+                "qte": 4,
+                "unite": "c. à soupe",
+                "nom": "d'eau (pour le caramel)"
+            },
+            {
+                "qte": 1,
+                "unite": "pincée",
+                "nom": "de sel"
+            }
+        ],
+        "etapes": [
+            "**Séparer les œufs :** Séparer les blancs des jaunes avec soin : il ne doit pas rester de jaune dans les blancs.",
+            "**Chauffer le lait :** Fendre la gousse de vanille en deux, gratter les graines et les mettre avec la gousse dans le lait. Porter doucement à frémissement, sans bouillir.",
+            "**Monter les blancs :** Battre les blancs avec la pincée de sel jusqu'à ce qu'ils soient mousseux, puis ajouter les 60 g de sucre petit à petit en continuant de fouetter jusqu'à obtenir une neige ferme et brillante.",
+            "**Pocher les îles :** À l'aide de deux grosses cuillères, former des quenelles de blancs et les déposer dans le lait frémissant, par fournées de 3 ou 4. Les laisser pocher environ **2 minutes de chaque côté**, puis les égoutter sur un torchon propre.",
+            "**Préparer la crème anglaise :** Retirer la gousse de vanille et garder le lait chaud. Fouetter les jaunes avec les 80 g de sucre jusqu'à ce que le mélange blanchisse, puis verser le lait chaud petit à petit en fouettant.",
+            "**Cuire la crème :** Remettre dans la casserole à feu doux et remuer sans cesse avec une spatule, **8 à 10 minutes**, jusqu'à ce que la crème nappe la cuillère. Ne surtout pas la laisser bouillir. La verser dans un plat creux et laisser refroidir, puis réfrigérer.",
+            "**Faire le caramel :** Mettre le sucre et l'eau dans une petite casserole et chauffer à feu moyen, sans remuer, jusqu'à obtenir un caramel ambré. Le laisser tiédir quelques instants.",
+            "**Dresser :** Poser les îles sur la crème anglaise bien froide et napper de caramel au dernier moment.",
+            "**Astuce :** Si la crème commence à tourner, retirez-la aussitôt du feu et fouettez énergiquement, ou passez-la au mixeur plongeant."
+        ]
+    },
+    {
+        "id": 26,
+        "categorie": "Petites gourmandises",
+        "titre": "Truffes au chocolat",
+        "sous_titre": "Ganache fondante roulée dans le cacao (environ 25 truffes)",
+        "temps": "20 min + 2 h repos",
+        "base_qte": 25,
+        "base_unite": " truffes",
+        "minuteur_secondes": 7200,
+        "image": null,
+        "ingredients": [
+            {
+                "qte": 200,
+                "unite": "g",
+                "nom": "de chocolat noir de qualité (60 à 70 % de cacao)"
+            },
+            {
+                "qte": 20,
+                "unite": "cl",
+                "nom": "de crème liquide entière"
+            },
+            {
+                "qte": 20,
+                "unite": "g",
+                "nom": "de beurre doux, en petits morceaux"
+            },
+            {
+                "qte": 40,
+                "unite": "g",
+                "nom": "de cacao amer en poudre"
+            }
+        ],
+        "etapes": [
+            "**Hacher le chocolat :** Hacher finement le chocolat noir et le mettre dans un saladier.",
+            "**Chauffer la crème :** Porter la crème à frémissement dans une casserole, sans la laisser bouillir.",
+            "**Faire la ganache :** Verser la crème chaude sur le chocolat en 3 fois. Laisser reposer **1 minute**, puis mélanger doucement du centre vers l'extérieur jusqu'à obtenir une texture lisse et brillante. Ajouter le beurre et mélanger jusqu'à ce qu'il soit fondu.",
+            "**Raffermir :** Filmer au contact et placer au réfrigérateur environ **2 heures**, jusqu'à ce que la ganache soit ferme.",
+            "**Former les boules :** Prélever des portions d'environ 1 cuillère à café et les rouler rapidement entre les paumes (mains froides, sinon le chocolat fond).",
+            "**Rouler dans le cacao :** Rouler chaque truffe dans le cacao étalé dans une assiette. Garder au frais jusqu'au moment de servir.",
+            "**Astuce :** Elles se conservent **1 semaine** au réfrigérateur dans une boîte hermétique : les sortir 15 minutes avant de les déguster. Variantes : 1 c. à soupe de rhum, de Grand Marnier ou de café fort dans la ganache, ou enrobage de noisettes concassées, de noix de coco râpée ou de sucre glace."
+        ]
+    },
+    {
+        "id": 27,
+        "categorie": "Entrées",
+        "titre": "Potage velouté de cresson",
+        "sous_titre": "Pour commencer le repas",
+        "temps": "20 min + 30 min cuisson",
+        "base_qte": 4,
+        "base_unite": "p",
+        "minuteur_secondes": 1800,
+        "image": null,
+        "ingredients": [
+            {
+                "qte": 300,
+                "unite": "g",
+                "nom": "de cresson blanchi à l'eau bouillante (6 min)"
+            },
+            {
+                "qte": 1,
+                "unite": "l",
+                "nom": "de béchamel claire (voir la recette Béchamel claire)"
+            },
+            {
+                "qte": 2,
+                "unite": "",
+                "nom": "jaunes d'œufs"
+            },
+            {
+                "qte": 6,
+                "unite": "c. à soupe",
+                "nom": "de crème fraîche"
+            },
+            {
+                "qte": 45,
+                "unite": "g",
+                "nom": "de beurre"
+            },
+            {
+                "qte": 24,
+                "unite": "",
+                "nom": "petits croûtons frits"
+            },
+            {
+                "qte": 0,
+                "unite": "",
+                "nom": "Sel, poivre et 1 pincée de sucre"
+            }
+        ],
+        "etapes": [
+            "**Préparer le cresson :** Égoutter le cresson, le rafraîchir sous l'eau courante, l'essorer entre les mains et le hacher grossièrement.",
+            "**Faire étuver :** Le faire étuver avec **25 g de beurre** à feu modéré et ajouter une pincée de sucre.",
+            "**Incorporer à la béchamel :** Après **10 minutes** de cuisson, incorporer le cresson à la béchamel. Brasser et faire cuire **10 minutes**.",
+            "**Passer :** Passer la préparation au tamis fin ou la broyer au mixeur, puis remettre à feu doux pour chauffer sans bouillir.",
+            "**Préparer la liaison :** Dans une terrine, délayer les jaunes d'œufs avec la crème.",
+            "**Lier :** Au moment de servir, verser cette liaison dans le potage bien chaud en brassant avec une cuillère en bois.",
+            "**Servir :** Retirer la casserole du feu, parsemer de noisettes de beurre (le reste des 45 g) et verser dans la soupière sur les croûtons grillés."
+        ]
+    },
+    {
+        "id": 28,
+        "categorie": "Plats consistants",
+        "sous_categorie": "Sauces",
+        "titre": "Béchamel claire",
+        "sous_titre": "La base légère des veloutés et des potages (environ 1 litre)",
+        "temps": "5 min + 10 min cuisson",
+        "base_qte": 1000,
+        "base_unite": " ml",
+        "minuteur_secondes": 600,
+        "image": null,
+        "ingredients": [
+            {
+                "qte": 40,
+                "unite": "g",
+                "nom": "de beurre"
+            },
+            {
+                "qte": 40,
+                "unite": "g",
+                "nom": "de farine"
+            },
+            {
+                "qte": 1000,
+                "unite": "ml",
+                "nom": "de lait"
+            },
+            {
+                "qte": 0,
+                "unite": "",
+                "nom": "Sel, poivre et noix de muscade"
+            }
+        ],
+        "etapes": [
+            "**Chauffer le lait :** Faire tiédir le lait dans une casserole (il ne doit pas bouillir).",
+            "**Faire le roux :** Dans une autre casserole, faire fondre le beurre à feu doux, ajouter la farine d'un coup et mélanger **1 minute** sans laisser colorer.",
+            "**Ajouter le lait :** Verser le lait petit à petit en fouettant sans arrêt pour éviter les grumeaux.",
+            "**Épaissir :** Laisser cuire à feu doux **10 minutes** en remuant, jusqu'à ce que la sauce nappe légèrement la cuillère : elle doit rester fluide.",
+            "**Assaisonner :** Saler, poivrer et ajouter une pointe de muscade.",
+            "**Astuce :** Si des grumeaux se forment, passez la sauce au chinois ou donnez un coup de mixeur plongeant."
         ]
     }
 ]
