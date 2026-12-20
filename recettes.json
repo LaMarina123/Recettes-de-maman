@@ -992,7 +992,8 @@
             "**Préparer les croûtons :** Préchauffer le four à **200 °C** (grill) et faire griller les tranches de baguette 3 minutes de chaque côté.",
             "**Gratiner :** Verser la soupe dans des bols allant au four, poser les croûtons dessus, couvrir de gruyère et passer 5 à 8 minutes sous le grill jusqu'à ce que le fromage soit doré et bien fondu.",
             "**Astuce de grand-mère :** Plus les oignons dorent lentement, plus la soupe est sucrée et parfumée : ne les brusquez pas."
-        ]
+        ],
+        "sous_categorie": "Potages"
     },
     {
         "id": 17,
@@ -1635,7 +1636,8 @@
             "**Préparer la liaison :** Dans une terrine, délayer les jaunes d'œufs avec la crème.",
             "**Lier :** Au moment de servir, verser cette liaison dans le potage bien chaud en brassant avec une cuillère en bois.",
             "**Servir :** Retirer la casserole du feu, parsemer de noisettes de beurre (le reste des 45 g) et verser dans la soupière sur les croûtons grillés."
-        ]
+        ],
+        "sous_categorie": "Potages"
     },
     {
         "id": 28,
