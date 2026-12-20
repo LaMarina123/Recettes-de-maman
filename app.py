@@ -1121,6 +1121,40 @@ def donnees_par_defaut():
                 "**Servir :** Ouvrir les papillotes à table avec précaution (la vapeur est brûlante) et servir avec du riz ou des pommes de terre vapeur.",
                 "**Astuce :** Pour des filets plus épais ou surgelés non décongelés, comptez 5 à 10 minutes de cuisson en plus."
             ]
+        },
+        {
+            "id": 17,
+            "categorie": "Plats consistants",
+            "titre": "Pain de viande",
+            "sous_titre": "À la façon de grand-mère, moelleux et parfumé",
+            "temps": "20 min + 1 h cuisson",
+            "base_qte": 6,
+            "base_unite": "p",
+            "minuteur_secondes": 3600,
+            "image": None,
+            "ingredients": [
+                {"qte": 800, "unite": "g", "nom": "de viande hachée (moitié bœuf, moitié porc)"},
+                {"qte": 2, "unite": "", "nom": "oignons"},
+                {"qte": 2, "unite": "gousses", "nom": "d'ail"},
+                {"qte": 3, "unite": "tranches", "nom": "de pain de mie"},
+                {"qte": 10, "unite": "cl", "nom": "de lait"},
+                {"qte": 2, "unite": "", "nom": "œufs"},
+                {"qte": 1, "unite": "c. à soupe", "nom": "de persil haché"},
+                {"qte": 1, "unite": "c. à café", "nom": "de moutarde"},
+                {"qte": 20, "unite": "g", "nom": "de beurre (pour le moule)"},
+                {"qte": 0, "unite": "", "nom": "Sel, poivre et noix de muscade"},
+                {"qte": 0, "unite": "", "nom": "Purée ou pommes de terre sautées pour accompagner"}
+            ],
+            "etapes": [
+                "**Préchauffer :** Préchauffer le four à **180 °C** et beurrer un moule à cake.",
+                "**Tremper le pain :** Émietter le pain de mie dans un bol, le couvrir de lait et laisser gonfler quelques minutes.",
+                "**Préparer l'appareil :** Éplucher et hacher finement les oignons et l'ail. Les faire revenir 5 minutes dans un peu de beurre, puis laisser tiédir.",
+                "**Mélanger :** Dans un grand saladier, mélanger la viande, le pain essoré, les oignons et l'ail, les œufs, le persil et la moutarde. Saler, poivrer et ajouter une pointe de muscade. Pétrir à la main jusqu'à obtenir une farce bien homogène.",
+                "**Façonner :** Tasser la farce dans le moule en lissant le dessus.",
+                "**Cuisson :** Enfourner **1 heure**. Couvrir d'une feuille d'aluminium pendant les 30 premières minutes pour garder le moelleux, puis la retirer pour dorer le dessus.",
+                "**Repos :** Laisser reposer 10 minutes avant de démouler et de trancher.",
+                "**Astuce de grand-mère :** Ne tassez pas trop la farce, pour garder un pain de viande moelleux. Il est aussi très bon froid, en tranches avec de la moutarde et des cornichons."
+            ]
         }
     ]
 
@@ -1203,6 +1237,12 @@ def charger_recettes():
                         cabillaud_copie = dict(cabillaud_defaut)
                         cabillaud_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(cabillaud_copie)
+                if not any("pain de viande" in r.get("titre", "").lower() for r in donnees):
+                    pdv_defaut = next((item for item in donnees_par_defaut() if "pain de viande" in item.get("titre", "").lower()), None)
+                    if pdv_defaut:
+                        pdv_copie = dict(pdv_defaut)
+                        pdv_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(pdv_copie)
                 return donnees
         except Exception:
             pass
