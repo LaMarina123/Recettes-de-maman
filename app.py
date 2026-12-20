@@ -1090,6 +1090,37 @@ def donnees_par_defaut():
                 "**Finition :** Compléter avec l'eau gazeuse, remuer délicatement pour dissoudre le sucre et décorer d'un brin de menthe.",
                 "**Astuce :** Goûtez avant de servir : ajoutez un peu de sucre si c'est trop acide, ou le jus d'un demi-citron vert si c'est trop doux."
             ]
+        },
+        {
+            "id": 16,
+            "categorie": "Plats consistants",
+            "titre": "Cabillaud en papillote",
+            "sous_titre": "Poisson fondant, légumes croquants et citron",
+            "temps": "15 min + 20 min cuisson",
+            "base_qte": 4,
+            "base_unite": "p",
+            "minuteur_secondes": 1200,
+            "image": None,
+            "ingredients": [
+                {"qte": 4, "unite": "", "nom": "filets de cabillaud (environ 150 g chacun)"},
+                {"qte": 2, "unite": "", "nom": "courgettes"},
+                {"qte": 2, "unite": "", "nom": "carottes"},
+                {"qte": 2, "unite": "", "nom": "citrons"},
+                {"qte": 4, "unite": "c. à soupe", "nom": "d'huile d'olive"},
+                {"qte": 1, "unite": "c. à soupe", "nom": "d'aneth ou de persil haché"},
+                {"qte": 0, "unite": "", "nom": "Sel et poivre"},
+                {"qte": 0, "unite": "", "nom": "Riz ou pommes de terre vapeur pour accompagner"}
+            ],
+            "etapes": [
+                "**Préchauffer :** Préchauffer le four à **180 °C**.",
+                "**Préparer les légumes :** Éplucher les carottes et les couper en fines rondelles. Couper les courgettes en rondelles ou en petits bâtonnets. Couper un citron en fines tranches et presser l'autre.",
+                "**Préparer les papillotes :** Découper 4 grandes feuilles de papier cuisson (ou d'aluminium). Répartir les légumes au centre de chaque feuille.",
+                "**Poser le poisson :** Déposer un filet de cabillaud sur les légumes. Saler, poivrer, arroser d'un filet d'huile d'olive et de jus de citron, puis parsemer d'aneth. Poser 2 ou 3 tranches de citron dessus.",
+                "**Fermer :** Replier le papier en refermant bien les bords pour que la papillote soit hermétique.",
+                "**Cuisson :** Poser les papillotes sur une plaque et enfourner **20 minutes** : le poisson doit s'émietter facilement à la fourchette.",
+                "**Servir :** Ouvrir les papillotes à table avec précaution (la vapeur est brûlante) et servir avec du riz ou des pommes de terre vapeur.",
+                "**Astuce :** Pour des filets plus épais ou surgelés non décongelés, comptez 5 à 10 minutes de cuisson en plus."
+            ]
         }
     ]
 
@@ -1166,6 +1197,12 @@ def charger_recettes():
                         virgin_copie = dict(virgin_defaut)
                         virgin_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(virgin_copie)
+                if not any("cabillaud" in r.get("titre", "").lower() for r in donnees):
+                    cabillaud_defaut = next((item for item in donnees_par_defaut() if "cabillaud" in item.get("titre", "").lower()), None)
+                    if cabillaud_defaut:
+                        cabillaud_copie = dict(cabillaud_defaut)
+                        cabillaud_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(cabillaud_copie)
                 return donnees
         except Exception:
             pass
