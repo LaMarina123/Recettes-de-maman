@@ -1738,5 +1738,56 @@
             "**Servir :** Hors du feu, incorporer les champignons au potage et verser dans une soupière chaude. Répartir le reste du beurre en noisettes à la surface.",
             "**Astuce :** La crème fraîche figure dans la liste des ingrédients du livre mais pas dans la préparation : on peut l'ajouter au moment de servir."
         ]
+    },
+    {
+        "id": 30,
+        "categorie": "Plats consistants",
+        "titre": "Fondue au fromage",
+        "sous_titre": "Pour 5 ou 6 personnes, avec un vin blanc d'Arbois",
+        "temps": "10 min + 20 min cuisson",
+        "base_qte": 6,
+        "base_unite": "p",
+        "minuteur_secondes": 1200,
+        "image": null,
+        "ingredients": [
+            {
+                "qte": 450,
+                "unite": "g",
+                "nom": "de gruyère"
+            },
+            {
+                "qte": 4,
+                "unite": "verres",
+                "nom": "de vin blanc sec"
+            },
+            {
+                "qte": 2,
+                "unite": "c. à soupe",
+                "nom": "de kirsch"
+            },
+            {
+                "qte": 1,
+                "unite": "gousse",
+                "nom": "d'ail"
+            },
+            {
+                "qte": 1,
+                "unite": "petite corbeille",
+                "nom": "de pain coupé en petits cubes"
+            },
+            {
+                "qte": 0,
+                "unite": "",
+                "nom": "Poivre"
+            }
+        ],
+        "etapes": [
+            "**Préparer le poêlon :** Frotter d'ail l'intérieur d'un poêlon en terre.",
+            "**Garnir :** Mettre le fromage coupé en petites lamelles dans le poêlon et le recouvrir de vin blanc.",
+            "**Faire fondre :** Placer le poêlon sur feu doux. Mélanger et tourner avec une cuillère en bois jusqu'à ce que le fromage soit transformé en une pâte lisse.",
+            "**Assaisonner :** Arroser de kirsch, poivrer et laisser **1 minute** sur le feu.",
+            "**Servir :** Placer le poêlon sur un réchaud au centre de la table. Chacun trempe dans la préparation un petit dé de pain piqué au bout d'une longue fourchette et l'enrobe complètement de fromage fondu.",
+            "**Astuce :** Servir avec un vin blanc d'Arbois."
+        ]
     }
 ]
