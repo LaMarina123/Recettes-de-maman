@@ -1037,6 +1037,34 @@ def donnees_par_defaut():
                 "**Servir :** Diluer le sirop avec de l'eau très froide et ajouter des glaçons. À doser selon votre goût : le sirop est concentré, comptez par exemple 1 volume de sirop pour 6 volumes d'eau. Il se marie aussi avec de l'eau pétillante.",
                 "**Astuce :** Pressez les citrons à l'avance : il en faut une grande quantité, environ 12 à 15 selon leur taille."
             ]
+        },
+        {
+            "id": 14,
+            "categorie": "Cocktail - Boissons",
+            "titre": "Mojito",
+            "sous_titre": "Le classique cubain, frais et citronné",
+            "temps": "5 min",
+            "base_qte": 4,
+            "base_unite": "p",
+            "minuteur_secondes": 0,
+            "image": None,
+            "ingredients": [
+                {"qte": 24, "unite": "cl", "nom": "de rhum blanc"},
+                {"qte": 4, "unite": "", "nom": "citrons verts"},
+                {"qte": 8, "unite": "c. à café", "nom": "de sucre de canne en poudre"},
+                {"qte": 40, "unite": "", "nom": "feuilles de menthe fraîche"},
+                {"qte": 40, "unite": "cl", "nom": "d'eau gazeuse"},
+                {"qte": 0, "unite": "", "nom": "Glaçons pilés"}
+            ],
+            "etapes": [
+                "**Préparer les citrons :** Laver les citrons verts et les couper en petits morceaux (en 8 par citron). Répartir dans les verres.",
+                "**Sucrer :** Ajouter le sucre dans chaque verre.",
+                "**Écraser :** Ajouter la menthe et écraser doucement avec un pilon ou une cuillère pour libérer le jus du citron et les arômes, sans réduire la menthe en bouillie.",
+                "**Glacer :** Remplir les verres de glaçons pilés.",
+                "**Rhum :** Verser le rhum blanc sur la glace et remuer pour dissoudre le sucre.",
+                "**Finition :** Compléter avec l'eau gazeuse, remuer délicatement et décorer d'un brin de menthe.",
+                "**Astuce :** Pour une version sans alcool, supprimez le rhum et complétez avec plus d'eau gazeuse : c'est un virgin mojito. L'alcool est à consommer avec modération."
+            ]
         }
     ]
 
@@ -1101,6 +1129,12 @@ def charger_recettes():
                         icetea_copie = dict(icetea_defaut)
                         icetea_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(icetea_copie)
+                if not any("mojito" in r.get("titre", "").lower() for r in donnees):
+                    mojito_defaut = next((item for item in donnees_par_defaut() if item.get("titre", "").lower() == "mojito"), None)
+                    if mojito_defaut:
+                        mojito_copie = dict(mojito_defaut)
+                        mojito_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(mojito_copie)
                 return donnees
         except Exception:
             pass
