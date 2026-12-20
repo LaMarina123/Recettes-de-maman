@@ -6,6 +6,7 @@ import base64
 import re
 import html
 import unicodedata
+import streamlit.components.v1 as components
 from io import BytesIO
 
 try:
@@ -2419,3 +2420,36 @@ elif st.session_state.vue == "admin":
                         st.rerun()
                     except Exception as e:
                         st.error(f"Fichier invalide : {e}")
+
+# --- REMONTER EN HAUT DE PAGE À CHAQUE CHANGEMENT DE PAGE ---
+# (sans ça, Streamlit garde la position de défilement de la page précédente)
+signature_page = (
+    st.session_state.vue,
+    st.session_state.categorie_choisie,
+    st.session_state.recette_id_choisie,
+)
+if st.session_state.get("derniere_page") != signature_page:
+    st.session_state.derniere_page = signature_page
+    components.html(
+        f"""
+        <script>
+        // {time.time()}
+        function remonter() {{
+            const doc = window.parent.document;
+            const cibles = [
+                doc.querySelector('[data-testid="stMain"]'),
+                doc.querySelector('section.main'),
+                doc.querySelector('.main'),
+                doc.scrollingElement,
+                doc.documentElement
+            ];
+            cibles.forEach(function(c) {{ if (c) {{ c.scrollTop = 0; }} }});
+            window.parent.scrollTo(0, 0);
+        }}
+        remonter();
+        setTimeout(remonter, 80);
+        setTimeout(remonter, 300);
+        </script>
+        """,
+        height=0,
+    )
