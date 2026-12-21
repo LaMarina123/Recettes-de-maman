@@ -1463,6 +1463,33 @@ def donnees_par_defaut():
                 "**Cuisson :** Remplir des mini-moules à muffins en silicone et enfourner environ **15 minutes**.",
                 "**Servir :** Servir à température ambiante, décoré d'un peu de coriandre."
             ]
+        },
+        {
+            "id": 27,
+            "categorie": "Plats consistants",
+            "titre": "Quiche lorraine",
+            "sous_titre": "Facile - à servir avec un vin blanc de la Moselle",
+            "temps": "25 min + 30 min cuisson",
+            "base_qte": 6,
+            "base_unite": "p",
+            "minuteur_secondes": 1800,
+            "image": None,
+            "ingredients": [
+                {"qte": 300, "unite": "g", "nom": "de pâte brisée (préparée 30 min à l'avance)"},
+                {"qte": 4, "unite": "", "nom": "jaunes d'œufs"},
+                {"qte": 8, "unite": "c. à soupe", "nom": "de crème fraîche"},
+                {"qte": 1, "unite": "verre", "nom": "de lait cru"},
+                {"qte": 200, "unite": "g", "nom": "de lard de poitrine fumé"},
+                {"qte": 15, "unite": "g", "nom": "de beurre"},
+                {"qte": 0, "unite": "", "nom": "Sel, poivre et muscade"}
+            ],
+            "etapes": [
+                "**Lard :** Couper le lard en petits dés et le faire légèrement rissoler au beurre dans une petite poêle.",
+                "**Appareil :** Dans une terrine, battre les jaunes d'œufs avec la crème et le lait. Saler, poivrer et ajouter 1 pincée de muscade.",
+                "**Pâte :** Étendre la pâte au rouleau et en garnir un moule à tarte beurré et fariné.",
+                "**Garnir :** Disposer les dés de lard sur le fond, puis verser le mélange de crème, lait et jaunes d'œufs.",
+                "**Cuisson :** Enfourner dans le four préchauffé à **200 °C** pendant **30 à 35 minutes**, jusqu'à ce que la quiche soit dorée et l'appareil pris."
+            ]
         }
     ]
 
@@ -1605,6 +1632,12 @@ def charger_recettes():
                         bouchees_copie = dict(bouchees_defaut)
                         bouchees_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(bouchees_copie)
+                if not any("quiche lorraine" in r.get("titre", "").lower() for r in donnees):
+                    quiche_defaut = next((item for item in donnees_par_defaut() if "quiche lorraine" in item.get("titre", "").lower()), None)
+                    if quiche_defaut:
+                        quiche_copie = dict(quiche_defaut)
+                        quiche_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(quiche_copie)
                 appliquer_sous_categories_auto(donnees)
                 return donnees
         except Exception:
