@@ -1490,6 +1490,41 @@ def donnees_par_defaut():
                 "**Garnir :** Disposer les dés de lard sur le fond, puis verser le mélange de crème, lait et jaunes d'œufs.",
                 "**Cuisson :** Enfourner dans le four préchauffé à **200 °C** pendant **30 à 35 minutes**, jusqu'à ce que la quiche soit dorée et l'appareil pris."
             ]
+        },
+        {
+            "id": 28,
+            "categorie": "Plats consistants",
+            "titre": "Vol-au-vent financière",
+            "sous_titre": "Niveau moyen - à servir avec un vin blanc sec d'Anjou",
+            "temps": "30 min + 30 min cuisson",
+            "base_qte": 6,
+            "base_unite": "p",
+            "minuteur_secondes": 600,
+            "image": None,
+            "ingredients": [
+                {"qte": 1, "unite": "", "nom": "croûte de vol-au-vent en pâte feuilletée"},
+                {"qte": 12, "unite": "", "nom": "petites quenelles de veau"},
+                {"qte": 225, "unite": "g", "nom": "de champignons de Paris"},
+                {"qte": 225, "unite": "g", "nom": "de crêtes et rognons de coq en conserve (1 petite boîte)"},
+                {"qte": 18, "unite": "", "nom": "olives vertes"},
+                {"qte": 0, "unite": "", "nom": "Le jus d'un demi-citron"},
+                {"qte": 2, "unite": "", "nom": "petites truffes"},
+                {"qte": 25, "unite": "g", "nom": "de beurre"},
+                {"qte": 0, "unite": "", "nom": "Sel et poivre"},
+                {"qte": 40, "unite": "g", "nom": "de beurre (pour la sauce)"},
+                {"qte": 40, "unite": "g", "nom": "de farine (pour la sauce)"},
+                {"qte": 50, "unite": "cl", "nom": "de bouillon de volaille (pour la sauce)"},
+                {"qte": 5, "unite": "cl", "nom": "de madère (pour la sauce)"}
+            ],
+            "etapes": [
+                "**Champignons :** Les laver, les couper en morceaux et les faire sauter dans **25 g de beurre** pendant **10 minutes**. Ajouter le jus de citron, saler et poivrer.",
+                "**Quenelles :** Pendant ce temps, les pocher **10 minutes** dans l'eau bouillante salée.",
+                "**Crêtes et rognons :** Ouvrir la boîte et égoutter les crêtes et les rognons de coq.",
+                "**Sauce (ajout au livre) :** Faire fondre 40 g de beurre, ajouter la farine, mélanger **1 minute**, puis verser petit à petit le bouillon et le madère en fouettant jusqu'à épaississement.",
+                "**Garniture :** Incorporer à la sauce les champignons et leur jus, les quenelles égouttées, les crêtes et les rognons en morceaux, les olives dénoyautées et les truffes en fines rondelles. Mélanger délicatement.",
+                "**Croûte :** La réchauffer quelques minutes au four.",
+                "**Servir :** Chauffer la préparation quelques minutes à feu doux, la verser dans la croûte et servir aussitôt."
+            ]
         }
     ]
 
@@ -1638,6 +1673,12 @@ def charger_recettes():
                         quiche_copie = dict(quiche_defaut)
                         quiche_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(quiche_copie)
+                if not any("vol-au-vent" in r.get("titre", "").lower() for r in donnees):
+                    vol_defaut = next((item for item in donnees_par_defaut() if "vol-au-vent" in item.get("titre", "").lower()), None)
+                    if vol_defaut:
+                        vol_copie = dict(vol_defaut)
+                        vol_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(vol_copie)
                 appliquer_sous_categories_auto(donnees)
                 return donnees
         except Exception:
