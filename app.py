@@ -1430,6 +1430,39 @@ def donnees_par_defaut():
                 "**Servir :** Placer le poêlon sur un réchaud au centre de la table. Chacun trempe dans la préparation un petit dé de pain piqué au bout d'une longue fourchette et l'enrobe complètement de fromage fondu.",
                 "**Astuce :** Servir avec un vin blanc d'Arbois."
             ]
+        },
+        {
+            "id": 26,
+            "categorie": "Apéro",
+            "titre": "Bouchées moelleuses carotte-chèvre",
+            "sous_titre": "Pour 15 bouchées",
+            "temps": "15 min + 15 min cuisson",
+            "base_qte": 15,
+            "base_unite": " bouchées",
+            "minuteur_secondes": 900,
+            "image": None,
+            "ingredients": [
+                {"qte": 2, "unite": "", "nom": "carottes fanes"},
+                {"qte": 2, "unite": "c. à soupe", "nom": "de coriandre hachée"},
+                {"qte": 150, "unite": "g", "nom": "de chèvre type Chavroux ou Petit Billy"},
+                {"qte": 3, "unite": "", "nom": "œufs entiers"},
+                {"qte": 125, "unite": "g", "nom": "de yaourt à la grecque"},
+                {"qte": 70, "unite": "g", "nom": "de comté ou de gruyère râpé"},
+                {"qte": 150, "unite": "g", "nom": "de farine avec poudre levante incorporée"},
+                {"qte": 0, "unite": "½ c. à café", "nom": "de cumin en poudre"},
+                {"qte": 0, "unite": "½ c. à café", "nom": "de graines de moutarde"},
+                {"qte": 4, "unite": "c. à soupe", "nom": "d'huile d'olive"},
+                {"qte": 0, "unite": "", "nom": "Sel et poivre du moulin"}
+            ],
+            "etapes": [
+                "**Préchauffer :** Préchauffer le four à **180 °C** (th. 6).",
+                "**Carottes :** Peler et râper les carottes.",
+                "**Mélanger :** Dans un saladier, mélanger les œufs avec le cumin, les graines de moutarde, le yaourt et l'huile d'olive. Saler et poivrer.",
+                "**Incorporer :** Ajouter la farine, puis le fromage râpé, les carottes et la coriandre.",
+                "**Chèvre :** Ajouter le chèvre émietté et mélanger délicatement.",
+                "**Cuisson :** Remplir des mini-moules à muffins en silicone et enfourner environ **15 minutes**.",
+                "**Servir :** Servir à température ambiante, décoré d'un peu de coriandre."
+            ]
         }
     ]
 
@@ -1566,6 +1599,12 @@ def charger_recettes():
                         fondue_copie = dict(fondue_defaut)
                         fondue_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(fondue_copie)
+                if not any("carotte-chèvre" in r.get("titre", "").lower() for r in donnees):
+                    bouchees_defaut = next((item for item in donnees_par_defaut() if "carotte-chèvre" in item.get("titre", "").lower()), None)
+                    if bouchees_defaut:
+                        bouchees_copie = dict(bouchees_defaut)
+                        bouchees_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(bouchees_copie)
                 appliquer_sous_categories_auto(donnees)
                 return donnees
         except Exception:
