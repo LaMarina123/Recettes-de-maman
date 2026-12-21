@@ -1700,6 +1700,41 @@ def donnees_par_defaut():
                 "**Beurre maître d'hôtel (ajout au livre) :** Pendant ce temps, travailler du beurre ramolli avec du persil haché, du jus de citron, du sel et du poivre.",
                 "**Servir :** Dresser les darnes sur un plat chaud, les arroser du beurre maître d'hôtel et décorer de quartiers de citron."
             ]
+        },
+        {
+            "id": 35,
+            "categorie": "Apéro",
+            "titre": "Salade russe",
+            "sous_titre": "Niveau moyen - à servir avec des petits verres de vodka",
+            "temps": "40 min + repos au frais",
+            "base_qte": 6,
+            "base_unite": "p",
+            "minuteur_secondes": 0,
+            "image": None,
+            "ingredients": [
+                {"qte": 500, "unite": "g", "nom": "de macédoine de légumes"},
+                {"qte": 150, "unite": "g", "nom": "de betterave cuite"},
+                {"qte": 150, "unite": "g", "nom": "de chou rouge"},
+                {"qte": 150, "unite": "g", "nom": "de champignons"},
+                {"qte": 60, "unite": "g", "nom": "de saumon fumé"},
+                {"qte": 60, "unite": "g", "nom": "d'esturgeon fumé"},
+                {"qte": 90, "unite": "g", "nom": "de blancs de volaille cuits"},
+                {"qte": 1, "unite": "", "nom": "truffe"},
+                {"qte": 4, "unite": "", "nom": "œufs durs"},
+                {"qte": 45, "unite": "g", "nom": "de caviar"},
+                {"qte": 0, "unite": "1 tasse à déjeuner", "nom": "de mayonnaise citronnée et collée"},
+                {"qte": 0, "unite": "1 tasse à thé", "nom": "de gelée instantanée pour le moule"}
+            ],
+            "etapes": [
+                "**Gelée :** La préparer selon le mode d'emploi du sachet.",
+                "**Découper :** Égoutter la macédoine. Couper la betterave en petits dés, le chou rouge en fines lanières et les champignons en lamelles. Détailler le saumon, l'esturgeon et la volaille en petits morceaux.",
+                "**Mayonnaise collée (ajout au livre) :** Incorporer à la mayonnaise citronnée quelques cuillerées de gelée encore liquide.",
+                "**Mélanger :** Réunir tous les éléments découpés et les enrober de mayonnaise collée.",
+                "**Mouler :** Tapisser de gelée fluide le fond et les parois d'un moule à charlotte, faire prendre au froid, puis verser la préparation.",
+                "**Repos :** Mettre au réfrigérateur jusqu'à ce que l'ensemble soit bien ferme.",
+                "**Démouler :** Sur un plat de présentation, entourer d'une couronne d'œufs durs coupés en deux dans la longueur, en remplaçant les jaunes par le caviar.",
+                "**Décorer :** Hacher finement les jaunes d'œufs et la truffe, et en parsemer le tout."
+            ]
         }
     ]
 
@@ -1890,6 +1925,12 @@ def charger_recettes():
                         cabgrille_copie = dict(cabgrille_defaut)
                         cabgrille_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(cabgrille_copie)
+                if not any("salade russe" in r.get("titre", "").lower() for r in donnees):
+                    russe_defaut = next((item for item in donnees_par_defaut() if "salade russe" in item.get("titre", "").lower()), None)
+                    if russe_defaut:
+                        russe_copie = dict(russe_defaut)
+                        russe_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(russe_copie)
                 appliquer_sous_categories_auto(donnees)
                 return donnees
         except Exception:
