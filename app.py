@@ -405,6 +405,7 @@ CATEGORIES = list(CATEGORIES_CONFIG.keys())
 
 # Sous-catégories : {catégorie: {nom de la sous-catégorie: icône}}
 SOUS_CATEGORIES = {
+    "Cocktail - Boissons": {"Avec alcool": "🍸", "Sans alcool": "🧃"},
     "Entrées": {"Potages": "🍲"},
     "Plats consistants": {"Viandes": "🥩", "Poissons": "🐟", "Sauces": "🥣"}
 }
@@ -423,6 +424,14 @@ SOUS_CATEGORIES_AUTO = [
 
 def appliquer_sous_categories_auto(donnees):
     for r in donnees:
+        # Cocktails : classement d'après le titre, tant qu'aucune section n'est choisie
+        if r.get("categorie") == "Cocktail - Boissons" and not r.get("sous_categorie"):
+            titre = r.get("titre", "").lower()
+            if any(mot in titre for mot in ("sans alcool", "virgin", "ice tea", "thé glacé")):
+                r["sous_categorie"] = "Sans alcool"
+            elif any(mot in titre for mot in ("mojito", "sangria", "spritz")):
+                r["sous_categorie"] = "Avec alcool"
+            continue
         if "sous_categorie" in r:
             continue
         titre = r.get("titre", "").lower()
@@ -2529,7 +2538,7 @@ elif st.session_state.vue == "categorie":
         options_filtre = [("Tout", f"Tout ({len(recettes_filtrees)})")]
         if groupes:
             if principales:
-                options_filtre.append(("Plats", f"{icone_cat} Plats ({len(principales)})"))
+                options_filtre.append(("Plats", f"{icone_cat} {'Autres' if cat_actuelle == 'Cocktail - Boissons' else 'Plats'} ({len(principales)})"))
             for nom_sc, icone_sc, liste_sc in groupes:
                 options_filtre.append((nom_sc, f"{icone_sc} {nom_sc} ({len(liste_sc)})"))
         if st.session_state.get(cle_filtre) not in [o[0] for o in options_filtre]:
@@ -2551,7 +2560,7 @@ elif st.session_state.vue == "categorie":
 
         if actif in ("Tout", "Plats"):
             if principales and groupes:
-                st.markdown(f"<div class='section-titre'>{icone_cat} Plats ({len(principales)})</div>", unsafe_allow_html=True)
+                st.markdown(f"<div class='section-titre'>{icone_cat} {'Autres' if cat_actuelle == 'Cocktail - Boissons' else 'Plats'} ({len(principales)})</div>", unsafe_allow_html=True)
                 st.write("")
             for r in principales:
                 afficher_carte_recette(r, "rec", avec_categorie=False)
