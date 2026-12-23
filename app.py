@@ -2140,6 +2140,107 @@ def donnees_par_defaut():
                 "**Parfumer :** Ajouter l'ail 1 minute, puis le vin blanc et laisser réduire.",
                 '**Servir :** Parsemer de persil, saler, poivrer et servir chaud.',
             ],
+        },
+        {
+            "id": 48,
+            "categorie": 'Desserts',
+            "titre": 'Tiramisu',
+            "sous_titre": 'Le classique italien au café',
+            "temps": '30 min + 6 h au frais',
+            "base_qte": 4,
+            "base_unite": 'p',
+            "minuteur_secondes": 0,
+            "image": None,
+            "ingredients": [
+                {'qte': 250, 'unite': 'g', 'nom': 'de mascarpone'},
+                {'qte': 3, 'unite': '', 'nom': 'œufs très frais'},
+                {'qte': 70, 'unite': 'g', 'nom': 'de sucre'},
+                {'qte': 16, 'unite': '', 'nom': 'biscuits à la cuillère'},
+                {'qte': 200, 'unite': 'ml', 'nom': 'de café fort refroidi'},
+                {'qte': 2, 'unite': 'c. à soupe', 'nom': 'de cacao non sucré'},
+            ],
+            "etapes": [
+                "**Crème :** Fouetter les jaunes avec le sucre jusqu'à ce qu'ils blanchissent, puis ajouter le mascarpone.",
+                '**Blancs :** Monter les blancs en neige et les incorporer délicatement.',
+                '**Monter :** Tremper rapidement les biscuits dans le café, alterner deux couches de biscuits et de crème.',
+                '**Reposer :** Réserver au moins **6 heures** au réfrigérateur (œufs crus : consommer dans les 24 h).',
+                '**Servir :** Saupoudrer de cacao au dernier moment.',
+            ],
+        },
+        {
+            "id": 49,
+            "categorie": 'Desserts',
+            "titre": 'Crème brûlée',
+            "sous_titre": 'Crème vanillée sous une croûte caramélisée',
+            "temps": '1 h + 3 h au frais',
+            "base_qte": 4,
+            "base_unite": 'p',
+            "minuteur_secondes": 2400,
+            "image": None,
+            "ingredients": [
+                {'qte': 400, 'unite': 'ml', 'nom': 'de crème entière'},
+                {'qte': 5, 'unite': '', 'nom': "jaunes d'œufs"},
+                {'qte': 60, 'unite': 'g', 'nom': 'de sucre'},
+                {'qte': 1, 'unite': '', 'nom': 'gousse de vanille'},
+                {'qte': 40, 'unite': 'g', 'nom': 'de cassonade'},
+            ],
+            "etapes": [
+                '**Préparer :** Préchauffer le four à **100 °C**. Chauffer la crème avec la vanille fendue et grattée.',
+                '**Mélanger :** Fouetter les jaunes avec le sucre, verser la crème chaude en remuant, retirer la gousse.',
+                '**Cuisson :** Répartir dans 4 ramequins plats et cuire environ **40 minutes** ; le centre doit encore trembloter.',
+                '**Refroidir :** Placer au moins **3 heures** au réfrigérateur.',
+                '**Caraméliser :** Saupoudrer de cassonade et passer au chalumeau ou sous le gril très chaud.',
+            ],
+        },
+        {
+            "id": 50,
+            "categorie": 'Desserts',
+            "titre": 'Crumble aux pommes',
+            "sous_titre": 'Fondant dessous, croustillant dessus',
+            "temps": '50 min',
+            "base_qte": 4,
+            "base_unite": 'p',
+            "minuteur_secondes": 2100,
+            "image": None,
+            "ingredients": [
+                {'qte': 800, 'unite': 'g', 'nom': 'de pommes'},
+                {'qte': 100, 'unite': 'g', 'nom': 'de farine'},
+                {'qte': 80, 'unite': 'g', 'nom': 'de cassonade'},
+                {'qte': 80, 'unite': 'g', 'nom': 'de beurre froid'},
+                {'qte': 1, 'unite': 'c. à café', 'nom': 'de cannelle'},
+            ],
+            "etapes": [
+                '**Préparer :** Préchauffer le four à **180 °C**. Couper les pommes en dés et les mettre dans un plat avec la cannelle.',
+                '**Pâte :** Sabler du bout des doigts la farine, la cassonade et le beurre.',
+                "**Cuisson :** Émietter sur les pommes et enfourner **35 minutes**, jusqu'à ce que le dessus soit doré.",
+                '**Servir :** Servir tiède.',
+            ],
+        },
+        {
+            "id": 51,
+            "categorie": 'Desserts',
+            "titre": 'Panna cotta aux fruits rouges',
+            "sous_titre": "Légère et fraîche, à préparer à l'avance",
+            "temps": '20 min + 4 h au frais',
+            "base_qte": 4,
+            "base_unite": 'p',
+            "minuteur_secondes": 0,
+            "image": None,
+            "ingredients": [
+                {'qte': 400, 'unite': 'ml', 'nom': 'de crème entière'},
+                {'qte': 100, 'unite': 'ml', 'nom': 'de lait'},
+                {'qte': 50, 'unite': 'g', 'nom': 'de sucre'},
+                {'qte': 3, 'unite': '', 'nom': 'feuilles de gélatine (6 g)'},
+                {'qte': 200, 'unite': 'g', 'nom': 'de fruits rouges'},
+                {'qte': 1, 'unite': 'c. à soupe', 'nom': 'de sucre glace'},
+            ],
+            "etapes": [
+                "**Gélatine :** Ramollir les feuilles 5 minutes dans l'eau froide.",
+                '**Chauffer :** Porter la crème, le lait et le sucre à frémissement, puis retirer du feu.',
+                '**Lier :** Ajouter la gélatine essorée et bien mélanger.',
+                '**Prendre :** Verser dans 4 verrines et réfrigérer au moins **4 heures**.',
+                '**Servir :** Mixer les fruits avec le sucre glace et napper.',
+            ],
         }
     ]
 
@@ -2406,6 +2507,13 @@ def charger_recettes():
                             tapas_copie = dict(tapas_defaut)
                             tapas_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                             donnees.append(tapas_copie)
+                for titre_dessert in ('Tiramisu', 'Crème brûlée', 'Crumble aux pommes', 'Panna cotta aux fruits rouges'):
+                    if not any(r.get("titre") == titre_dessert for r in donnees):
+                        dessert_defaut = next((item for item in donnees_par_defaut() if item.get("titre") == titre_dessert), None)
+                        if dessert_defaut:
+                            dessert_copie = dict(dessert_defaut)
+                            dessert_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                            donnees.append(dessert_copie)
                 appliquer_sous_categories_auto(donnees)
                 return donnees
         except Exception:
