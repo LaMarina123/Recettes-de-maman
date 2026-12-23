@@ -405,6 +405,7 @@ CATEGORIES = list(CATEGORIES_CONFIG.keys())
 
 # Sous-catégories : {catégorie: {nom de la sous-catégorie: icône}}
 SOUS_CATEGORIES = {
+    "Apéro": {"Tapas": "🍢"},
     "Cocktail - Boissons": {"Avec alcool": "🍸", "Sans alcool": "🧃"},
     "Entrées": {"Potages": "🍲"},
     "Plats consistants": {"Viandes": "🥩", "Poissons": "🐟", "Sauces": "🥣"}
@@ -412,6 +413,7 @@ SOUS_CATEGORIES = {
 
 # Rangement automatique des recettes existantes (uniquement si aucune sous-catégorie n'a encore été choisie)
 SOUS_CATEGORIES_AUTO = [
+    ("dattes au lard", "Tapas"),
     ("béchamel", "Sauces"),
     ("blanquette", "Viandes"),
     ("bourguignon", "Viandes"),
@@ -1948,6 +1950,7 @@ def donnees_par_defaut():
             "id": 42,
             "categorie": "Apéro",
             "titre": "Dattes au lard",
+            "sous_categorie": "Tapas",
             "sous_titre": "Bouchées sucrées-salées",
             "temps": "25 min",
             "base_qte": 4,
@@ -2694,7 +2697,7 @@ elif st.session_state.vue == "categorie":
         options_filtre = [("Tout", f"Tout ({len(recettes_filtrees)})")]
         if groupes:
             if principales:
-                options_filtre.append(("Plats", f"{icone_cat} {'Autres' if cat_actuelle == 'Cocktail - Boissons' else 'Plats'} ({len(principales)})"))
+                options_filtre.append(("Plats", f"{icone_cat} {'Autres' if cat_actuelle in ('Cocktail - Boissons', 'Apéro') else 'Plats'} ({len(principales)})"))
             for nom_sc, icone_sc, liste_sc in groupes:
                 options_filtre.append((nom_sc, f"{icone_sc} {nom_sc} ({len(liste_sc)})"))
         if st.session_state.get(cle_filtre) not in [o[0] for o in options_filtre]:
@@ -2716,7 +2719,7 @@ elif st.session_state.vue == "categorie":
 
         if actif in ("Tout", "Plats"):
             if principales and groupes:
-                st.markdown(f"<div class='section-titre'>{icone_cat} {'Autres' if cat_actuelle == 'Cocktail - Boissons' else 'Plats'} ({len(principales)})</div>", unsafe_allow_html=True)
+                st.markdown(f"<div class='section-titre'>{icone_cat} {'Autres' if cat_actuelle in ('Cocktail - Boissons', 'Apéro') else 'Plats'} ({len(principales)})</div>", unsafe_allow_html=True)
                 st.write("")
             for r in principales:
                 afficher_carte_recette(r, "rec", avec_categorie=False)
