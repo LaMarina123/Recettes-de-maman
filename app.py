@@ -2244,6 +2244,133 @@ def donnees_par_defaut():
                 '**Prendre :** Verser dans 4 verrines et réfrigérer au moins **4 heures**.',
                 '**Servir :** Mixer les fruits avec le sucre glace et napper.',
             ],
+        },
+        {
+            "id": 52,
+            "categorie": 'Plats consistants',
+            "sous_categorie": 'Sauces',
+            "titre": 'Vinaigrette à la moutarde',
+            "sous_titre": 'La base pour toutes les salades',
+            "temps": '5 min',
+            "base_qte": 4,
+            "base_unite": 'p',
+            "minuteur_secondes": 0,
+            "image": None,
+            "ingredients": [
+                {'qte': 1, 'unite': 'c. à soupe', 'nom': 'de moutarde'},
+                {'qte': 2, 'unite': 'c. à soupe', 'nom': 'de vinaigre de vin'},
+                {'qte': 6, 'unite': 'c. à soupe', 'nom': "d'huile"},
+                {'qte': 0, 'unite': '', 'nom': 'Sel et poivre'},
+            ],
+            "etapes": [
+                '**Mélanger :** Fouetter la moutarde, le vinaigre, le sel et le poivre.',
+                "**Émulsionner :** Verser l'huile en filet sans cesser de fouetter.",
+            ],
+        },
+        {
+            "id": 53,
+            "categorie": 'Plats consistants',
+            "sous_categorie": 'Sauces',
+            "titre": 'Mayonnaise maison',
+            "sous_titre": 'Onctueuse, en quelques minutes',
+            "temps": '10 min',
+            "base_qte": 4,
+            "base_unite": 'p',
+            "minuteur_secondes": 0,
+            "image": None,
+            "ingredients": [
+                {'qte': 1, 'unite': '', 'nom': "jaune d'œuf très frais"},
+                {'qte': 1, 'unite': 'c. à soupe', 'nom': 'de moutarde'},
+                {'qte': 200, 'unite': 'ml', 'nom': "d'huile de tournesol"},
+                {'qte': 1, 'unite': 'c. à café', 'nom': 'de jus de citron'},
+                {'qte': 0, 'unite': '', 'nom': 'Sel et poivre'},
+            ],
+            "etapes": [
+                "**Préparer :** Sortir les ingrédients à l'avance pour qu'ils soient à température ambiante.",
+                '**Fouetter :** Mélanger le jaune, la moutarde, le sel et le poivre.',
+                "**Monter :** Ajouter l'huile goutte à goutte puis en filet, en fouettant.",
+                '**Finir :** Ajouter le citron. Garder au frais et consommer dans les 24 h (œuf cru).',
+            ],
+        },
+        {
+            "id": 54,
+            "categorie": 'Plats consistants',
+            "sous_categorie": 'Sauces',
+            "titre": 'Sauce tomate maison',
+            "sous_titre": 'Pour les pâtes, pizzas et boulettes',
+            "temps": '35 min',
+            "base_qte": 4,
+            "base_unite": 'p',
+            "minuteur_secondes": 1500,
+            "image": None,
+            "ingredients": [
+                {'qte': 800, 'unite': 'g', 'nom': 'de tomates concassées'},
+                {'qte': 1, 'unite': '', 'nom': 'oignon'},
+                {'qte': 1, 'unite': '', 'nom': "gousse d'ail"},
+                {'qte': 2, 'unite': 'c. à soupe', 'nom': "d'huile d'olive"},
+                {'qte': 1, 'unite': 'c. à café', 'nom': 'de sucre'},
+                {'qte': 0, 'unite': '', 'nom': 'Sel, poivre et basilic'},
+            ],
+            "etapes": [
+                "**Revenir :** Faire fondre l'oignon émincé dans l'huile, puis ajouter l'ail.",
+                '**Mijoter :** Ajouter les tomates et le sucre, cuire **25 minutes** à feu doux.',
+                '**Assaisonner :** Saler, poivrer et ajouter le basilic. Mixer si souhaité.',
+            ],
+        },
+        {
+            "id": 55,
+            "categorie": 'Plats consistants',
+            "sous_categorie": 'Sauces',
+            "titre": 'Sauce au poivre',
+            "sous_titre": 'Crémeuse, pour accompagner la viande',
+            "temps": '15 min',
+            "base_qte": 4,
+            "base_unite": 'p',
+            "minuteur_secondes": 300,
+            "image": None,
+            "ingredients": [
+                {'qte': 1, 'unite': '', 'nom': 'échalote'},
+                {'qte': 20, 'unite': 'g', 'nom': 'de beurre'},
+                {'qte': 1, 'unite': 'c. à soupe', 'nom': 'de poivre concassé'},
+                {'qte': 3, 'unite': 'c. à soupe', 'nom': 'de cognac (facultatif)'},
+                {'qte': 100, 'unite': 'ml', 'nom': 'de fond de veau'},
+                {'qte': 200, 'unite': 'ml', 'nom': 'de crème'},
+                {'qte': 0, 'unite': '', 'nom': 'Sel'},
+            ],
+            "etapes": [
+                "**Revenir :** Faire suer l'échalote hachée dans le beurre avec le poivre.",
+                '**Déglacer :** Hors du feu, verser le cognac, remettre sur le feu et laisser réduire.',
+                "**Réduire :** Ajouter le fond de veau et la crème, cuire **5 minutes** jusqu'à ce que la sauce nappe la cuillère.",
+                '**Servir :** Saler et servir chaud.',
+            ],
+        },
+        {
+            "id": 56,
+            "categorie": 'Plats consistants',
+            "sous_categorie": 'Sauces',
+            "titre": 'Sauce béarnaise',
+            "sous_titre": "La classique à l'estragon, pour la viande grillée",
+            "temps": '30 min',
+            "base_qte": 4,
+            "base_unite": 'p',
+            "minuteur_secondes": 0,
+            "image": None,
+            "ingredients": [
+                {'qte': 2, 'unite': '', 'nom': 'échalotes'},
+                {'qte': 4, 'unite': 'c. à soupe', 'nom': "de vinaigre à l'estragon"},
+                {'qte': 4, 'unite': 'c. à soupe', 'nom': 'de vin blanc sec'},
+                {'qte': 3, 'unite': 'c. à soupe', 'nom': "d'estragon haché"},
+                {'qte': 3, 'unite': '', 'nom': "jaunes d'œufs"},
+                {'qte': 175, 'unite': 'g', 'nom': 'de beurre'},
+                {'qte': 0, 'unite': '', 'nom': 'Sel et poivre'},
+            ],
+            "etapes": [
+                "**Réduire :** Cuire les échalotes hachées avec le vinaigre, le vin, la moitié de l'estragon et le poivre jusqu'à ce qu'il reste 2 c. à soupe de liquide. Laisser tiédir.",
+                '**Clarifier :** Faire fondre le beurre doucement et retirer le dépôt blanc.',
+                "**Fouetter :** Au bain-marie doux, battre les jaunes avec la réduction et 1 c. à soupe d'eau jusqu'à ce que le mélange épaississe et mousse.",
+                '**Monter :** Hors du feu, verser le beurre tiède en filet en fouettant.',
+                "**Finir :** Ajouter le reste d'estragon, saler et servir aussitôt. Si la sauce tranche, fouetter avec 1 c. à soupe d'eau tiède.",
+            ],
         }
     ]
 
@@ -2517,6 +2644,20 @@ def charger_recettes():
                             dessert_copie = dict(dessert_defaut)
                             dessert_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                             donnees.append(dessert_copie)
+                for titre_sauce in ('Vinaigrette à la moutarde', 'Mayonnaise maison', 'Sauce tomate maison', 'Sauce au poivre'):
+                    if not any(r.get("titre") == titre_sauce for r in donnees):
+                        sauce_defaut = next((item for item in donnees_par_defaut() if item.get("titre") == titre_sauce), None)
+                        if sauce_defaut:
+                            sauce_copie = dict(sauce_defaut)
+                            sauce_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                            donnees.append(sauce_copie)
+                for titre_sauce in ('Sauce béarnaise'):
+                    if not any(r.get("titre") == titre_sauce for r in donnees):
+                        sauce_defaut = next((item for item in donnees_par_defaut() if item.get("titre") == titre_sauce), None)
+                        if sauce_defaut:
+                            sauce_copie = dict(sauce_defaut)
+                            sauce_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                            donnees.append(sauce_copie)
                 appliquer_sous_categories_auto(donnees)
                 return donnees
         except Exception:
