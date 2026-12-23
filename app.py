@@ -1987,6 +1987,53 @@ def donnees_par_defaut():
                 "**Servir :** Laisser tiédir quelques minutes et servir avec les amandes."
             ]
         }
+        ,
+        {
+            "id": 43,
+            "categorie": "Apéro",
+            "sous_categorie": "Tapas",
+            "titre": "Pan con tomate",
+            "sous_titre": "La tartine espagnole à la tomate",
+            "temps": "15 min",
+            "base_qte": 4,
+            "base_unite": "p",
+            "minuteur_secondes": 0,
+            "image": None,
+            "ingredients": [
+                {
+                    "qte": 8,
+                    "unite": "",
+                    "nom": "tranches de pain de campagne"
+                },
+                {
+                    "qte": 4,
+                    "unite": "",
+                    "nom": "tomates bien mûres"
+                },
+                {
+                    "qte": 1,
+                    "unite": "",
+                    "nom": "gousse d'ail"
+                },
+                {
+                    "qte": 3,
+                    "unite": "c. à soupe",
+                    "nom": "d'huile d'olive"
+                },
+                {
+                    "qte": 0,
+                    "unite": "",
+                    "nom": "Fleur de sel"
+                }
+            ],
+            "etapes": [
+                "**Griller :** Faire griller les tranches de pain.",
+                "**Ail :** Frotter le pain chaud avec la gousse d'ail coupée en deux.",
+                "**Tomates :** Râper les tomates et jeter la peau.",
+                "**Garnir :** Répartir la tomate sur le pain, arroser d'huile d'olive et saler.",
+                "**Servir :** Servir aussitôt, pour que le pain reste croustillant."
+            ]
+        }
     ]
 
 def charger_recettes():
@@ -2224,6 +2271,12 @@ def charger_recettes():
                 for r in donnees:
                     if "dattes au lard" in r.get("titre", "").lower() and not r.get("image"):
                         r["image"] = photo_dt
+                if not any("pan con tomate" in r.get("titre", "").lower() for r in donnees):
+                    pc_defaut = next((item for item in donnees_par_defaut() if "pan con tomate" in item.get("titre", "").lower()), None)
+                    if pc_defaut:
+                        pc_copie = dict(pc_defaut)
+                        pc_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(pc_copie)
                 photo_artichauts = next((item.get("image") for item in donnees_par_defaut() if "cœurs d'artichauts poêlés" in item.get("titre", "").lower()), None)
                 for r in donnees:
                     if "cœurs d'artichauts poêlés" in r.get("titre", "").lower() and not r.get("image"):
