@@ -2033,6 +2033,113 @@ def donnees_par_defaut():
                 "**Garnir :** Répartir la tomate sur le pain, arroser d'huile d'olive et saler.",
                 "**Servir :** Servir aussitôt, pour que le pain reste croustillant."
             ]
+        },
+        {
+            "id": 44,
+            "categorie": 'Apéro',
+            "sous_categorie": 'Tapas',
+            "titre": 'Patatas bravas',
+            "sous_titre": 'Pommes de terre croustillantes, sauce relevée',
+            "temps": '50 min',
+            "base_qte": 4,
+            "base_unite": 'p',
+            "minuteur_secondes": 2100,
+            "image": None,
+            "ingredients": [
+                {'qte': 800, 'unite': 'g', 'nom': 'de pommes de terre'},
+                {'qte': 3, 'unite': 'c. à soupe', 'nom': "d'huile d'olive"},
+                {'qte': 200, 'unite': 'g', 'nom': 'de coulis de tomate'},
+                {'qte': 1, 'unite': '', 'nom': "gousse d'ail"},
+                {'qte': 1, 'unite': 'c. à café', 'nom': 'de paprika fumé'},
+                {'qte': 1, 'unite': 'pincée', 'nom': 'de piment de Cayenne'},
+                {'qte': 1, 'unite': 'c. à café', 'nom': 'de vinaigre de Xérès'},
+                {'qte': 0, 'unite': '', 'nom': 'Sel'},
+            ],
+            "etapes": [
+                '**Préparer :** Préchauffer le four à **220 °C**. Couper les pommes de terre en cubes de 2 à 3 cm et les sécher.',
+                "**Cuisson :** Les enrober de 2 c. à soupe d'huile, saler et enfourner **35 minutes** en les retournant à mi-cuisson.",
+                "**Sauce :** Faire revenir l'ail haché dans le reste d'huile, ajouter paprika, piment, coulis et vinaigre, puis mijoter 10 minutes.",
+                '**Servir :** Napper les pommes de terre de sauce juste avant de servir.',
+            ],
+        },
+        {
+            "id": 45,
+            "categorie": 'Apéro',
+            "sous_categorie": 'Tapas',
+            "titre": "Gambas à l'ail (al ajillo)",
+            "sous_titre": 'Grésillantes, avec du pain pour saucer',
+            "temps": '15 min',
+            "base_qte": 4,
+            "base_unite": 'p',
+            "minuteur_secondes": 180,
+            "image": None,
+            "ingredients": [
+                {'qte': 400, 'unite': 'g', 'nom': 'de crevettes crues décortiquées'},
+                {'qte': 4, 'unite': '', 'nom': "gousses d'ail"},
+                {'qte': 5, 'unite': 'c. à soupe', 'nom': "d'huile d'olive"},
+                {'qte': 1, 'unite': '', 'nom': 'petit piment séché'},
+                {'qte': 2, 'unite': 'c. à soupe', 'nom': 'de persil haché'},
+                {'qte': 1, 'unite': 'c. à soupe', 'nom': 'de jus de citron'},
+                {'qte': 0, 'unite': '', 'nom': 'Sel'},
+            ],
+            "etapes": [
+                "**Préparer :** Sécher les crevettes et émincer l'ail.",
+                "**Parfumer :** Chauffer l'huile à feu doux avec l'ail et le piment, sans laisser brunir.",
+                "**Cuisson :** Monter le feu, ajouter les crevettes et cuire **3 minutes**, jusqu'à ce qu'elles soient roses et opaques.",
+                '**Servir :** Ajouter persil, citron et sel, servir aussitôt avec du pain.',
+            ],
+        },
+        {
+            "id": 46,
+            "categorie": 'Apéro',
+            "sous_categorie": 'Tapas',
+            "titre": 'Tortilla de patatas',
+            "sous_titre": "L'omelette espagnole, en petits cubes",
+            "temps": '45 min',
+            "base_qte": 4,
+            "base_unite": 'p',
+            "minuteur_secondes": 1200,
+            "image": None,
+            "ingredients": [
+                {'qte': 500, 'unite': 'g', 'nom': 'de pommes de terre'},
+                {'qte': 1, 'unite': '', 'nom': 'oignon'},
+                {'qte': 6, 'unite': '', 'nom': 'œufs'},
+                {'qte': 6, 'unite': 'c. à soupe', 'nom': "d'huile d'olive"},
+                {'qte': 0, 'unite': '', 'nom': 'Sel'},
+            ],
+            "etapes": [
+                "**Couper :** Peler les pommes de terre et les trancher finement, émincer l'oignon.",
+                "**Confire :** Cuire à feu doux dans l'huile **20 minutes**, à couvert, en remuant, puis égoutter.",
+                '**Mélanger :** Battre les œufs, saler, ajouter pommes de terre et oignon et laisser reposer 5 minutes.',
+                '**Cuire :** Verser dans une poêle de 22 cm huilée, cuire 5 minutes à feu moyen-doux, retourner avec une assiette et cuire encore 4 à 5 minutes.',
+                '**Servir :** Couper en cubes, tiède ou à température ambiante.',
+            ],
+        },
+        {
+            "id": 47,
+            "categorie": 'Apéro',
+            "sous_categorie": 'Tapas',
+            "titre": "Champignons à l'ail",
+            "sous_titre": 'Poêlée rapide au persil',
+            "temps": '20 min',
+            "base_qte": 4,
+            "base_unite": 'p',
+            "minuteur_secondes": 480,
+            "image": None,
+            "ingredients": [
+                {'qte': 500, 'unite': 'g', 'nom': 'de champignons de Paris'},
+                {'qte': 3, 'unite': '', 'nom': "gousses d'ail"},
+                {'qte': 3, 'unite': 'c. à soupe', 'nom': "d'huile d'olive"},
+                {'qte': 3, 'unite': 'c. à soupe', 'nom': 'de vin blanc (facultatif)'},
+                {'qte': 2, 'unite': 'c. à soupe', 'nom': 'de persil haché'},
+                {'qte': 0, 'unite': '', 'nom': 'Sel et poivre'},
+            ],
+            "etapes": [
+                "**Préparer :** Nettoyer les champignons, les couper en quartiers et hacher l'ail.",
+                "**Saisir :** Poêler les champignons dans l'huile à feu vif **8 minutes**, jusqu'à coloration.",
+                "**Parfumer :** Ajouter l'ail 1 minute, puis le vin blanc et laisser réduire.",
+                '**Servir :** Parsemer de persil, saler, poivrer et servir chaud.',
+            ],
         }
     ]
 
@@ -2292,6 +2399,13 @@ def charger_recettes():
                 for r in donnees:
                     if r.get("titre") in photos_ete and not r.get("image"):
                         r["image"] = photos_ete[r["titre"]]
+                for titre_tapas in ('Patatas bravas', "Gambas à l'ail (al ajillo)", 'Tortilla de patatas', "Champignons à l'ail"):
+                    if not any(r.get("titre") == titre_tapas for r in donnees):
+                        tapas_defaut = next((item for item in donnees_par_defaut() if item.get("titre") == titre_tapas), None)
+                        if tapas_defaut:
+                            tapas_copie = dict(tapas_defaut)
+                            tapas_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                            donnees.append(tapas_copie)
                 appliquer_sous_categories_auto(donnees)
                 return donnees
         except Exception:
