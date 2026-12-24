@@ -520,6 +520,8 @@ MOTS_CLES_IMAGES = [
 FICHIER_CATEGORIES = os.path.join(BASE_DIR, "categories.json")
 IMAGES_RUBRIQUES = {}  # {rubrique: nom du fichier photo dans images/}
 RENOMMAGES = {}        # {ancien nom: nouveau nom}
+PAGES_RUBRIQUES = {}   # {rubrique: {"titre_page", "intro", "banniere"}}
+CHAMPS_PAGE = ("titre_page", "intro", "banniere")
 
 def charger_categories():
     try:
@@ -530,6 +532,8 @@ def charger_categories():
             return
         IMAGES_RUBRIQUES.update({c["nom"]: c["image"] for c in config["rubriques"] if c.get("image")})
         RENOMMAGES.update(config.get("renommages", {}))
+        PAGES_RUBRIQUES.update({c["nom"]: {k: c[k] for k in CHAMPS_PAGE if c.get(k)}
+                                for c in config["rubriques"] if c.get("nom")})
     except Exception:
         return
     CATEGORIES_CONFIG.clear()
@@ -2774,7 +2778,7 @@ def charger_recettes():
                             sauce_copie = dict(sauce_defaut)
                             sauce_copie["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                             donnees.append(sauce_copie)
-                for titre_sauce in ('Sauce béarnaise'):
+                for titre_sauce in ('Sauce béarnaise',):
                     if not any(r.get("titre") == titre_sauce for r in donnees):
                         sauce_defaut = next((item for item in donnees_par_defaut() if item.get("titre") == titre_sauce), None)
                         if sauce_defaut:
@@ -2916,18 +2920,18 @@ for r in RECETTES:
     if r.get("categorie") not in CATEGORIES_CONFIG:
         r["categorie"] = nom_rubrique(r.get("categorie"))
 
-def nom_fichier_rubrique(nom):
+def nom_fichier_rubrique(nom, prefixe="rubrique"):
     base = unicodedata.normalize("NFKD", nom.lower().replace("œ", "oe")).encode("ascii", "ignore").decode()
-    return "rubrique-" + (re.sub(r"[^a-z0-9]+", "-", base).strip("-") or "sans-nom") + ".jpg"
+    return f"{prefixe}-" + (re.sub(r"[^a-z0-9]+", "-", base).strip("-") or "sans-nom") + ".jpg"
 
-def enregistrer_photo_rubrique(fichier, nom):
-    """Réduit la photo (900 px max) et l'enregistre dans images/."""
+def enregistrer_photo_rubrique(fichier, nom, prefixe="rubrique", taille=900):
+    """Réduit la photo et l'enregistre dans images/."""
     img = Image.open(fichier).convert("RGBA")
-    img.thumbnail((900, 900))
+    img.thumbnail((taille, taille))
     fond = Image.new("RGB", img.size, "white")
     fond.paste(img, mask=img.split()[3])
     os.makedirs(IMAGES_DIR, exist_ok=True)
-    nom_fichier = nom_fichier_rubrique(nom)
+    nom_fichier = nom_fichier_rubrique(nom, prefixe)
     fond.save(os.path.join(IMAGES_DIR, nom_fichier), "JPEG", quality=85)
     return nom_fichier
 
@@ -2936,7 +2940,7 @@ def liste_rubriques():
     for cat, icone in CATEGORIES_CONFIG.items():
         logo = trouver_logo_categorie(cat)
         image = IMAGES_RUBRIQUES.get(cat) or (os.path.basename(logo) if logo else "")
-        liste.append({"nom": cat, "icone": icone, "image": image})
+        liste.append({"nom": cat, "icone": icone, "image": image, **PAGES_RUBRIQUES.get(cat, {})})
     return liste
 
 def sauvegarder_categories(rubriques, renommages):
@@ -3034,13 +3038,72 @@ def gerer_rubriques():
         with open(FICHIER_CATEGORIES, "rb") as f:
             st.download_button("📥 Télécharger categories.json", data=f.read(), file_name="categories.json",
                                mime="application/json", use_container_width=True)
-    for image in sorted(set(IMAGES_RUBRIQUES.values())):
-        if image.startswith("rubrique-"):
+    bannieres = [p["banniere"] for p in PAGES_RUBRIQUES.values() if p.get("banniere")]
+    for image in sorted(set(list(IMAGES_RUBRIQUES.values()) + bannieres)):
+        if image.startswith(("rubrique-", "entree-")):
             chemin = os.path.join(IMAGES_DIR, image)
             if os.path.exists(chemin):
                 with open(chemin, "rb") as f:
                     st.download_button(f"📥 Télécharger {image}", data=f.read(), file_name=image,
                                        mime="image/jpeg", key=f"dl_{image}", use_container_width=True)
+
+def gerer_page_entree():
+    """Bloc d'administration : contenu de la page qui s'ouvre quand on entre dans une rubrique."""
+    st.subheader("🚪 Page d'entrée des rubriques")
+    message = st.session_state.pop("message_page", None)
+    if message:
+        st.success(message)
+
+    cat = st.selectbox("Rubrique à personnaliser", list(CATEGORIES_CONFIG), key="page_a_gerer")
+    page = PAGES_RUBRIQUES.get(cat, {})
+    version = st.session_state.get("version_page", 0)
+    cle = f"{cat}_{version}"
+
+    titre = st.text_input("Titre affiché", value=page.get("titre_page", ""), placeholder=cat,
+                          help="Laisser vide pour afficher le nom de la rubrique.", key=f"titre_page_{cle}").strip()
+    intro = st.text_area("Texte d'introduction", value=page.get("intro", ""), height=130,
+                         placeholder="Quelques mots sur cette rubrique…", key=f"intro_page_{cle}").strip()
+
+    actuelle = page.get("banniere", "")
+    chemin = chercher_image_locale(actuelle) if actuelle else None
+    if chemin:
+        st.image(chemin, width=320, caption=f"Photo d'en-tête actuelle : {actuelle}")
+    try:
+        fichiers = sorted(f for f in os.listdir(IMAGES_DIR) if f.lower().endswith((".png", ".jpg", ".jpeg", ".webp")))
+    except OSError:
+        fichiers = []
+    garder, retirer = "Ne rien changer", "Retirer la photo d'en-tête"
+    existante = st.selectbox("Photo d'en-tête (dossier images)",
+                             [garder] + ([retirer] if actuelle else []) + fichiers, key=f"ban_page_{cle}")
+    envoi = st.file_uploader("… ou envoyer une nouvelle photo", type=["png", "jpg", "jpeg", "webp"],
+                             key=f"up_page_{cle}")
+
+    col_ok, col_voir = st.columns([2, 1])
+    if col_ok.button("💾 Enregistrer la page", key=f"ok_page_{cle}", type="primary", use_container_width=True):
+        try:
+            banniere = actuelle
+            if envoi is not None:
+                banniere = enregistrer_photo_rubrique(envoi, cat, prefixe="entree", taille=1600)
+            elif existante == retirer:
+                banniere = ""
+            elif existante != garder:
+                banniere = existante
+            rubriques = liste_rubriques()
+            fiche = next(r for r in rubriques if r["nom"] == cat)
+            for champ, valeur in zip(CHAMPS_PAGE, (titre, intro, banniere)):
+                if valeur:
+                    fiche[champ] = valeur
+                else:
+                    fiche.pop(champ, None)
+            sauvegarder_categories(rubriques, dict(RENOMMAGES))
+            st.session_state.modifs_en_attente = True
+            st.session_state.version_page = version + 1
+            st.session_state.message_page = f"Page « {cat} » enregistrée."
+            st.rerun()
+        except OSError as e:
+            st.error(f"Enregistrement impossible : {e}")
+    col_voir.button("👁️ Voir la page", key=f"voir_page_{cle}", on_click=changer_vue,
+                    args=("categorie", cat), use_container_width=True)
 
 def changer_vue(vue, cat=None, recette_id=None):
     st.session_state.vue = vue
@@ -3391,16 +3454,23 @@ elif st.session_state.vue == "categorie":
     cat_actuelle = st.session_state.categorie_choisie
     icone_cat = CATEGORIES_CONFIG.get(cat_actuelle, "🍽️")
     logo_path = trouver_logo_categorie(cat_actuelle)
-    
+    page = PAGES_RUBRIQUES.get(cat_actuelle, {})
+    titre_page = page.get("titre_page") or cat_actuelle
+    banniere = chercher_image_locale(page["banniere"]) if page.get("banniere") else None
+
     st.button("⬅️ Retour à l'accueil", on_click=changer_vue, args=("accueil",))
-    if logo_path:
+    if banniere:
+        st.image(banniere, width=800)
+    if logo_path and not banniere:
         col_logo_cat, col_titre_cat = st.columns([0.8, 4])
         with col_logo_cat:
             st.image(logo_path, width=85)
         with col_titre_cat:
-            st.title(cat_actuelle)
+            st.title(titre_page)
     else:
-        st.title(f"{icone_cat} {cat_actuelle}")
+        st.title(f"{icone_cat} {titre_page}")
+    if page.get("intro"):
+        st.markdown(page["intro"])
 
     recettes_filtrees = [r for r in RECETTES if r["categorie"] == cat_actuelle]
     st.caption(f"{len(recettes_filtrees)} recette{'s' if len(recettes_filtrees) > 1 else ''}")
@@ -3775,6 +3845,11 @@ elif st.session_state.vue == "admin":
 
         with st.container(border=True):
             gerer_rubriques()
+
+        st.write("")
+
+        with st.container(border=True):
+            gerer_page_entree()
 
         st.write("")
 
