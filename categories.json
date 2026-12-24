@@ -18,7 +18,7 @@
         {
             "nom": "Plats consistants",
             "icone": "🍲",
-            "image": "rubrique-plats-consistants.jpg",
+            "image": "rubrique-Plats-consistants.png",
             "banniere": "entree-plats-consistants.jpg"
         },
         {
@@ -29,7 +29,7 @@
         {
             "nom": "Petites gourmandises",
             "icone": "🍪",
-            "image": "Petites_gourmandises.png",
+            "image": "categories-petites-gournendises.png",
             "banniere": "categories-petites-gournendises.png"
         },
         {
