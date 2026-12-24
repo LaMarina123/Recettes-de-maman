@@ -395,7 +395,7 @@ def chercher_image_locale(nom_fichier):
 
 CATEGORIES_CONFIG = {
     "Cocktail - Boissons": "🍹",
-    "Apéro - Tapas": "🥂",
+    "Zakouski - Tapas": "🥂",
     "Entrées": "🥗",
     "Plats consistants": "🍲",
     "Desserts": "🍰",
@@ -405,7 +405,7 @@ CATEGORIES = list(CATEGORIES_CONFIG.keys())
 
 # Sous-catégories : {catégorie: {nom de la sous-catégorie: icône}}
 SOUS_CATEGORIES = {
-    "Apéro - Tapas": {"Tapas": "🍢"},
+    "Zakouski - Tapas": {"Tapas": "🍢"},
     "Cocktail - Boissons": {"Avec alcool": "🍸", "Sans alcool": "🧃"},
     "Entrées": {"Potages": "🍲"},
     "Plats consistants": {"Viandes": "🥩", "Poissons": "🐟", "Sauces": "🥣"}
@@ -427,8 +427,8 @@ SOUS_CATEGORIES_AUTO = [
 def appliquer_sous_categories_auto(donnees):
     for r in donnees:
         # Ancien nom de la catégorie (recettes.json déjà enregistré)
-        if r.get("categorie") == "Apéro":
-            r["categorie"] = "Apéro - Tapas"
+        if r.get("categorie") in ("Apéro", "Apéro - Tapas"):
+            r["categorie"] = "Zakouski - Tapas"
         # Cocktails : classement d'après le titre, tant qu'aucune section n'est choisie
         if r.get("categorie") == "Cocktail - Boissons" and not r.get("sous_categorie"):
             titre = r.get("titre", "").lower()
@@ -453,7 +453,7 @@ def valider_sous_categorie(cat, sous_cat):
 
 # Logos personnalisés (détection automatique dans le dossier de app.py)
 CATEGORIES_LOGOS = {
-    "Apéro - Tapas": ["apero.png", "Apero.png", "Apéro.png", "apéro.png", "apero.jpg", "Apero.jpg"],
+    "Zakouski - Tapas": ["apero.png", "Apero.png", "Apéro.png", "apéro.png", "apero.jpg", "Apero.jpg"],
     "Entrées": ["Entrees.png", "Entrées.png", "entree.png", "entrees.png"],
     "Plats consistants": ["Plats_consistants.png", "plats_consistants.png"],
     "Desserts": ["dessert.png", "Desserts.png", "Dessert.png"],
@@ -1448,7 +1448,7 @@ def donnees_par_defaut():
         },
         {
             "id": 26,
-            "categorie": "Apéro - Tapas",
+            "categorie": "Zakouski - Tapas",
             "titre": "Bouchées moelleuses carotte-chèvre",
             "sous_titre": "Pour 15 bouchées",
             "temps": "15 min + 15 min cuisson",
@@ -1717,7 +1717,7 @@ def donnees_par_defaut():
         },
         {
             "id": 35,
-            "categorie": "Apéro - Tapas",
+            "categorie": "Zakouski - Tapas",
             "titre": "Salade russe",
             "sous_titre": "Niveau moyen - à servir avec des petits verres de vodka",
             "temps": "40 min + repos au frais",
@@ -1951,7 +1951,7 @@ def donnees_par_defaut():
         ,
         {
             "id": 42,
-            "categorie": "Apéro - Tapas",
+            "categorie": "Zakouski - Tapas",
             "titre": "Dattes au lard",
             "sous_categorie": "Tapas",
             "sous_titre": "Bouchées sucrées-salées",
@@ -1993,7 +1993,7 @@ def donnees_par_defaut():
         ,
         {
             "id": 43,
-            "categorie": "Apéro - Tapas",
+            "categorie": "Zakouski - Tapas",
             "sous_categorie": "Tapas",
             "titre": "Pan con tomate",
             "sous_titre": "La tartine espagnole à la tomate",
@@ -2039,7 +2039,7 @@ def donnees_par_defaut():
         },
         {
             "id": 44,
-            "categorie": 'Apéro - Tapas',
+            "categorie": 'Zakouski - Tapas',
             "sous_categorie": 'Tapas',
             "titre": 'Patatas bravas',
             "sous_titre": 'Pommes de terre croustillantes, sauce relevée',
@@ -2067,7 +2067,7 @@ def donnees_par_defaut():
         },
         {
             "id": 45,
-            "categorie": 'Apéro - Tapas',
+            "categorie": 'Zakouski - Tapas',
             "sous_categorie": 'Tapas',
             "titre": "Gambas à l'ail (al ajillo)",
             "sous_titre": 'Grésillantes, avec du pain pour saucer',
@@ -2094,7 +2094,7 @@ def donnees_par_defaut():
         },
         {
             "id": 46,
-            "categorie": 'Apéro - Tapas',
+            "categorie": 'Zakouski - Tapas',
             "sous_categorie": 'Tapas',
             "titre": 'Tortilla de patatas',
             "sous_titre": "L'omelette espagnole, en petits cubes",
@@ -2120,7 +2120,7 @@ def donnees_par_defaut():
         },
         {
             "id": 47,
-            "categorie": 'Apéro - Tapas',
+            "categorie": 'Zakouski - Tapas',
             "sous_categorie": 'Tapas',
             "titre": "Champignons à l'ail",
             "sous_titre": 'Poêlée rapide au persil',
@@ -3116,7 +3116,7 @@ elif st.session_state.vue == "categorie":
         options_filtre = [("Tout", f"Tout ({len(recettes_filtrees)})")]
         if groupes:
             if principales:
-                options_filtre.append(("Plats", f"{icone_cat} {'Autres' if cat_actuelle in ('Cocktail - Boissons', 'Apéro - Tapas') else 'Plats'} ({len(principales)})"))
+                options_filtre.append(("Plats", f"{icone_cat} {'Autres' if cat_actuelle in ('Cocktail - Boissons', 'Zakouski - Tapas') else 'Plats'} ({len(principales)})"))
             for nom_sc, icone_sc, liste_sc in groupes:
                 options_filtre.append((nom_sc, f"{icone_sc} {nom_sc} ({len(liste_sc)})"))
         if st.session_state.get(cle_filtre) not in [o[0] for o in options_filtre]:
@@ -3138,7 +3138,7 @@ elif st.session_state.vue == "categorie":
 
         if actif in ("Tout", "Plats"):
             if principales and groupes:
-                st.markdown(f"<div class='section-titre'>{icone_cat} {'Autres' if cat_actuelle in ('Cocktail - Boissons', 'Apéro - Tapas') else 'Plats'} ({len(principales)})</div>", unsafe_allow_html=True)
+                st.markdown(f"<div class='section-titre'>{icone_cat} {'Autres' if cat_actuelle in ('Cocktail - Boissons', 'Zakouski - Tapas') else 'Plats'} ({len(principales)})</div>", unsafe_allow_html=True)
                 st.write("")
             for r in principales:
                 afficher_carte_recette(r, "rec", avec_categorie=False)
