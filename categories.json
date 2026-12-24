@@ -18,7 +18,8 @@
         {
             "nom": "Plats consistants",
             "icone": "🍲",
-            "image": "rubrique-plats-consistants.jpg"
+            "image": "rubrique-plats-consistants.jpg",
+            "banniere": "entree-plats-consistants.jpg"
         },
         {
             "nom": "Desserts",
