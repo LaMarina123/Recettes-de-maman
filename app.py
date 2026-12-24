@@ -516,7 +516,40 @@ MOTS_CLES_IMAGES = [
     ("cresson", ["potage-cresson.png", "potage_cresson.png", "potage-veloute-de-cresson.png", "potage-cresson.jpg"]),
 ]
 
+# --- RUBRIQUES PERSONNALISÉES (categories.json, modifiable dans l'administration) ---
+FICHIER_CATEGORIES = os.path.join(BASE_DIR, "categories.json")
+IMAGES_RUBRIQUES = {}  # {rubrique: nom du fichier photo dans images/}
+RENOMMAGES = {}        # {ancien nom: nouveau nom}
+
+def charger_categories():
+    try:
+        with open(FICHIER_CATEGORIES, "r", encoding="utf-8") as f:
+            config = json.load(f)
+        rubriques = {c["nom"]: c.get("icone") or "🍽️" for c in config["rubriques"] if c.get("nom")}
+        if not rubriques:
+            return
+        IMAGES_RUBRIQUES.update({c["nom"]: c["image"] for c in config["rubriques"] if c.get("image")})
+        RENOMMAGES.update(config.get("renommages", {}))
+    except Exception:
+        return
+    CATEGORIES_CONFIG.clear()
+    CATEGORIES_CONFIG.update(rubriques)
+    CATEGORIES[:] = list(rubriques)
+    # Les sous-rubriques suivent leur rubrique renommée
+    for ancien, nouveau in RENOMMAGES.items():
+        if ancien in SOUS_CATEGORIES:
+            SOUS_CATEGORIES[nouveau] = SOUS_CATEGORIES.pop(ancien)
+
+charger_categories()
+
+def nom_rubrique(nom_origine):
+    return RENOMMAGES.get(nom_origine, nom_origine)
+
 def trouver_logo_categorie(cat):
+    if IMAGES_RUBRIQUES.get(cat):
+        chemin = chercher_image_locale(IMAGES_RUBRIQUES[cat])
+        if chemin:
+            return chemin
     fichiers = CATEGORIES_LOGOS.get(cat, [])
     for nom_fichier in fichiers:
         chemin = chercher_image_locale(nom_fichier)
@@ -2879,6 +2912,135 @@ if "liste_courses" not in st.session_state:
     st.session_state.liste_courses = []
 
 RECETTES = st.session_state.recettes
+for r in RECETTES:
+    if r.get("categorie") not in CATEGORIES_CONFIG:
+        r["categorie"] = nom_rubrique(r.get("categorie"))
+
+def nom_fichier_rubrique(nom):
+    base = unicodedata.normalize("NFKD", nom.lower().replace("œ", "oe")).encode("ascii", "ignore").decode()
+    return "rubrique-" + (re.sub(r"[^a-z0-9]+", "-", base).strip("-") or "sans-nom") + ".jpg"
+
+def enregistrer_photo_rubrique(fichier, nom):
+    """Réduit la photo (900 px max) et l'enregistre dans images/."""
+    img = Image.open(fichier).convert("RGBA")
+    img.thumbnail((900, 900))
+    fond = Image.new("RGB", img.size, "white")
+    fond.paste(img, mask=img.split()[3])
+    os.makedirs(IMAGES_DIR, exist_ok=True)
+    nom_fichier = nom_fichier_rubrique(nom)
+    fond.save(os.path.join(IMAGES_DIR, nom_fichier), "JPEG", quality=85)
+    return nom_fichier
+
+def liste_rubriques():
+    liste = []
+    for cat, icone in CATEGORIES_CONFIG.items():
+        logo = trouver_logo_categorie(cat)
+        image = IMAGES_RUBRIQUES.get(cat) or (os.path.basename(logo) if logo else "")
+        liste.append({"nom": cat, "icone": icone, "image": image})
+    return liste
+
+def sauvegarder_categories(rubriques, renommages):
+    with open(FICHIER_CATEGORIES, "w", encoding="utf-8") as f:
+        json.dump({"rubriques": rubriques, "renommages": renommages}, f, ensure_ascii=False, indent=4)
+
+def gerer_rubriques():
+    """Bloc d'administration : créer, modifier et supprimer des rubriques."""
+    st.subheader("🗂️ Rubriques")
+    message = st.session_state.pop("message_rubrique", None)
+    if message:
+        st.success(message)
+
+    nouvelle = "➕ Nouvelle rubrique"
+    choix = st.selectbox("Rubrique", [nouvelle] + list(CATEGORIES_CONFIG), key="rubrique_a_gerer")
+    creation = choix == nouvelle
+    version = st.session_state.get("version_rubrique", 0)
+    cle = f"{choix}_{version}"
+
+    nom = st.text_input("Nom *", value="" if creation else choix, key=f"nom_rub_{cle}").strip()
+    icone = st.text_input("Icône (emoji)", value="🍽️" if creation else CATEGORIES_CONFIG[choix], key=f"ico_rub_{cle}").strip()
+
+    logo = None if creation else trouver_logo_categorie(choix)
+    if logo:
+        st.image(logo, width=160, caption=f"Photo actuelle : {os.path.basename(logo)}")
+    try:
+        fichiers = sorted(f for f in os.listdir(IMAGES_DIR) if f.lower().endswith((".png", ".jpg", ".jpeg", ".webp")))
+    except OSError:
+        fichiers = []
+    garder = "Aucune" if creation else "Conserver la photo actuelle"
+    existante = st.selectbox("Photo déjà dans le dossier images", [garder] + fichiers, key=f"img_rub_{cle}")
+    envoi = st.file_uploader("… ou envoyer une nouvelle photo", type=["png", "jpg", "jpeg", "webp"], key=f"up_rub_{cle}")
+
+    libelle = "➕ Créer la rubrique" if creation else "💾 Enregistrer la rubrique"
+    if st.button(libelle, key=f"ok_rub_{cle}", type="primary", use_container_width=True):
+        if not nom:
+            st.error("Indiquez un nom.")
+        elif nom != choix and nom.lower() in [c.lower() for c in CATEGORIES_CONFIG if c != choix]:
+            st.error("Une rubrique porte déjà ce nom.")
+        else:
+            try:
+                image = None
+                if envoi is not None:
+                    image = enregistrer_photo_rubrique(envoi, nom)
+                elif existante != garder:
+                    image = existante
+                rubriques = liste_rubriques()
+                renommages = dict(RENOMMAGES)
+                if creation:
+                    renommages.pop(nom, None)
+                    rubriques.append({"nom": nom, "icone": icone or "🍽️", "image": image or ""})
+                else:
+                    fiche = next(r for r in rubriques if r["nom"] == choix)
+                    fiche.update({"nom": nom, "icone": icone or "🍽️"})
+                    if image:
+                        fiche["image"] = image
+                    if nom != choix:
+                        renommages = {a: (nom if n == choix else n) for a, n in renommages.items()}
+                        renommages[choix] = nom
+                        renommages.pop(nom, None)
+                sauvegarder_categories(rubriques, renommages)
+                if not creation and nom != choix:
+                    for r in RECETTES:
+                        if r.get("categorie") == choix:
+                            r["categorie"] = nom
+                    sauvegarder_recettes(RECETTES)
+                    if st.session_state.categorie_choisie == choix:
+                        st.session_state.categorie_choisie = nom
+                st.session_state.modifs_en_attente = True
+                st.session_state.version_rubrique = version + 1
+                st.session_state.message_rubrique = f"Rubrique « {nom} » enregistrée."
+                st.session_state.pop("rubrique_a_gerer", None)
+                st.rerun()
+            except OSError as e:
+                st.error(f"Enregistrement impossible : {e}")
+
+    if not creation:
+        nb = len([r for r in RECETTES if r.get("categorie") == choix])
+        if nb:
+            st.caption(f"Pour supprimer cette rubrique, déplacez d'abord ses {nb} recette(s) ailleurs.")
+        else:
+            confirme = st.checkbox("Je confirme la suppression", key=f"conf_rub_{cle}")
+            if st.button("🗑️ Supprimer la rubrique", key=f"del_rub_{cle}", disabled=not confirme):
+                sauvegarder_categories([r for r in liste_rubriques() if r["nom"] != choix], dict(RENOMMAGES))
+                st.session_state.modifs_en_attente = True
+                st.session_state.version_rubrique = version + 1
+                st.session_state.message_rubrique = f"Rubrique « {choix} » supprimée."
+                del st.session_state["rubrique_a_gerer"]
+                st.rerun()
+
+    st.divider()
+    st.warning("Pour conserver vos rubriques, déposez sur GitHub `categories.json`, les nouvelles photos "
+               "dans le dossier `images`, et `recettes.json` après un changement de nom.")
+    if os.path.exists(FICHIER_CATEGORIES):
+        with open(FICHIER_CATEGORIES, "rb") as f:
+            st.download_button("📥 Télécharger categories.json", data=f.read(), file_name="categories.json",
+                               mime="application/json", use_container_width=True)
+    for image in sorted(set(IMAGES_RUBRIQUES.values())):
+        if image.startswith("rubrique-"):
+            chemin = os.path.join(IMAGES_DIR, image)
+            if os.path.exists(chemin):
+                with open(chemin, "rb") as f:
+                    st.download_button(f"📥 Télécharger {image}", data=f.read(), file_name=image,
+                                       mime="image/jpeg", key=f"dl_{image}", use_container_width=True)
 
 def changer_vue(vue, cat=None, recette_id=None):
     st.session_state.vue = vue
@@ -3259,7 +3421,7 @@ elif st.session_state.vue == "categorie":
         options_filtre = [("Tout", f"Tout ({len(recettes_filtrees)})")]
         if groupes:
             if principales:
-                options_filtre.append(("Plats", f"{icone_cat} {'Zakouski' if cat_actuelle == 'Zakouski - Tapas' else 'Autres' if cat_actuelle == 'Cocktail - Boissons' else 'Plats'} ({len(principales)})"))
+                options_filtre.append(("Plats", f"{icone_cat} {'Zakouski' if cat_actuelle == nom_rubrique('Zakouski - Tapas') else 'Autres' if cat_actuelle == nom_rubrique('Cocktail - Boissons') else 'Plats'} ({len(principales)})"))
             for nom_sc, icone_sc, liste_sc in groupes:
                 options_filtre.append((nom_sc, f"{icone_sc} {nom_sc} ({len(liste_sc)})"))
         if st.session_state.get(cle_filtre) not in [o[0] for o in options_filtre]:
@@ -3281,7 +3443,7 @@ elif st.session_state.vue == "categorie":
 
         if actif in ("Tout", "Plats"):
             if principales and groupes:
-                st.markdown(f"<div class='section-titre'>{icone_cat} {'Zakouski' if cat_actuelle == 'Zakouski - Tapas' else 'Autres' if cat_actuelle == 'Cocktail - Boissons' else 'Plats'} ({len(principales)})</div>", unsafe_allow_html=True)
+                st.markdown(f"<div class='section-titre'>{icone_cat} {'Zakouski' if cat_actuelle == nom_rubrique('Zakouski - Tapas') else 'Autres' if cat_actuelle == nom_rubrique('Cocktail - Boissons') else 'Plats'} ({len(principales)})</div>", unsafe_allow_html=True)
                 st.write("")
             for r in principales:
                 afficher_carte_recette(r, "rec", avec_categorie=False)
@@ -3608,6 +3770,11 @@ elif st.session_state.vue == "admin":
                 options=list(THEMES.keys()),
                 key="theme_choisi"
             )
+
+        st.write("")
+
+        with st.container(border=True):
+            gerer_rubriques()
 
         st.write("")
 
