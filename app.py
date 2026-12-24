@@ -399,7 +399,8 @@ CATEGORIES_CONFIG = {
     "Entrées": "🥗",
     "Plats consistants": "🍲",
     "Desserts": "🍰",
-    "Petites gourmandises": "🍪"
+    "Petites gourmandises": "🍪",
+    "Confitures": "🍓"
 }
 CATEGORIES = list(CATEGORIES_CONFIG.keys())
 
@@ -457,6 +458,7 @@ CATEGORIES_LOGOS = {
     "Entrées": ["Entrees.png", "Entrées.png", "entree.png", "entrees.png"],
     "Plats consistants": ["Plats_consistants.png", "plats_consistants.png"],
     "Desserts": ["dessert.png", "Desserts.png", "Dessert.png"],
+    "Confitures": ["confitures.png", "coonfitures.png", "confiture.png", "confitures.jpg"],
     "Petites gourmandises": ["Petites_gourmandises.png", "petites_gourmandises.png", "gourmandises.png"],
     "Cocktail - Boissons": ["Cocktail_Boissons.png", "cocktail_boissons.png", "cocktail-boissons.png", "Cocktails.png", "cocktails.png", "cocktail.png", "Boissons.png", "boissons.png"]
 }
@@ -2425,6 +2427,19 @@ def donnees_par_defaut():
             "ingredients": [{'qte': 8, 'unite': '', 'nom': 'filets de dorade (avec la peau)'}, {'qte': 600, 'unite': 'g', 'nom': 'de pommes de terre'}, {'qte': 1, 'unite': '', 'nom': 'oignon'}, {'qte': 1, 'unite': '', 'nom': 'citron'}, {'qte': 2, 'unite': '', 'nom': "gousses d'ail"}, {'qte': 4, 'unite': 'c. à soupe', 'nom': "d'huile d'olive"}, {'qte': 100, 'unite': 'ml', 'nom': "de fumet de poisson (ou d'eau avec un filet de jus de citron)"}, {'qte': 4, 'unite': '', 'nom': 'brins de thym ou de romarin'}, {'qte': 1, 'unite': 'c. à café', 'nom': 'de sel'}, {'qte': 0.5, 'unite': 'c. à café', 'nom': 'de poivre'}],
             "etapes": ["**Préparer :** Préchauffer le four à **200°C**. Couper les pommes de terre en fines rondelles et l'oignon en lamelles.", "**Précuire :** Les mélanger dans un grand plat avec la moitié de l'huile, du sel et du poivre, verser le fumet et enfourner **25 minutes**.", "**Garnir :** Vérifier qu'il ne reste pas d'arêtes, poser les filets sur les pommes de terre, peau vers le haut, avec l'ail émincé, les herbes, des rondelles de citron et le reste d'huile.", "**Cuire :** Enfourner **10 à 12 minutes**, jusqu'à ce que la chair soit opaque. Servir aussitôt."],
         },
+        {
+            "id": 60,
+            "categorie": 'Confitures',
+            "titre": 'Confiture de pommes',
+            "sous_titre": 'Pommes, citron et vanille',
+            "temps": '25 min + 1 h de repos + 40 min de cuisson',
+            "base_qte": 4,
+            "base_unite": ' pots',
+            "minuteur_secondes": 2400,
+            "image": None,
+            "ingredients": [{'qte': 1, 'unite': 'kg', 'nom': 'de pommes (poids épluchées)'}, {'qte': 700, 'unite': 'g', 'nom': 'de sucre'}, {'qte': 1, 'unite': '', 'nom': 'citron (le jus)'}, {'qte': 1, 'unite': '', 'nom': 'gousse de vanille (ou 1 bâton de cannelle)'}, {'qte': 100, 'unite': 'ml', 'nom': "d'eau"}],
+            "etapes": ['**Préparer :** Éplucher les pommes, les couper en petits dés et les arroser de jus de citron.', '**Macérer :** Ajouter le sucre et la vanille fendue, mélanger et laisser reposer **1 heure**.', "**Cuire :** Ajouter l'eau et cuire à feu moyen environ **40 minutes** en remuant souvent. Écraser ou mixer selon la texture voulue.", '**Tester :** Une goutte posée sur une assiette froide doit figer.', '**Mettre en pots :** Retirer la vanille, remplir à chaud des pots ébouillantés, fermer et retourner 5 minutes.'],
+        },
     ]
 
 def charger_recettes():
@@ -2748,6 +2763,15 @@ def charger_recettes():
                 for r in donnees:
                     if r.get("titre") == "Filets de dorade au four" and not r.get("image"):
                         r["image"] = photo_dorade
+                if not any(r.get("titre") == "Confiture de pommes" for r in donnees):
+                    confiture = next((item for item in donnees_par_defaut() if item.get("titre") == "Confiture de pommes"), None)
+                    if confiture:
+                        confiture["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(confiture)
+                # Rubrique Confitures
+                for r in donnees:
+                    if r.get("titre") == "Confiture de pommes" and r.get("categorie") == "Petites gourmandises":
+                        r["categorie"] = "Confitures"
                 appliquer_sous_categories_auto(donnees)
                 return donnees
         except Exception:
