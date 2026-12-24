@@ -3116,7 +3116,7 @@ elif st.session_state.vue == "categorie":
         options_filtre = [("Tout", f"Tout ({len(recettes_filtrees)})")]
         if groupes:
             if principales:
-                options_filtre.append(("Plats", f"{icone_cat} {'Autres' if cat_actuelle in ('Cocktail - Boissons', 'Zakouski - Tapas') else 'Plats'} ({len(principales)})"))
+                options_filtre.append(("Plats", f"{icone_cat} {'Zakouski' if cat_actuelle == 'Zakouski - Tapas' else 'Autres' if cat_actuelle == 'Cocktail - Boissons' else 'Plats'} ({len(principales)})"))
             for nom_sc, icone_sc, liste_sc in groupes:
                 options_filtre.append((nom_sc, f"{icone_sc} {nom_sc} ({len(liste_sc)})"))
         if st.session_state.get(cle_filtre) not in [o[0] for o in options_filtre]:
@@ -3138,7 +3138,7 @@ elif st.session_state.vue == "categorie":
 
         if actif in ("Tout", "Plats"):
             if principales and groupes:
-                st.markdown(f"<div class='section-titre'>{icone_cat} {'Autres' if cat_actuelle in ('Cocktail - Boissons', 'Zakouski - Tapas') else 'Plats'} ({len(principales)})</div>", unsafe_allow_html=True)
+                st.markdown(f"<div class='section-titre'>{icone_cat} {'Zakouski' if cat_actuelle == 'Zakouski - Tapas' else 'Autres' if cat_actuelle == 'Cocktail - Boissons' else 'Plats'} ({len(principales)})</div>", unsafe_allow_html=True)
                 st.write("")
             for r in principales:
                 afficher_carte_recette(r, "rec", avec_categorie=False)
