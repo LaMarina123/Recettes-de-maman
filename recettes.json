@@ -997,7 +997,7 @@
     },
     {
         "id": 17,
-        "categorie": "Petites gourmandises",
+        "categorie": "Confitures",
         "titre": "Confiture de poires, vanille et gingembre",
         "sous_titre": "Pour 4 pots d'environ 250 ml",
         "temps": "2 h de macération + 25 min cuisson",
@@ -1044,7 +1044,8 @@
             "**Tester la prise :** Déposer une cuillerée de confiture sur une assiette passée 15 minutes au congélateur. Après 1 minute, pencher l'assiette : si la confiture ne coule plus, elle est prête. Sinon, prolonger la cuisson de **5 minutes** et refaire le test.",
             "**Mettre en pots :** Retirer la gousse de vanille. Remplir les pots bouillants à ras bord, fermer aussitôt et les retourner **10 minutes**. Les remettre à l'endroit et laisser refroidir complètement.",
             "**Conservation :** Jusqu'à 12 mois au frais et à l'abri de la lumière. Une fois ouvert, garder le pot au frigo et le consommer sous 3 semaines."
-        ]
+        ],
+        "sous_categorie": ""
     },
     {
         "id": 18,
