@@ -478,7 +478,7 @@ def valider_sous_categorie(cat, sous_cat):
 CATEGORIES_LOGOS = {
     "Zakouski - Tapas": ["apero.png", "Apero.png", "Apéro.png", "apéro.png", "apero.jpg", "Apero.jpg"],
     "Entrées": ["Entrees.png", "Entrées.png", "entree.png", "entrees.png"],
-    "Plats consistants": ["Plats_consistants.png", "plats_consistants.png"],
+    "Plats consistants": ["rubrique-Plats-consistants.png", "Plats_consistants.png", "plats_consistants.png"],
     "Desserts": ["desserts.png", "dessert.png"],
     "Confitures": ["confitures.png", "coonfitures.png", "confiture.png", "confitures.jpg"],
     "Petites gourmandises": ["Petites_gourmandises.png", "petites_gourmandises.png", "gourmandises.png"],
