@@ -3807,5 +3807,61 @@
             "**Mettre en pots :** Retirer la vanille, remplir à chaud des pots ébouillantés, fermer et retourner 5 minutes."
         ],
         "sous_categorie": ""
+    },
+    {
+        "id": 67,
+        "categorie": "Plats consistants",
+        "sous_categorie": "Sauces",
+        "titre": "Sauce béarnaise",
+        "sous_titre": "La classique à l'estragon, pour la viande grillée",
+        "temps": "30 min",
+        "base_qte": 4,
+        "base_unite": "p",
+        "minuteur_secondes": 0,
+        "image": null,
+        "ingredients": [
+            {
+                "qte": 2,
+                "unite": "",
+                "nom": "échalotes"
+            },
+            {
+                "qte": 4,
+                "unite": "c. à soupe",
+                "nom": "de vinaigre à l'estragon"
+            },
+            {
+                "qte": 4,
+                "unite": "c. à soupe",
+                "nom": "de vin blanc sec"
+            },
+            {
+                "qte": 3,
+                "unite": "c. à soupe",
+                "nom": "d'estragon haché"
+            },
+            {
+                "qte": 3,
+                "unite": "",
+                "nom": "jaunes d'œufs"
+            },
+            {
+                "qte": 175,
+                "unite": "g",
+                "nom": "de beurre"
+            },
+            {
+                "qte": 0,
+                "unite": "",
+                "nom": "Sel et poivre"
+            }
+        ],
+        "etapes": [
+            "**Réduire :** Cuire les échalotes hachées avec le vinaigre, le vin, la moitié de l'estragon et le poivre jusqu'à ce qu'il reste 2 c. à soupe de liquide. Laisser tiédir.",
+            "**Clarifier :** Faire fondre le beurre doucement et retirer le dépôt blanc.",
+            "**Fouetter :** Au bain-marie doux, battre les jaunes avec la réduction et 1 c. à soupe d'eau jusqu'à ce que le mélange épaississe et mousse.",
+            "**Monter :** Hors du feu, verser le beurre tiède en filet en fouettant.",
+            "**Finir :** Ajouter le reste d'estragon, saler et servir aussitôt. Si la sauce tranche, fouetter avec 1 c. à soupe d'eau tiède."
+        ]
     }
 ]
