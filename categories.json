@@ -1,0 +1,40 @@
+{
+    "rubriques": [
+        {
+            "nom": "Cocktail - Boissons",
+            "icone": "🍹",
+            "image": "cocktail.png"
+        },
+        {
+            "nom": "Zakouski - Tapas",
+            "icone": "🥂",
+            "image": "apero.png"
+        },
+        {
+            "nom": "Entrées",
+            "icone": "🥗",
+            "image": "entrees.png"
+        },
+        {
+            "nom": "Plats consistants",
+            "icone": "🍲",
+            "image": "Plats_consistants.png"
+        },
+        {
+            "nom": "Desserts",
+            "icone": "🍽️",
+            "image": "rubrique-desserts.jpg"
+        },
+        {
+            "nom": "Petites gourmandises",
+            "icone": "🍪",
+            "image": "Petites_gourmandises.png"
+        },
+        {
+            "nom": "Confitures",
+            "icone": "🍓",
+            "image": "confitures.png"
+        }
+    ],
+    "renommages": {}
+}
