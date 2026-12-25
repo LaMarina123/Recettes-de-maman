@@ -3622,6 +3622,11 @@ elif st.session_state.vue == "categorie":
                 options_filtre.append(("Plats", f"{icone_cat} {'Zakouski' if cat_actuelle == nom_rubrique('Zakouski - Tapas') else 'Autres' if cat_actuelle == nom_rubrique('Cocktail - Boissons') else 'Plats'} ({len(principales)})"))
             for nom_sc, icone_sc, liste_sc in groupes:
                 options_filtre.append((nom_sc, f"{icone_sc} {nom_sc} ({len(liste_sc)})"))
+        # Dans « Végétarien », les entrées passent avant les plats
+        plats_en_dernier = cat_actuelle == nom_rubrique("Végétarien")
+        if plats_en_dernier:
+            options_filtre.sort(key=lambda o: o[0] == "Plats")
+
         if st.session_state.get(cle_filtre) not in [o[0] for o in options_filtre]:
             st.session_state[cle_filtre] = "Tout"
         actif = st.session_state[cle_filtre]
@@ -3639,12 +3644,16 @@ elif st.session_state.vue == "categorie":
                     st.rerun()
             st.write("")
 
-        if actif in ("Tout", "Plats"):
-            if principales and groupes:
-                st.markdown(f"<div class='section-titre'>{icone_cat} {'Zakouski' if cat_actuelle == nom_rubrique('Zakouski - Tapas') else 'Autres' if cat_actuelle == nom_rubrique('Cocktail - Boissons') else 'Plats'} ({len(principales)})</div>", unsafe_allow_html=True)
-                st.write("")
-            for r in principales:
-                afficher_carte_recette(r, "rec", avec_categorie=False)
+        def afficher_plats():
+            if actif in ("Tout", "Plats"):
+                if principales and groupes:
+                    st.markdown(f"<div class='section-titre'>{icone_cat} {'Zakouski' if cat_actuelle == nom_rubrique('Zakouski - Tapas') else 'Autres' if cat_actuelle == nom_rubrique('Cocktail - Boissons') else 'Plats'} ({len(principales)})</div>", unsafe_allow_html=True)
+                    st.write("")
+                for r in principales:
+                    afficher_carte_recette(r, "rec", avec_categorie=False)
+
+        if not plats_en_dernier:
+            afficher_plats()
 
         for nom_sc, icone_sc, liste_sc in groupes:
             if actif not in ("Tout", nom_sc):
@@ -3653,6 +3662,9 @@ elif st.session_state.vue == "categorie":
             st.write("")
             for r in liste_sc:
                 afficher_carte_recette(r, "rec", avec_categorie=False)
+
+        if plats_en_dernier:
+            afficher_plats()
 
 # --- VUE 5 : DÉTAIL D'UNE RECETTE + GRADUATIONS CLIQUABLES + EXPORT PDF ---
 elif st.session_state.vue == "recette":
