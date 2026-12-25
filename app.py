@@ -2499,6 +2499,19 @@ def donnees_par_defaut():
             "ingredients": [{'qte': 1, 'unite': 'kg', 'nom': 'de pommes (poids épluchées)'}, {'qte': 700, 'unite': 'g', 'nom': 'de sucre'}, {'qte': 1, 'unite': '', 'nom': 'citron (le jus)'}, {'qte': 1, 'unite': '', 'nom': 'gousse de vanille (ou 1 bâton de cannelle)'}, {'qte': 100, 'unite': 'ml', 'nom': "d'eau"}],
             "etapes": ['**Préparer :** Éplucher les pommes, les couper en petits dés et les arroser de jus de citron.', '**Macérer :** Ajouter le sucre et la vanille fendue, mélanger et laisser reposer **1 heure**.', "**Cuire :** Ajouter l'eau et cuire à feu moyen environ **40 minutes** en remuant souvent. Écraser ou mixer selon la texture voulue.", '**Tester :** Une goutte posée sur une assiette froide doit figer.', '**Mettre en pots :** Retirer la vanille, remplir à chaud des pots ébouillantés, fermer et retourner 5 minutes.'],
         },
+        {
+            "id": 61,
+            "categorie": 'Confitures',
+            "titre": 'Confiture de rhubarbe',
+            "sous_titre": 'Acidulée et parfumée',
+            "temps": '20 min + 12 h de repos + 40 min de cuisson',
+            "base_qte": 4,
+            "base_unite": ' pots',
+            "minuteur_secondes": 2400,
+            "image": 'images/confiture-a-la-rubarbe.png',
+            "ingredients": [{'qte': 1000, 'unite': 'g', 'nom': 'de rhubarbe (poids des tiges nettoyées)'}, {'qte': 800, 'unite': 'g', 'nom': 'de sucre'}, {'qte': 1, 'unite': '', 'nom': 'citron (le jus)'}, {'qte': 1, 'unite': '', 'nom': 'gousse de vanille (facultatif)'}],
+            "etapes": ["**Préparer :** Couper et jeter toutes les feuilles (elles sont toxiques). Laver les tiges, retirer les gros fils et les couper en tronçons de 2 cm.", "**Macérer :** Mélanger la rhubarbe, le sucre et le jus de citron, couvrir et laisser reposer **12 heures** au frais.", "**Cuire :** Ajouter la vanille fendue et cuire à feu moyen environ **40 minutes** en remuant souvent et en écumant.", "**Tester :** Une goutte posée sur une assiette froide doit figer.", "**Mettre en pots :** Retirer la vanille, remplir à chaud des pots ébouillantés, fermer et retourner 5 minutes."],
+        },
     ]
 
 def charger_recettes():
@@ -2827,6 +2840,14 @@ def charger_recettes():
                     if confiture:
                         confiture["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(confiture)
+                if not any(r.get("titre") == "Confiture de rhubarbe" for r in donnees):
+                    rhubarbe = next((item for item in donnees_par_defaut() if item.get("titre") == "Confiture de rhubarbe"), None)
+                    if rhubarbe:
+                        rhubarbe["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(rhubarbe)
+                for r in donnees:
+                    if r.get("titre") == "Confiture de rhubarbe" and not r.get("image"):
+                        r["image"] = "images/confiture-a-la-rubarbe.png"
                 # Rubrique Confitures
                 for r in donnees:
                     if r.get("titre") == "Confiture de pommes" and r.get("categorie") == "Petites gourmandises":
