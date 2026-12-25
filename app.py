@@ -485,6 +485,8 @@ CATEGORIES_LOGOS = {
     "Cocktail - Boissons": ["Cocktail_Boissons.png", "cocktail_boissons.png", "cocktail-boissons.png", "Cocktails.png", "cocktails.png", "cocktail.png", "Boissons.png", "boissons.png"]
 }
 
+CATEGORIES_LOGOS["Végétarien"] = ["categoeiie-vegetarien.png", "categorie-vegetarien.png", "categories-vegetarien.png"]
+
 # Photos locales automatiques par recette (détection dans le dossier de app.py)
 RECETTES_IMAGES_LOCALES = {
     1: ["galettes.png", "galette_de_maman.png", "galette.png", "galettes_maman.png", "galettes.jpg", "galette.jpg"],
@@ -563,6 +565,11 @@ def renommer_rubrique(ancien, nouveau):
     RENOMMAGES[ancien] = nouveau
 
 renommer_rubrique("Entrées", "Entrées - Potages")
+
+# Rubrique Végétarien (ajoutée aussi quand categories.json existe)
+if "Végétarien" not in CATEGORIES_CONFIG and "Végétarien" not in RENOMMAGES:
+    CATEGORIES_CONFIG["Végétarien"] = "🥦"
+    CATEGORIES.append("Végétarien")
 
 def nom_rubrique(nom_origine):
     return RENOMMAGES.get(nom_origine, nom_origine)
@@ -2557,6 +2564,10 @@ def donnees_par_defaut():
             "ingredients": [{'qte': 800, 'unite': 'g', 'nom': 'de potiron (poids épluché)'}, {'qte': 200, 'unite': 'g', 'nom': 'de pommes de terre'}, {'qte': 1, 'unite': '', 'nom': 'oignon'}, {'qte': 25, 'unite': 'g', 'nom': 'de beurre'}, {'qte': 1000, 'unite': 'ml', 'nom': 'de bouillon de volaille ou de légumes'}, {'qte': 100, 'unite': 'ml', 'nom': 'de crème fraîche'}, {'qte': 0, 'unite': '', 'nom': 'Sel, poivre et noix de muscade'}],
             "etapes": ["**Préparer :** Couper le potiron et les pommes de terre en cubes, émincer l'oignon.", "**Faire revenir :** Faire suer l'oignon dans le beurre **5 minutes**, puis ajouter le potiron et les pommes de terre.", "**Cuire :** Verser le bouillon, porter à ébullition, puis couvrir et laisser mijoter **25 minutes**.", "**Mixer :** Mixer finement, ajouter la crème et la muscade, puis saler et poivrer.", "**Servir :** Servir bien chaud, avec des croûtons."],
         },
+        {'id': 64, 'categorie': 'Végétarien', 'titre': 'Curry de pois chiches au lait de coco', 'sous_titre': 'Doux et parfumé', 'temps': '10 min + 25 min de cuisson', 'base_qte': 4, 'base_unite': 'p', 'minuteur_secondes': 1200, 'image': 'images/curry-de-pois-chiches-au-lait-de-coco.png', 'ingredients': [{'qte': 500, 'unite': 'g', 'nom': 'de pois chiches cuits (égouttés)'}, {'qte': 400, 'unite': 'ml', 'nom': 'de lait de coco'}, {'qte': 400, 'unite': 'g', 'nom': 'de tomates concassées'}, {'qte': 1, 'unite': '', 'nom': 'oignon'}, {'qte': 2, 'unite': '', 'nom': "gousses d'ail"}, {'qte': 2, 'unite': 'c. à soupe', 'nom': 'de curry'}, {'qte': 150, 'unite': 'g', 'nom': "d'épinards frais"}, {'qte': 1, 'unite': 'c. à soupe', 'nom': "d'huile"}, {'qte': 0, 'unite': '', 'nom': 'Sel et riz basmati pour accompagner'}], 'etapes': ["**Revenir :** Faire dorer l'oignon émincé dans l'huile, puis ajouter l'ail et le curry **1 minute**.", '**Mijoter :** Ajouter les tomates, le lait de coco et les pois chiches, puis cuire **20 minutes** à feu doux.', '**Finir :** Ajouter les épinards, laisser fondre 2 minutes et saler.', '**Servir :** Servir avec du riz basmati.']},
+        {'id': 65, 'categorie': 'Végétarien', 'titre': 'Risotto aux champignons', 'sous_titre': 'Crémeux à souhait', 'temps': '10 min + 25 min de cuisson', 'base_qte': 4, 'base_unite': 'p', 'minuteur_secondes': 1200, 'image': 'images/risotto-aux-champignons.png', 'ingredients': [{'qte': 300, 'unite': 'g', 'nom': 'de riz arborio'}, {'qte': 300, 'unite': 'g', 'nom': 'de champignons de Paris'}, {'qte': 1, 'unite': '', 'nom': 'oignon'}, {'qte': 1000, 'unite': 'ml', 'nom': 'de bouillon de légumes chaud'}, {'qte': 100, 'unite': 'ml', 'nom': 'de vin blanc sec'}, {'qte': 40, 'unite': 'g', 'nom': 'de beurre'}, {'qte': 60, 'unite': 'g', 'nom': 'de fromage à pâte dure végétarien râpé'}, {'qte': 0, 'unite': '', 'nom': 'Sel, poivre et persil'}], 'etapes': ['**Champignons :** Les émincer, les faire dorer dans la moitié du beurre et les réserver.', "**Nacrer :** Faire suer l'oignon, ajouter le riz et remuer jusqu'à ce qu'il devienne translucide.", '**Mouiller :** Verser le vin, puis le bouillon louche par louche pendant **18 à 20 minutes** en remuant.', '**Lier :** Hors du feu, ajouter les champignons, le reste du beurre et le fromage. Saler, poivrer et parsemer de persil.']},
+        {'id': 66, 'categorie': 'Végétarien', 'titre': 'Lasagnes aux légumes', 'sous_titre': 'Généreuses et gratinées', 'temps': '30 min + 40 min de cuisson', 'base_qte': 4, 'base_unite': 'p', 'minuteur_secondes': 2400, 'image': 'images/lasagnes-aux-legumes.png', 'ingredients': [{'qte': 9, 'unite': '', 'nom': 'feuilles de lasagne'}, {'qte': 2, 'unite': '', 'nom': 'courgettes'}, {'qte': 1, 'unite': '', 'nom': 'aubergine'}, {'qte': 2, 'unite': '', 'nom': 'carottes'}, {'qte': 600, 'unite': 'g', 'nom': 'de sauce tomate'}, {'qte': 500, 'unite': 'ml', 'nom': 'de béchamel'}, {'qte': 120, 'unite': 'g', 'nom': 'de fromage râpé'}, {'qte': 2, 'unite': 'c. à soupe', 'nom': "d'huile d'olive"}, {'qte': 0, 'unite': '', 'nom': 'Sel, poivre et basilic'}], 'etapes': ["**Légumes :** Les couper en petits dés et les faire revenir **15 minutes** dans l'huile. Ajouter la sauce tomate et assaisonner.", '**Monter :** Dans un plat, alterner légumes, pâtes et béchamel, en terminant par la béchamel.', '**Gratiner :** Couvrir de fromage et enfourner à **180 °C** pendant **40 minutes**.']},
+        {'id': 67, 'categorie': 'Végétarien', 'titre': 'Galettes de lentilles', 'sous_titre': 'Croustillantes, avec une salade', 'temps': '20 min + 30 min de cuisson', 'base_qte': 4, 'base_unite': 'p', 'minuteur_secondes': 600, 'image': 'images/galettes-de-lentilles.png', 'ingredients': [{'qte': 200, 'unite': 'g', 'nom': 'de lentilles corail'}, {'qte': 1, 'unite': '', 'nom': 'carotte râpée'}, {'qte': 1, 'unite': '', 'nom': 'oignon'}, {'qte': 1, 'unite': '', 'nom': 'œuf'}, {'qte': 50, 'unite': 'g', 'nom': 'de chapelure'}, {'qte': 1, 'unite': 'c. à café', 'nom': 'de cumin'}, {'qte': 2, 'unite': 'c. à soupe', 'nom': "d'huile"}, {'qte': 0, 'unite': '', 'nom': 'Sel et poivre'}], 'etapes': ["**Cuire :** Cuire les lentilles **12 minutes** à l'eau, bien les égoutter et les laisser tiédir.", "**Mélanger :** Ajouter la carotte, l'oignon haché, l'œuf, la chapelure, le cumin, le sel et le poivre.", '**Façonner :** Former 8 galettes.', "**Dorer :** Les cuire dans l'huile **5 minutes de chaque côté**."]},
     ]
 
 def charger_recettes():
@@ -2909,6 +2920,16 @@ def charger_recettes():
                 for r in donnees:
                     if r.get("titre") == "Potage au potiron" and not r.get("image"):
                         r["image"] = "images/potage-au-potiron.png"
+                for titre_veg in ('Curry de pois chiches au lait de coco', 'Risotto aux champignons', 'Lasagnes aux légumes', 'Galettes de lentilles'):
+                    if not any(r.get("titre") == titre_veg for r in donnees):
+                        veg = next((item for item in donnees_par_defaut() if item.get("titre") == titre_veg), None)
+                        if veg:
+                            veg["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                            donnees.append(veg)
+                liens_veg = {'Curry de pois chiches au lait de coco': 'images/curry-de-pois-chiches-au-lait-de-coco.png', 'Risotto aux champignons': 'images/risotto-aux-champignons.png', 'Lasagnes aux légumes': 'images/lasagnes-aux-legumes.png', 'Galettes de lentilles': 'images/galettes-de-lentilles.png'}
+                for r in donnees:
+                    if r.get("titre") in liens_veg and not r.get("image"):
+                        r["image"] = liens_veg[r["titre"]]
                 # Rubrique Confitures
                 for r in donnees:
                     if r.get("titre") == "Confiture de pommes" and r.get("categorie") == "Petites gourmandises":
