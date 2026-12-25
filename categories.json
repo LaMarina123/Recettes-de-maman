@@ -28,9 +28,9 @@
         },
         {
             "nom": "Petites gourmandises",
-            "icone": "🍪",
-            "image": "rubrique-petites-gourmandises.jpg",
-            "banniere": "categories-petites-gournendises.png"
+            "icone": "🍽️",
+            "image": "Petites_gourmandises.png",
+            "banniere": "entree-petites-gourmandises.jpg"
         },
         {
             "nom": "Confitures",
