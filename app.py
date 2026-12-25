@@ -571,6 +571,20 @@ if "Végétarien" not in CATEGORIES_CONFIG and "Végétarien" not in RENOMMAGES:
     CATEGORIES_CONFIG["Végétarien"] = "🥦"
     CATEGORIES.append("Végétarien")
 
+# Ordre d'affichage : « Végétarien » juste avant « Desserts »
+def placer_avant(nom, repere):
+    repere = RENOMMAGES.get(repere, repere)
+    if nom not in CATEGORIES_CONFIG or repere not in CATEGORIES_CONFIG:
+        return
+    ordre = [c for c in CATEGORIES_CONFIG if c != nom]
+    ordre.insert(ordre.index(repere), nom)
+    rubriques = {c: CATEGORIES_CONFIG[c] for c in ordre}
+    CATEGORIES_CONFIG.clear()
+    CATEGORIES_CONFIG.update(rubriques)
+    CATEGORIES[:] = ordre
+
+placer_avant("Végétarien", "Desserts")
+
 def nom_rubrique(nom_origine):
     return RENOMMAGES.get(nom_origine, nom_origine)
 
