@@ -2525,6 +2525,20 @@ def donnees_par_defaut():
             "ingredients": [{'qte': 1000, 'unite': 'g', 'nom': 'de fraises (poids équeutées)'}, {'qte': 750, 'unite': 'g', 'nom': 'de sucre'}, {'qte': 1, 'unite': '', 'nom': 'citron (le jus)'}],
             "etapes": ["**Préparer :** Laver rapidement les fraises, puis les équeuter. Couper les plus grosses en deux.", "**Macérer :** Mélanger les fraises, le sucre et le jus de citron, couvrir et laisser reposer **12 heures** au frais.", "**Cuire :** Porter à ébullition, puis cuire à feu moyen environ **25 minutes** en remuant et en écumant.", "**Tester :** Une goutte posée sur une assiette froide doit figer.", "**Mettre en pots :** Remplir à chaud des pots ébouillantés, fermer et retourner 5 minutes."],
         },
+        {
+            "id": 63,
+            "categorie": 'Entrées',
+            "sous_categorie": 'Potages',
+            "titre": 'Potage au potiron',
+            "sous_titre": 'Velouté et réconfortant',
+            "temps": '20 min + 30 min de cuisson',
+            "base_qte": 4,
+            "base_unite": 'p',
+            "minuteur_secondes": 1500,
+            "image": 'images/potage-au-potiron.png',
+            "ingredients": [{'qte': 800, 'unite': 'g', 'nom': 'de potiron (poids épluché)'}, {'qte': 200, 'unite': 'g', 'nom': 'de pommes de terre'}, {'qte': 1, 'unite': '', 'nom': 'oignon'}, {'qte': 25, 'unite': 'g', 'nom': 'de beurre'}, {'qte': 1000, 'unite': 'ml', 'nom': 'de bouillon de volaille ou de légumes'}, {'qte': 100, 'unite': 'ml', 'nom': 'de crème fraîche'}, {'qte': 0, 'unite': '', 'nom': 'Sel, poivre et noix de muscade'}],
+            "etapes": ["**Préparer :** Couper le potiron et les pommes de terre en cubes, émincer l'oignon.", "**Faire revenir :** Faire suer l'oignon dans le beurre **5 minutes**, puis ajouter le potiron et les pommes de terre.", "**Cuire :** Verser le bouillon, porter à ébullition, puis couvrir et laisser mijoter **25 minutes**.", "**Mixer :** Mixer finement, ajouter la crème et la muscade, puis saler et poivrer.", "**Servir :** Servir bien chaud, avec des croûtons."],
+        },
     ]
 
 def charger_recettes():
@@ -2869,6 +2883,14 @@ def charger_recettes():
                 for r in donnees:
                     if r.get("titre") == "Confiture de fraises" and not r.get("image"):
                         r["image"] = "images/confiture-de-fraises.png"
+                if not any(r.get("titre") == "Potage au potiron" for r in donnees):
+                    potiron = next((item for item in donnees_par_defaut() if item.get("titre") == "Potage au potiron"), None)
+                    if potiron:
+                        potiron["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(potiron)
+                for r in donnees:
+                    if r.get("titre") == "Potage au potiron" and not r.get("image"):
+                        r["image"] = "images/potage-au-potiron.png"
                 # Rubrique Confitures
                 for r in donnees:
                     if r.get("titre") == "Confiture de pommes" and r.get("categorie") == "Petites gourmandises":
