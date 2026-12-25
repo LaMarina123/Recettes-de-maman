@@ -481,7 +481,7 @@ CATEGORIES_LOGOS = {
     "Plats consistants": ["rubrique-Plats-consistants.png", "Plats_consistants.png", "plats_consistants.png"],
     "Desserts": ["desserts.png", "dessert.png"],
     "Confitures": ["confitures.png", "coonfitures.png", "confiture.png", "confitures.jpg"],
-    "Petites gourmandises": ["rubrique-Petites-gourmandises.png", "Petites_gourmandises.png", "petites_gourmandises.png", "gourmandises.png"],
+    "Petites gourmandises": ["categories-petites-gourmandises.png", "categories-petites-gourmandises.jpg", "rubrique-Petites-gourmandises.png", "Petites_gourmandises.png", "petites_gourmandises.png", "gourmandises.png"],
     "Cocktail - Boissons": ["Cocktail_Boissons.png", "cocktail_boissons.png", "cocktail-boissons.png", "Cocktails.png", "cocktails.png", "cocktail.png", "Boissons.png", "boissons.png"]
 }
 
