@@ -546,6 +546,24 @@ def charger_categories():
 
 charger_categories()
 
+# Changement de nom : « Entrées » devient « Entrées - Potages » (avec ou sans categories.json)
+def renommer_rubrique(ancien, nouveau):
+    if ancien not in CATEGORIES_CONFIG:
+        return
+    rubriques = {(nouveau if nom == ancien else nom): icone for nom, icone in CATEGORIES_CONFIG.items()}
+    CATEGORIES_CONFIG.clear()
+    CATEGORIES_CONFIG.update(rubriques)
+    CATEGORIES[:] = list(rubriques)
+    for table in (SOUS_CATEGORIES, CATEGORIES_LOGOS, IMAGES_RUBRIQUES, PAGES_RUBRIQUES):
+        if ancien in table:
+            table[nouveau] = table.pop(ancien)
+    for cle, valeur in list(RENOMMAGES.items()):
+        if valeur == ancien:
+            RENOMMAGES[cle] = nouveau
+    RENOMMAGES[ancien] = nouveau
+
+renommer_rubrique("Entrées", "Entrées - Potages")
+
 def nom_rubrique(nom_origine):
     return RENOMMAGES.get(nom_origine, nom_origine)
 
