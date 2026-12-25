@@ -2512,6 +2512,19 @@ def donnees_par_defaut():
             "ingredients": [{'qte': 1000, 'unite': 'g', 'nom': 'de rhubarbe (poids des tiges nettoyées)'}, {'qte': 800, 'unite': 'g', 'nom': 'de sucre'}, {'qte': 1, 'unite': '', 'nom': 'citron (le jus)'}, {'qte': 1, 'unite': '', 'nom': 'gousse de vanille (facultatif)'}],
             "etapes": ["**Préparer :** Couper et jeter toutes les feuilles (elles sont toxiques). Laver les tiges, retirer les gros fils et les couper en tronçons de 2 cm.", "**Macérer :** Mélanger la rhubarbe, le sucre et le jus de citron, couvrir et laisser reposer **12 heures** au frais.", "**Cuire :** Ajouter la vanille fendue et cuire à feu moyen environ **40 minutes** en remuant souvent et en écumant.", "**Tester :** Une goutte posée sur une assiette froide doit figer.", "**Mettre en pots :** Retirer la vanille, remplir à chaud des pots ébouillantés, fermer et retourner 5 minutes."],
         },
+        {
+            "id": 62,
+            "categorie": 'Confitures',
+            "titre": 'Confiture de fraises',
+            "sous_titre": 'Le goût de l\'été en pot',
+            "temps": '20 min + 12 h de repos + 25 min de cuisson',
+            "base_qte": 4,
+            "base_unite": ' pots',
+            "minuteur_secondes": 1500,
+            "image": 'images/confiture-de-fraises.png',
+            "ingredients": [{'qte': 1000, 'unite': 'g', 'nom': 'de fraises (poids équeutées)'}, {'qte': 750, 'unite': 'g', 'nom': 'de sucre'}, {'qte': 1, 'unite': '', 'nom': 'citron (le jus)'}],
+            "etapes": ["**Préparer :** Laver rapidement les fraises, puis les équeuter. Couper les plus grosses en deux.", "**Macérer :** Mélanger les fraises, le sucre et le jus de citron, couvrir et laisser reposer **12 heures** au frais.", "**Cuire :** Porter à ébullition, puis cuire à feu moyen environ **25 minutes** en remuant et en écumant.", "**Tester :** Une goutte posée sur une assiette froide doit figer.", "**Mettre en pots :** Remplir à chaud des pots ébouillantés, fermer et retourner 5 minutes."],
+        },
     ]
 
 def charger_recettes():
@@ -2848,6 +2861,14 @@ def charger_recettes():
                 for r in donnees:
                     if r.get("titre") == "Confiture de rhubarbe" and not r.get("image"):
                         r["image"] = "images/confiture-a-la-rubarbe.png"
+                if not any(r.get("titre") == "Confiture de fraises" for r in donnees):
+                    fraise = next((item for item in donnees_par_defaut() if item.get("titre") == "Confiture de fraises"), None)
+                    if fraise:
+                        fraise["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(fraise)
+                for r in donnees:
+                    if r.get("titre") == "Confiture de fraises" and not r.get("image"):
+                        r["image"] = "images/confiture-de-fraises.png"
                 # Rubrique Confitures
                 for r in donnees:
                     if r.get("titre") == "Confiture de pommes" and r.get("categorie") == "Petites gourmandises":
