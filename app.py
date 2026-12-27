@@ -2622,6 +2622,36 @@ def donnees_par_defaut():
                 "**Astuce :** Pour plus de goût, ajouter 20 g de cèpes séchés trempés 20 minutes dans l'eau chaude, avec leur eau de trempage filtrée."
             ]
         },
+        {
+            "id": 73,
+            "categorie": "Entrées",
+            "sous_categorie": "Potages",
+            "titre": "Potage Parmentier",
+            "sous_titre": "D'après Escoffier : poireaux et pommes de terre",
+            "temps": "15 min + 35 min de cuisson",
+            "base_qte": 4,
+            "base_unite": "p",
+            "minuteur_secondes": 1500,
+            "image": "images/Potage-Parmentier.png",
+            "ingredients": [
+                {"qte": 3, "unite": "", "nom": "blancs de poireaux"},
+                {"qte": 500, "unite": "g", "nom": "de pommes de terre farineuses"},
+                {"qte": 50, "unite": "g", "nom": "de beurre"},
+                {"qte": 1200, "unite": "ml", "nom": "de bouillon de volaille léger"},
+                {"qte": 100, "unite": "ml", "nom": "de crème fraîche"},
+                {"qte": 2, "unite": "c. à soupe", "nom": "de cerfeuil ciselé"},
+                {"qte": 2, "unite": "tranches", "nom": "de pain (croûtons)"},
+                {"qte": 0, "unite": "", "nom": "Sel"}
+            ],
+            "etapes": [
+                "**Préparer :** Émincer les blancs de poireaux et couper les pommes de terre en quartiers.",
+                "**Faire suer :** Faire fondre les poireaux **8 minutes** avec la moitié du beurre, sans coloration.",
+                "**Cuire :** Ajouter les pommes de terre, le bouillon et le sel, puis cuire **25 minutes** à petits bouillons.",
+                "**Passer :** Mixer ou passer au moulin à légumes, remettre à chauffer et ajuster la consistance avec un peu de bouillon.",
+                "**Croûtons :** Couper le pain en petits dés et les dorer dans un peu de beurre.",
+                "**Finir :** Hors du feu, ajouter la crème et le reste du beurre. Parsemer de cerfeuil et servir avec les croûtons."
+            ]
+        },
     ]
 
 def charger_recettes():
@@ -2996,6 +3026,12 @@ def charger_recettes():
                     if risotto:
                         risotto["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(risotto)
+                # Potage Parmentier (Entrées - Potages)
+                if not any(r.get("titre") == "Potage Parmentier" for r in donnees):
+                    parmentier = next((item for item in donnees_par_defaut() if item.get("titre") == "Potage Parmentier"), None)
+                    if parmentier:
+                        parmentier["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(parmentier)
                 # Rubrique Confitures
                 for r in donnees:
                     if r.get("titre") == "Confiture de pommes" and r.get("categorie") == "Petites gourmandises":
