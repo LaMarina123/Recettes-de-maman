@@ -3815,54 +3815,77 @@
         "sous_categorie": "Sauces",
         "titre": "Sauce béarnaise",
         "sous_titre": "La classique à l'estragon, pour la viande grillée",
-        "temps": "30 min",
-        "base_qte": 4,
+        "temps": "25",
+        "base_qte": 12,
         "base_unite": "p",
-        "minuteur_secondes": 0,
+        "minuteur_secondes": 900,
         "image": null,
         "ingredients": [
             {
-                "qte": 2,
+                "qte": 0,
                 "unite": "",
-                "nom": "échalotes"
-            },
-            {
-                "qte": 4,
-                "unite": "c. à soupe",
-                "nom": "de vinaigre à l'estragon"
-            },
-            {
-                "qte": 4,
-                "unite": "c. à soupe",
-                "nom": "de vin blanc sec"
-            },
-            {
-                "qte": 3,
-                "unite": "c. à soupe",
-                "nom": "d'estragon haché"
-            },
-            {
-                "qte": 3,
-                "unite": "",
-                "nom": "jaunes d'œufs"
-            },
-            {
-                "qte": 175,
-                "unite": "g",
-                "nom": "de beurre"
+                "nom": "20 cl de vin blanc"
             },
             {
                 "qte": 0,
                 "unite": "",
-                "nom": "Sel et poivre"
+                "nom": "20 cl de vinaigre à l’estragon"
+            },
+            {
+                "qte": 0,
+                "unite": "",
+                "nom": "500 g de beurre"
+            },
+            {
+                "qte": 0,
+                "unite": "",
+                "nom": "4 échalotes"
+            },
+            {
+                "qte": 0,
+                "unite": "",
+                "nom": "3 branches d’estragon"
+            },
+            {
+                "qte": 0,
+                "unite": "",
+                "nom": "20 g d’estragon frais"
+            },
+            {
+                "qte": 0,
+                "unite": "",
+                "nom": "3 branches de cerfeuil"
+            },
+            {
+                "qte": 0,
+                "unite": "",
+                "nom": "5 g de poivre mignonnette"
+            },
+            {
+                "qte": 0,
+                "unite": "",
+                "nom": "6 jaunes d’œufs"
+            },
+            {
+                "qte": 0,
+                "unite": "",
+                "nom": "1 pincée de sel"
             }
         ],
         "etapes": [
-            "**Réduire :** Cuire les échalotes hachées avec le vinaigre, le vin, la moitié de l'estragon et le poivre jusqu'à ce qu'il reste 2 c. à soupe de liquide. Laisser tiédir.",
-            "**Clarifier :** Faire fondre le beurre doucement et retirer le dépôt blanc.",
-            "**Fouetter :** Au bain-marie doux, battre les jaunes avec la réduction et 1 c. à soupe d'eau jusqu'à ce que le mélange épaississe et mousse.",
-            "**Monter :** Hors du feu, verser le beurre tiède en filet en fouettant.",
-            "**Finir :** Ajouter le reste d'estragon, saler et servir aussitôt. Si la sauce tranche, fouetter avec 1 c. à soupe d'eau tiède."
+            "Pelez et hachez les échalotes pour en obtenir 4 cuillers à soupe.",
+            "Concassez l’estragon pour en obtenir environ 20 g.",
+            "Effeuillez le cerfeuil pour en obtenir 10 g.",
+            "Faites fondre le beurre, il doit être juste tiède.",
+            "Mettez dans une casserole le vin et le vinaigre ainsi que l’estragon haché, le cerfeuil, le poivre et le sel.",
+            "Faites réduire des 2/3.",
+            "Laissez refroidir la réduction pendant quelques minutes.",
+            "Ajoutez 6 jaunes d’œufs puis montez la sauce à feu doux avec 500 g de beurre cru ou fondu en fouettant légèrement.",
+            "La liaison de la sauce se produit par la cuisson progressive des jaunes d’oeufs, d’où la nécessité absolue de traiter la sauce Béarnaise à feu doux.",
+            "Quand le beurre est incorporé, passez la sauce à l’étamine ; réglez l’assaisonnement en la relevant d’une pointe de Cayenne ; complétez-la avec un cuillerée d’estragon et une demi-cuillerée de cerfeuil hachés.",
+            "Notes :",
+            "Cette sauce se sert tiède sous peine de se décomposer si elle est trop chaude.",
+            "La Béarnaise est, en somme, une mayonnaise montée au beurre"
         ]
     },
     {
@@ -4753,6 +4776,85 @@
             "Versez la béchamel chaude sur les filets de poisson de façon à bien les napper.",
             "Dans un bol, mélangez le fromage râpé et la chapelure. Répartissez ce mélange sur le dessus du gratin.",
             "Enfournez pour 25 à 30 minutes, jusqu’à ce que la surface soit bien dorée et bouillonnante. Laissez reposer 5 minutes avant de servir."
+        ]
+    },
+    {
+        "id": 82,
+        "categorie": "Plats consistants",
+        "titre": "Risotto aux champignons et parmesan",
+        "sous_titre": "Crémeux, aux champignons bien dorés",
+        "temps": "15 min + 30 min de cuisson",
+        "base_qte": 4,
+        "base_unite": "p",
+        "minuteur_secondes": 1080,
+        "image": "images/Risotto-aux-champignons.png",
+        "ingredients": [
+            {
+                "qte": 320,
+                "unite": "g",
+                "nom": "de riz à risotto (arborio ou carnaroli)"
+            },
+            {
+                "qte": 400,
+                "unite": "g",
+                "nom": "de champignons (de Paris, bruns ou mélange forestier)"
+            },
+            {
+                "qte": 1200,
+                "unite": "ml",
+                "nom": "de bouillon de volaille ou de légumes"
+            },
+            {
+                "qte": 1,
+                "unite": "",
+                "nom": "oignon (ou 2 échalotes)"
+            },
+            {
+                "qte": 1,
+                "unite": "gousse",
+                "nom": "d'ail"
+            },
+            {
+                "qte": 100,
+                "unite": "ml",
+                "nom": "de vin blanc sec"
+            },
+            {
+                "qte": 60,
+                "unite": "g",
+                "nom": "de beurre"
+            },
+            {
+                "qte": 2,
+                "unite": "c. à soupe",
+                "nom": "d'huile d'olive"
+            },
+            {
+                "qte": 60,
+                "unite": "g",
+                "nom": "de parmesan râpé"
+            },
+            {
+                "qte": 2,
+                "unite": "c. à soupe",
+                "nom": "de persil ciselé"
+            },
+            {
+                "qte": 0,
+                "unite": "",
+                "nom": "Sel et poivre"
+            }
+        ],
+        "etapes": [
+            "**Préparer :** Nettoyer et émincer les champignons. Émincer l'oignon et hacher l'ail. Garder le bouillon chaud à feu doux.",
+            "**Dorer les champignons :** Dans une poêle bien chaude, avec la moitié de l'huile et un tiers du beurre, les faire dorer **8 minutes** sans trop les remuer. Ajouter l'ail et le persil à la fin, saler et réserver.",
+            "**Faire suer :** Dans une casserole, faire fondre l'oignon **4 minutes** avec le reste d'huile et un tiers du beurre, sans coloration.",
+            "**Nacrer le riz :** Ajouter le riz et remuer **2 minutes**, jusqu'à ce que les grains soient translucides sur les bords.",
+            "**Déglacer :** Verser le vin blanc et laisser absorber.",
+            "**Mouiller :** Ajouter le bouillon louche par louche pendant **18 minutes** en remuant souvent. Incorporer la moitié des champignons à mi-cuisson.",
+            "**Finir :** Hors du feu, ajouter le reste du beurre et le parmesan. Saler, poivrer, couvrir et laisser reposer **2 minutes**.",
+            "**Servir :** Servir aussitôt avec le reste des champignons par-dessus.",
+            "**Astuce :** Pour plus de goût, ajouter 20 g de cèpes séchés trempés 20 minutes dans l'eau chaude, avec leur eau de trempage filtrée."
         ]
     }
 ]
