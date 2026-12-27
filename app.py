@@ -2587,6 +2587,41 @@ def donnees_par_defaut():
         {'id': 69, 'categorie': 'Végétarien', 'sous_categorie': 'Entrées', 'titre': 'Tomates mozzarella au basilic', 'sous_titre': "La fraîcheur à l'italienne", 'temps': '10 min', 'base_qte': 4, 'base_unite': 'p', 'minuteur_secondes': 0, 'image': 'images/tomates-mozzarella-au-basilic.png', 'ingredients': [{'qte': 4, 'unite': '', 'nom': 'tomates bien mûres'}, {'qte': 250, 'unite': 'g', 'nom': 'de mozzarella'}, {'qte': 12, 'unite': '', 'nom': 'feuilles de basilic'}, {'qte': 3, 'unite': 'c. à soupe', 'nom': "d'huile d'olive"}, {'qte': 0, 'unite': '', 'nom': 'Fleur de sel et poivre'}], 'etapes': ['**Trancher :** Couper les tomates et la mozzarella en rondelles.', '**Dresser :** Les alterner sur un plat avec le basilic.', "**Assaisonner :** Arroser d'huile, saler et poivrer au dernier moment."]},
         {'id': 70, 'categorie': 'Végétarien', 'sous_categorie': 'Entrées', 'titre': 'Houmous maison', 'sous_titre': 'À servir avec du pain pita', 'temps': '10 min', 'base_qte': 4, 'base_unite': 'p', 'minuteur_secondes': 0, 'image': 'images/houmous-maison.png', 'ingredients': [{'qte': 250, 'unite': 'g', 'nom': 'de pois chiches cuits'}, {'qte': 2, 'unite': 'c. à soupe', 'nom': 'de tahin'}, {'qte': 1, 'unite': '', 'nom': 'citron (le jus)'}, {'qte': 1, 'unite': '', 'nom': "gousse d'ail"}, {'qte': 3, 'unite': 'c. à soupe', 'nom': "d'huile d'olive"}, {'qte': 3, 'unite': 'c. à soupe', 'nom': "d'eau froide"}, {'qte': 0, 'unite': '', 'nom': 'Sel, cumin et paprika'}], 'etapes': ["**Mixer :** Mixer les pois chiches avec le tahin, le citron et l'ail.", "**Assouplir :** Ajouter l'eau et 2 c. à soupe d'huile, saler, ajouter le cumin et mixer jusqu'à obtenir une crème lisse.", "**Servir :** Arroser du reste d'huile et saupoudrer de paprika."]},
         {'id': 71, 'categorie': 'Végétarien', 'sous_categorie': 'Entrées', 'titre': 'Bruschetta à la tomate', 'sous_titre': 'Simple et ensoleillée', 'temps': '15 min', 'base_qte': 4, 'base_unite': 'p', 'minuteur_secondes': 0, 'image': 'images/bruschetta-a-la-tomate.png', 'ingredients': [{'qte': 8, 'unite': '', 'nom': 'tranches de pain de campagne'}, {'qte': 4, 'unite': '', 'nom': 'tomates'}, {'qte': 1, 'unite': '', 'nom': "gousse d'ail"}, {'qte': 8, 'unite': '', 'nom': 'feuilles de basilic'}, {'qte': 3, 'unite': 'c. à soupe', 'nom': "d'huile d'olive"}, {'qte': 0, 'unite': '', 'nom': 'Sel et poivre'}], 'etapes': ["**Préparer :** Couper les tomates en petits dés, les mélanger avec le basilic ciselé, l'huile, le sel et le poivre.", "**Griller :** Faire griller le pain et le frotter d'ail.", '**Garnir :** Répartir les tomates sur le pain et servir aussitôt.']},
+        {
+            "id": 72,
+            "categorie": "Plats consistants",
+            "titre": "Risotto aux champignons et parmesan",
+            "sous_titre": "Crémeux, aux champignons bien dorés",
+            "temps": "15 min + 30 min de cuisson",
+            "base_qte": 4,
+            "base_unite": "p",
+            "minuteur_secondes": 1080,
+            "image": "images/Risotto-aux-champignons.png",
+            "ingredients": [
+                {"qte": 320, "unite": "g", "nom": "de riz à risotto (arborio ou carnaroli)"},
+                {"qte": 400, "unite": "g", "nom": "de champignons (de Paris, bruns ou mélange forestier)"},
+                {"qte": 1200, "unite": "ml", "nom": "de bouillon de volaille ou de légumes"},
+                {"qte": 1, "unite": "", "nom": "oignon (ou 2 échalotes)"},
+                {"qte": 1, "unite": "gousse", "nom": "d'ail"},
+                {"qte": 100, "unite": "ml", "nom": "de vin blanc sec"},
+                {"qte": 60, "unite": "g", "nom": "de beurre"},
+                {"qte": 2, "unite": "c. à soupe", "nom": "d'huile d'olive"},
+                {"qte": 60, "unite": "g", "nom": "de parmesan râpé"},
+                {"qte": 2, "unite": "c. à soupe", "nom": "de persil ciselé"},
+                {"qte": 0, "unite": "", "nom": "Sel et poivre"}
+            ],
+            "etapes": [
+                "**Préparer :** Nettoyer et émincer les champignons. Émincer l'oignon et hacher l'ail. Garder le bouillon chaud à feu doux.",
+                "**Dorer les champignons :** Dans une poêle bien chaude, avec la moitié de l'huile et un tiers du beurre, les faire dorer **8 minutes** sans trop les remuer. Ajouter l'ail et le persil à la fin, saler et réserver.",
+                "**Faire suer :** Dans une casserole, faire fondre l'oignon **4 minutes** avec le reste d'huile et un tiers du beurre, sans coloration.",
+                "**Nacrer le riz :** Ajouter le riz et remuer **2 minutes**, jusqu'à ce que les grains soient translucides sur les bords.",
+                "**Déglacer :** Verser le vin blanc et laisser absorber.",
+                "**Mouiller :** Ajouter le bouillon louche par louche pendant **18 minutes** en remuant souvent. Incorporer la moitié des champignons à mi-cuisson.",
+                "**Finir :** Hors du feu, ajouter le reste du beurre et le parmesan. Saler, poivrer, couvrir et laisser reposer **2 minutes**.",
+                "**Servir :** Servir aussitôt avec le reste des champignons par-dessus.",
+                "**Astuce :** Pour plus de goût, ajouter 20 g de cèpes séchés trempés 20 minutes dans l'eau chaude, avec leur eau de trempage filtrée."
+            ]
+        },
     ]
 
 def charger_recettes():
@@ -2955,6 +2990,12 @@ def charger_recettes():
                         if ev:
                             ev["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                             donnees.append(ev)
+                # Risotto aux champignons et parmesan (Plats consistants)
+                if not any(r.get("titre") == "Risotto aux champignons et parmesan" for r in donnees):
+                    risotto = next((item for item in donnees_par_defaut() if item.get("titre") == "Risotto aux champignons et parmesan"), None)
+                    if risotto:
+                        risotto["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(risotto)
                 # Rubrique Confitures
                 for r in donnees:
                     if r.get("titre") == "Confiture de pommes" and r.get("categorie") == "Petites gourmandises":
