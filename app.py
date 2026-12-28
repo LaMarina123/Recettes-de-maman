@@ -2652,6 +2652,33 @@ def donnees_par_defaut():
                 "**Finir :** Hors du feu, ajouter la crème et le reste du beurre. Parsemer de cerfeuil et servir avec les croûtons."
             ]
         },
+        {
+            "id": 74,
+            "categorie": "Desserts",
+            "titre": "Tarta de queso",
+            "sous_titre": "Le cheesecake basque : dessus bien doré, cœur crémeux (moule 20 cm)",
+            "temps": "15 min + 40 min de cuisson + 6 h au frais",
+            "base_qte": 8,
+            "base_unite": "p",
+            "minuteur_secondes": 2100,
+            "image": "images/Tarta-de-queso.png",
+            "ingredients": [
+                {"qte": 600, "unite": "g", "nom": "de fromage frais à tartiner (type Philadelphia)"},
+                {"qte": 200, "unite": "g", "nom": "de sucre"},
+                {"qte": 4, "unite": "", "nom": "œufs"},
+                {"qte": 300, "unite": "ml", "nom": "de crème liquide entière (35 % MG)"},
+                {"qte": 20, "unite": "g", "nom": "de farine"},
+                {"qte": 1, "unite": "pincée", "nom": "de sel"}
+            ],
+            "etapes": [
+                "**Préparer :** Sortir le fromage et les œufs à l'avance. Préchauffer le four à **210 °C**, chaleur haut et bas. Chemiser un moule à charnière de 20 cm avec du papier cuisson froissé qui dépasse des bords.",
+                "**Fromage et sucre :** Mélanger le fromage frais et le sucre jusqu'à obtenir une crème lisse, sans trop incorporer d'air.",
+                "**Œufs :** Incorporer les œufs un par un.",
+                "**Crème et farine :** Ajouter la crème et le sel, puis la farine tamisée. Mélanger juste assez pour que l'appareil soit homogène.",
+                "**Cuisson :** Verser dans le moule et enfourner **35 à 40 minutes** : le dessus doit être très doré et le centre encore tremblotant.",
+                "**Refroidir :** Laisser tiédir **2 heures**, puis réfrigérer au moins **4 heures**. Sortir 30 minutes avant de servir."
+            ]
+        },
     ]
 
 def charger_recettes():
@@ -3032,6 +3059,12 @@ def charger_recettes():
                     if parmentier:
                         parmentier["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
                         donnees.append(parmentier)
+                # Tarta de queso (Desserts)
+                if not any(r.get("titre") == "Tarta de queso" for r in donnees):
+                    tarta = next((item for item in donnees_par_defaut() if item.get("titre") == "Tarta de queso"), None)
+                    if tarta:
+                        tarta["id"] = max([r.get("id", 0) for r in donnees], default=0) + 1
+                        donnees.append(tarta)
                 # Rubrique Confitures
                 for r in donnees:
                     if r.get("titre") == "Confiture de pommes" and r.get("categorie") == "Petites gourmandises":
